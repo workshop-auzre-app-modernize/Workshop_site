@@ -1,0 +1,20 @@
+---
+title: "Azure app modernize 工作坊"
+---
+
+Azure App Modernize Workshop 投影片以及相關資源
+
+## 課程內容
+
+### Day 1: Azure Fundamentals & Application Modernization
+
+[線上投影片](./docs/day1/slides/web/#/title-slide){target="_blank"} | [PDF下載](){target="_blank"}
+
+### Day 2: Application & Database Migration to Azure
+
+[線上投影片](./docs/day2/slides/web/#/title-slide){target="_blank"} | [PDF下載](){target="_blank"}
+
+### Day 3: Secure Application Modernization & DevSecOps
+
+[線上投影片](./docs/day3/slides/web/#/title-slide){target="_blank"} | [PDF下載](){target="_blank"}
+ 

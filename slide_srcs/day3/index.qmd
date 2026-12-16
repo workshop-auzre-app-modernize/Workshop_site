@@ -1,0 +1,688 @@
+---
+title: "App modernization for Azure Day2"
+format:
+    revealjs:
+        width: 1400
+        height: 1000
+        slide-tone: false
+        theme: simple
+        menu:
+            side: right
+        slide-number: true
+        include-in-header: 
+            text: |
+                <style>
+                .center-xy {
+                margin: 0;
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                -ms-transform: translateY(-50%), translateX(-50%);
+                transform: translateY(-50%), translateX(-50%);
+                }
+                .text-center {
+                text-align: center;
+                }
+                </style>
+from: markdown+emoji
+code-annotations: below
+---
+
+## DevSecOps 與 Shift-Left Security 簡介
+
+DevSecOps 將 Security 整合至 Application Development、Deployment 與 Operations，而非等到正式上線前才檢查。
+
+### 核心觀念
+
+- DevOps：縮短開發與部署的回饋週期。
+- DevSecOps：讓安全性成為每個階段的共同責任。
+- Shift-Left Security：在較早的開發階段發現問題。
+- Continuous Feedback：持續檢查 Build、Deployment 與 Runtime 的風險。
+
+### 常見安全控制
+
+- Source Code 與 Dependency Scanning
+- Secret Scanning
+- Least Privilege
+- Automated Tests
+- Deployment Approval
+- Monitoring and Alerting
+
+### 課程情境
+
+Day 1 完成 App Service 部署，Day 2 完成 Azure SQL Database 移轉；Day 3 將強化 Authentication、Workload Identity 與 CI/CD Security。
+
+## 安全的軟體開發與部署生命週期（Secure SDLC）
+
+### Secure Delivery Pipeline
+
+1. Plan：定義 Security Requirements 與 Threat Model。
+2. Code：Code Review、Dependency Updates、Secret Prevention。
+3. Build：Compile、Unit Tests、Static Analysis。
+4. Test：Integration Tests、Security Checks。
+5. Deploy：受控環境、Least Privilege、Approval。
+6. Operate：Logging、Monitoring、Incident Response。
+
+### 重要原則
+
+- Credentials 不應直接寫入 Repository。
+- Production Deployment 應具有適當的權限與審核。
+- Pipeline Security 與 Application Security 都需要考慮。
+
+### 實務案例
+
+GitHub Actions 負責 Build 與 Deploy；Microsoft Entra ID 負責使用者登入；Managed Identity 負責 App Service 存取 Azure SQL 與 Key Vault。
+
+## GitHub Actions 簡介
+
+GitHub Actions 是 GitHub 提供的 Workflow Automation Platform，可用於 CI/CD。
+
+### 核心元件
+
+- Workflow：儲存在 `.github/workflows/` 的 YAML 定義。
+- Event：例如 `push`、`pull_request`、`workflow_dispatch`。
+- Job：在 Runner 上執行的一組 Steps。
+- Step：執行 Shell Command 或 Action。
+- Runner：執行 Workflow 的環境。
+- Secrets / Variables：管理設定值與機密資訊。
+
+### ASP.NET Core CI/CD 流程
+
+1. Checkout Repository
+2. Setup .NET SDK
+3. Restore Dependencies
+4. Build and Test
+5. Publish Application
+6. Deploy to Azure App Service
+
+## 使用 GitHub Actions 建置與部署 ASP.NET Core 應用程式
+
+### 簡化 Workflow 範例
+
+```yaml
+name: Build ASP.NET Core
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
+      - run: dotnet test --configuration Release --no-build
+      - run: dotnet publish --configuration Release --output ./publish
+```
+
+### Deployment Stage
+
+- 使用 `azure/login` 取得 Azure Deployment Identity。
+- 使用適當的 Azure App Service Deployment Action 或 Azure CLI 部署。
+- 建議區分 Build 與 Deployment Jobs。
+
+此範例只展示 Build；實際 Deployment 需加入 Identity、Permissions 與 Deployment Steps。
+
+## 使用 OIDC Workload Identity Federation 安全部署至 Azure
+
+### 傳統方法的挑戰
+
+- 在 GitHub Secrets 中保存長期有效的 Client Secret。
+- Secret Rotation 與外洩風險。
+
+### OIDC Federation
+
+1. GitHub Actions Job 取得 GitHub OIDC Token。
+2. Microsoft Entra ID 驗證設定好的 Federated Identity Credential。
+3. Workflow 取得用於 Azure 的 Access Token。
+4. Azure RBAC 控制 Deployment Identity 可執行的操作。
+
+### Workflow 權限與登入
+
+```yaml
+permissions:
+  id-token: write
+  contents: read
+steps:
+  - uses: azure/login@v2
+    with:
+      client-id: ${{ vars.AZURE_CLIENT_ID }}
+      tenant-id: ${{ vars.AZURE_TENANT_ID }}
+      subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+```
+
+### 安全提醒
+
+- Federated Credential 的 Subject 必須符合 Repository、Branch 或 Environment 設定。
+- `id-token: write` 允許要求 OIDC Token，不等於授予 Azure 管理權限。
+- Azure RBAC 應限制在必要 Scope。
+
+## 使用 Azure Bicep 實現 Infrastructure Automation
+
+Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code（IaC）Language。
+
+### 核心組成
+
+- Parameters：依環境輸入設定。
+- Resources：宣告要管理的 Azure Resources。
+- Modules：重複使用 Infrastructure Definitions。
+- Outputs：提供部署結果。
+
+### Bicep 範例
+
+```bicep
+param location string = resourceGroup().location
+param planName string = 'asp-modernization-demo'
+
+resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
+  name: planName
+  location: location
+  sku: {
+    name: 'B1'
+  }
+}
+```
+
+### 教學重點
+
+- Bicep 管理 Infrastructure；Application Deployment 是另一個步驟。
+- Day 1 已介紹 Bicep 基礎，本日只展示自動化整合。
+
+## 整合 Azure Bicep 與 GitHub Actions 進行基礎架構部署
+
+### Infrastructure Deployment Flow
+
+1. Checkout Repository。
+2. 使用 OIDC 登入 Azure。
+3. 驗證 Bicep Template。
+4. 執行 Azure Resource Manager Deployment。
+5. 檢查 Deployment Outputs。
+6. 部署 ASP.NET Core Application。
+
+### Azure CLI 範例
+
+```bash
+az deployment group create \
+  --resource-group rg-appmodernization-dev \
+  --template-file infra/main.bicep \
+  --parameters environment=dev
+```
+
+### 建議 Repository Structure
+
+```text
+.github/workflows/deploy.yml
+infra/main.bicep
+src/ModernizationApp/
+tests/
+```
+
+### 教學提醒
+
+本課程不安排獨立 Bicep Lab；由講師示範預先準備的 GitHub Actions Workflow。
+
+## Microsoft Entra ID 簡介
+
+Microsoft Entra ID 提供 Cloud Identity and Access Management。
+
+### 主要概念
+
+- Tenant：組織的 Identity Boundary。
+- User / Group：使用者與群組身分。
+- Application Registration：應用程式的 Identity Configuration。
+- Service Principal：應用程式在 Tenant 中的 Enterprise Application Identity。
+- Authentication：確認使用者身分。
+- Authorization：判斷可存取的資源或操作。
+
+### 本課程的身分驗證情境
+
+- 使用者登入 ASP.NET Core Web App。
+- Web App 存取 Azure SQL Database 與 Key Vault。
+- GitHub Actions 安全部署 Azure Resources。
+
+三種情境使用不同的 Identity 與 Token Flow，不應混為一談。
+
+## 現代化身分驗證：OAuth 2.0 與 OpenID Connect（OIDC）
+
+### OAuth 2.0
+
+- Authorization Framework，用於取得對 Protected Resources 的存取授權。
+- Access Token 用於呼叫受到保護的 API。
+- Scope 與 Permission 定義授權範圍。
+
+### OpenID Connect
+
+- 建立在 OAuth 2.0 之上的 Authentication Layer。
+- ID Token 提供使用者登入身分相關 Claims。
+- 適用於 Web Application Sign-in。
+
+### ASP.NET Core Web App Sign-in
+
+1. Browser 存取受保護頁面。
+2. Application 導向 Microsoft Entra ID。
+3. 使用者完成登入。
+4. Application 驗證 Authentication Response。
+5. 建立 Application Session。
+
+### 重點
+
+ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的資源。
+
+## Microsoft Entra Application Registration 與 API Permissions
+
+### App Registration 常見設定
+
+- Application（Client）ID
+- Directory（Tenant）ID
+- Supported Account Types
+- Redirect URI
+- API Permissions
+- Authentication Platform
+
+### ASP.NET Core Web Application
+
+- 選擇 Web Platform。
+- 設定適當的 Redirect URI，例如 `/signin-oidc`。
+- 在本機與 Azure App Service 使用對應的 HTTPS URL。
+- 依實際需求設定 API Permissions 與 Consent。
+
+### 安全考量
+
+- Redirect URI 必須與實際 Application Callback 相符。
+- 只要求必要的 Permissions。
+- 不要將 Client Secret 寫入 Source Code。
+- Lab 所需 Tenant 與 App Registration Permissions 應預先確認。
+
+## Microsoft Authentication Library（MSAL）簡介
+
+MSAL 協助應用程式從 Microsoft Identity Platform 取得及快取 Tokens。
+
+### MSAL 的主要用途
+
+- Token Acquisition
+- Token Cache Management
+- User / Application Authentication Scenarios
+- Protected API Access
+
+### MSAL 與 Microsoft.Identity.Web
+
+- MSAL：提供 Token Acquisition Library。
+- Microsoft.Identity.Web：簡化 ASP.NET Core 與 Microsoft Entra ID 的整合。
+- ASP.NET Core Web App 可使用 Microsoft.Identity.Web 設定 OpenID Connect Sign-in。
+
+### 與 Managed Identity 的差異
+
+MSAL 與 Microsoft.Identity.Web 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。
+
+## 在 ASP.NET Core 中整合 Microsoft.Identity.Web
+
+### NuGet Packages
+
+```bash
+dotnet add package Microsoft.Identity.Web
+dotnet add package Microsoft.Identity.Web.UI
+```
+
+### Application Configuration
+
+```json
+{
+  "AzureAd": {
+    "Instance": "https://login.microsoftonline.com/",
+    "TenantId": "<tenant-id>",
+    "ClientId": "<client-id>",
+    "CallbackPath": "/signin-oidc"
+  }
+}
+```
+
+### ASP.NET Core Middleware
+
+```csharp
+builder.Services.AddAuthentication(
+    OpenIdConnectDefaults.AuthenticationScheme)
+    .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"));
+
+builder.Services.AddAuthorization();
+```
+
+需要引用 `Microsoft.AspNetCore.Authentication.OpenIdConnect` 與 `Microsoft.Identity.Web`；並在 Middleware Pipeline 中啟用 Authentication 與 Authorization。
+
+## 實作 Microsoft Entra ID 使用者身分驗證（User Authentication）
+
+### ASP.NET Core Configuration
+
+```csharp
+using Microsoft.AspNetCore.Authentication.OpenIdConnect;
+using Microsoft.Identity.Web;
+
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddAuthentication(OpenIdConnectDefaults.AuthenticationScheme)
+    .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"));
+builder.Services.AddAuthorization();
+builder.Services.AddRazorPages();
+
+var app = builder.Build();
+app.UseHttpsRedirection();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapRazorPages();
+app.Run();
+```
+
+### 保護頁面
+
+- 在需要登入的 Razor Page 使用 `[Authorize]`。
+- 測試未登入與已登入的存取結果。
+- 確認 App Registration 的 Redirect URI 與部署 URL 相符。
+
+### 教學提醒
+
+User Sign-in 與 Azure SQL Database Authentication 是兩個獨立的 Security Flows。
+
+## Azure Managed Identity 簡介
+
+Managed Identity 讓 Azure-hosted Workloads 使用 Microsoft Entra Identity 存取支援的 Azure Services，而不需要自行管理長期有效的 Credentials。
+
+### 主要用途
+
+- App Service → Azure SQL Database
+- App Service → Azure Key Vault
+- Azure Workload → 其他支援 Microsoft Entra Authentication 的服務
+
+### 基本流程
+
+1. 啟用 App Service Managed Identity。
+2. 在目標服務授予必要 Permissions。
+3. Application 使用 Azure Identity Library 或支援的 Client Library 取得 Token。
+4. 目標服務驗證 Identity 與 Permissions。
+
+### 重要觀念
+
+Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，仍需要完成 Authorization Configuration。
+
+## System-Assigned 與 User-Assigned Managed Identity 比較
+
+| 項目 | System-Assigned | User-Assigned |
+|---|---|---|
+| Identity Lifecycle | 與 Azure Resource 綁定 | 獨立 Azure Resource |
+| 共用方式 | 專屬於單一 Resource | 可指派給多個 Resources |
+| Resource 刪除後 | Identity 隨 Resource 移除 | Identity 可獨立保留 |
+| 適用情境 | 單一 Web App | 多個 Workloads 共用 Identity |
+
+### 選擇考量
+
+- 是否需要跨 Resources 共用 Identity？
+- Identity Lifecycle 是否需要獨立管理？
+- Permissions 是否容易維護與稽核？
+
+### 本課程選擇
+
+使用 Azure App Service 的 System-Assigned Managed Identity，降低 Lab 的設定複雜度。
+
+## 實作 Azure SQL Passwordless Authentication
+
+### 目標架構
+
+ASP.NET Core App Service → Managed Identity → Azure SQL Database
+
+### 設定重點
+
+1. 在 App Service 啟用 System-Assigned Managed Identity。
+2. 確認 Azure SQL Logical Server 已設定 Microsoft Entra Administrator。
+3. 在 Azure SQL Database 中建立對應的 Database Principal。
+4. 授予應用程式所需的最小 Database Permissions。
+5. 使用支援 Microsoft Entra Authentication 的 SQL Client。
+
+### SQL 授權示例
+
+```sql
+CREATE USER [<app-service-name>] FROM EXTERNAL PROVIDER;
+ALTER ROLE db_datareader ADD MEMBER [<app-service-name>];
+ALTER ROLE db_datawriter ADD MEMBER [<app-service-name>];
+```
+
+### Connection String 概念
+
+```text
+Server=tcp:<server>.database.windows.net,1433;
+Database=<database>;
+Authentication=Active Directory Managed Identity;
+Encrypt=True;
+```
+
+此範例以支援該 Authentication Mode 的 Microsoft.Data.SqlClient 為前提；實際 Permissions 應依應用程式操作需求調整。
+
+## MSAL、Managed Identity 與 GitHub OIDC 身分驗證流程比較
+
+| 情境 | 技術 | 目的 |
+|---|---|---|
+| User → Web App | Entra ID + Microsoft.Identity.Web / MSAL | User Sign-in |
+| Web App → Azure SQL / Key Vault | Managed Identity | Passwordless Workload Access |
+| GitHub Actions → Azure | OIDC Workload Identity Federation | Secure CI/CD Deployment |
+
+### 三個常見誤解
+
+- 使用者已登入，不代表 App Service 自動取得 Azure SQL 權限。
+- 啟用 Managed Identity，不代表所有 Azure Services 都允許存取。
+- GitHub OIDC Token 不等於應用程式使用者的 ID Token。
+
+### 安全設計原則
+
+每一條 Trust Boundary 都需要獨立驗證 Identity、Authorization 與 Token Audience。
+
+## Azure Key Vault 簡介
+
+Azure Key Vault 用於集中管理機密資料與密碼學資產。
+
+### 主要類型
+
+- Secrets：例如 API Keys、外部服務 Credentials。
+- Keys：Cryptographic Keys。
+- Certificates：Certificates 與相關管理需求。
+
+### 主要安全考量
+
+- 使用 Azure RBAC 或適當的 Access Control Model。
+- 遵循 Least Privilege。
+- 啟用 Logging 與必要的 Network Restrictions。
+- 不將 Secrets 直接提交到 Git Repository。
+
+### 課程情境
+
+ASP.NET Core Application 使用 Managed Identity 讀取 Key Vault 中的示範 Secret。
+
+## 使用 Managed Identity 存取 Azure Key Vault
+
+### Integration Workflow
+
+1. 在 App Service 啟用 Managed Identity。
+2. 建立 Key Vault 與示範 Secret。
+3. 授予 Managed Identity 適當的 Secrets Read Permission。
+4. Application 使用 `DefaultAzureCredential` 存取 Key Vault。
+5. 驗證成功與拒絕存取的情境。
+
+### C# 範例
+
+```csharp
+using Azure.Identity;
+using Azure.Security.KeyVault.Secrets;
+
+var client = new SecretClient(
+    new Uri("https://<vault-name>.vault.azure.net/"),
+    new DefaultAzureCredential());
+
+KeyVaultSecret secret = await client.GetSecretAsync("DemoSetting");
+```
+
+### 安全提醒
+
+- Local Development 與 Azure Hosting 可能使用不同的 Credential Source。
+- Managed Identity 仍需要正確的 Key Vault Authorization。
+- 不要將 Secret Value 寫入 Application Logs。
+
+## Lab 3：安全應用程式架構與實作目標
+
+### Lab Scenario
+
+沿用 Day 1 的 Azure App Service 與 Day 2 的 Azure SQL Database。
+
+### Lab Objectives
+
+1. Configure Microsoft Entra User Sign-in。
+2. Enable System-Assigned Managed Identity。
+3. Validate Passwordless Azure SQL Access。
+4. Retrieve a Demo Secret from Key Vault。
+5. Run Prepared GitHub Actions Deployment。
+
+### 45 分鐘實作策略
+
+- 學員實作：Sign-in 驗證、Managed Identity 設定與結果確認。
+- Instructor-led Demo：必要的 Entra Permissions、SQL Authorization、Key Vault 與 OIDC 設定。
+- 使用預先準備的 Application Code、Azure Resources 與 Workflow。
+
+### Expected Result
+
+使用者可登入應用程式；應用程式可在無資料庫密碼的情況下存取 Azure SQL；Deployment Workflow 可成功執行。
+
+## 設定 ASP.NET Core 的 Microsoft Entra ID Authentication
+
+### Lab Steps
+
+1. 使用預先建立的 App Registration。
+2. 確認 Tenant ID、Client ID 與 Redirect URI。
+3. 在 ASP.NET Core Application 設定 Microsoft.Identity.Web。
+4. 部署或使用預先部署的 Authentication-enabled Version。
+5. 使用測試帳號完成 Sign-in。
+
+### Validation
+
+- 未登入時，Protected Page 會要求 Authentication。
+- 登入後可存取授權頁面。
+- Sign-out 後再次存取會重新觸發登入流程。
+
+### Troubleshooting
+
+- Redirect URI Mismatch
+- Incorrect Tenant ID / Client ID
+- Missing User Consent or Permissions
+- Cookie / Callback Configuration
+
+## 啟用 Managed Identity 與 Azure SQL Passwordless Connectivity
+
+### Lab Steps
+
+1. 在 App Service 的 Identity 設定中啟用 System-Assigned Identity。
+2. 確認 Managed Identity 的 Principal ID。
+3. 使用具備權限的管理者建立 Azure SQL Database User。
+4. 授予必要 Database Roles 或精細權限。
+5. 更新 SQL Connection Configuration。
+6. 測試 Application Database Operations。
+
+### Validation
+
+- Connection String 不包含 Database Password。
+- Application 可執行必要的 SELECT 或 UPDATE。
+- 沒有權限時，Database 會拒絕存取。
+
+### 教學提醒
+
+SQL Authentication Configuration 與 Network Connectivity 必須分別確認。
+
+## 在 ASP.NET Core 中整合 Azure Key Vault
+
+### Lab Steps
+
+1. 使用預先建立的 Azure Key Vault。
+2. 建立名為 `DemoSetting` 的測試 Secret。
+3. 對 App Service Managed Identity 授予適當的 Secrets Read Permission。
+4. 使用 `DefaultAzureCredential` 與 `SecretClient` 讀取 Secret。
+5. 驗證 Application 使用設定值，但不在 Logs 中輸出 Secret Value。
+
+### 常見問題
+
+- Key Vault Authorization Missing
+- Wrong Vault URI
+- Incorrect Secret Name
+- Network Restrictions
+
+### 成功條件
+
+Application 能使用 Managed Identity 存取指定的 Key Vault Secret。
+
+## 使用 GitHub Actions 自動化應用程式部署
+
+### Lab Steps
+
+1. 開啟 Instructor-provided GitHub Repository。
+2. 檢查 `.github/workflows/deploy.yml`。
+3. 確認 Workflow 使用 OIDC Federation，而非長期有效的 Client Secret。
+4. 使用 `workflow_dispatch` 執行準備好的 Workflow。
+5. 檢查 Build、Test、Azure Login 與 Deployment Logs。
+6. 確認 App Service 已部署新版本。
+
+### Instructor Demo
+
+- 展示 Bicep Infrastructure Deployment Step。
+- 說明 Azure RBAC Scope 與 GitHub Environment Protection。
+
+### 成功條件
+
+Workflow 成功執行，Application 在 Azure App Service 正常運作。
+
+## 使用 Azure Monitor 與 Application Insights 監控應用程式
+
+### Azure Monitor
+
+提供 Azure Resources 的 Metrics、Logs、Alerts 與 Observability Capabilities。
+
+### Application Insights
+
+- Request Telemetry
+- Dependency Tracking
+- Exceptions and Failures
+- Application Performance
+- Distributed Tracing（依實際 Instrumentation）
+
+### Demo Checklist
+
+1. 開啟 Application Insights Resource。
+2. 檢查 Requests 與 Failures。
+3. 查看 Azure SQL Dependency Telemetry（若已啟用）。
+4. 示範如何根據 Telemetry 排查問題。
+
+### 注意
+
+Application Insights 需要適當的 Instrumentation 與 Configuration，不能假設部署 App Service 後所有 Telemetry 都會自動完整產生。
+
+## 最終應用程式現代化架構與課程總結
+
+### End-to-end Architecture
+
+- Hosting：ASP.NET Core on Azure App Service
+- Database：Azure SQL Database
+- User Authentication：Microsoft Entra ID + Microsoft.Identity.Web / MSAL
+- Workload Authentication：Managed Identity
+- Secret Management：Azure Key Vault
+- Automation：GitHub Actions + OIDC + Azure Bicep
+- Monitoring：Azure Monitor + Application Insights
+
+### Three-day Review
+
+- Day 1：Deploy Application to Azure App Service。
+- Day 2：Migrate SQL Server to Azure SQL Database。
+- Day 3：Secure、Automate、Monitor。
+
+### Key Takeaways
+
+- User Identity、Workload Identity 與 CI/CD Identity 應清楚分離。
+- Passwordless 不代表不需要 Authorization。
+- CI/CD、IaC 與 Monitoring 是持續現代化的重要組成。
+
+### Q&A
+
