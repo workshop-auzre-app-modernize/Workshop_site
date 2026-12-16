@@ -886,9 +886,14 @@
 <h2></h2>
 
 <img data-src="./pics/App_modernization_roadmap.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="azure-well-architected-framework-簡介" class="slide level2">
+<section id="azure-well-architected-framework-簡介" class="slide level2 scrollable">
 <h2>Azure Well-Architected Framework 簡介</h2>
-<p>Azure Well-Architected Framework 提供設計及改善 Azure Workloads 的架構原則。</p>
+<p><a href="https://learn.microsoft.com/azure/well-architected/" target="_blank">Azure Well-Architected Framework</a><br>提供設計及改善 Azure Workloads 雲端架構原則。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Azure_Well-ArchitectedFramework.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
 <h3 id="five-pillars">Five Pillars</h3>
 <table class="caption-top">
 <thead>
@@ -920,11 +925,24 @@
 </tr>
 </tbody>
 </table>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
 <p>這五個 Pillars 需要依據實際 Business Requirements 進行權衡。</p>
-<p><strong>建議視覺：</strong> Well-Architected Framework Five Pillars。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="高可用性availability與擴展性scalability設計" class="slide level2">
-<h2>高可用性（Availability）與擴展性（Scalability）設計</h2>
+<section id="高可用性availability-擴展性scalability設計" class="slide level2 scrollable">
+<h2>高可用性(Availability) &amp; 擴展性(Scalability)設計</h2>
+<p><br></p>
+<p>兩個在設計/討論架構時，容易混淆的概念</p>
 <h3 id="availability">Availability</h3>
 <ul>
 <li>確保服務在預期時間內可正常使用。</li>
@@ -937,7 +955,21 @@
 <li><strong>Horizontal Scaling</strong>：增加 Instances 數量。</li>
 <li><strong>Autoscaling</strong>：根據預設規則或負載需求調整容量。</li>
 </ul>
-<h3 id="設計考量">設計考量</h3>
+<p><br></p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/AzureWebApp_availability_vs_scalability.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>設計考量</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li>Stateless Application Design</li>
 <li>Session State Management</li>
@@ -945,9 +977,11 @@
 <li>Health Monitoring</li>
 <li>Service Limits</li>
 </ul>
-<p><strong>建議視覺：</strong> Scale Up 與 Scale Out 比較圖。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="azure-安全性與成本最佳化考量" class="slide level2">
+<section id="azure-安全性與成本最佳化考量" class="slide level2 scrollable">
 <h2>Azure 安全性與成本最佳化考量</h2>
 <h3 id="security-best-practices">Security Best Practices</h3>
 <ul>
@@ -965,22 +999,31 @@
 <li>設定 Budgets 與 Cost Alerts。</li>
 <li>定期檢視資源使用率。</li>
 </ul>
-<h3 id="課程情境">課程情境</h3>
-<ul>
-<li>Day 1：選擇適當的 App Service Plan。</li>
-<li>Day 2：評估 Azure SQL Database 成本。</li>
-<li>Day 3：強化 Security 與 Monitoring。</li>
-</ul>
 </section>
-<section id="infrastructure-as-codeiac基礎概念" class="slide level2">
+<section id="infrastructure-as-codeiac基礎概念" class="slide level2 scrollable">
 <h2>Infrastructure as Code（IaC）基礎概念</h2>
-<p>Infrastructure as Code（IaC）是使用程式碼描述及管理 Infrastructure 的方法。</p>
+<p>Infrastructure as Code（IaC）是使用程式碼描述及管理基礎架構的方法。</p>
+<p><br></p>
 <h3 id="傳統-infrastructure-provisioning">傳統 Infrastructure Provisioning</h3>
 <ul>
 <li>手動操作 Azure Portal。</li>
 <li>設定容易產生差異。</li>
 <li>難以重複建立一致環境。</li>
 </ul>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>這種『Click-Ops』的操作方式容易導致設定不一致，且日後難以重複建立相同環境。</p>
+</div>
+</div>
+</div>
+<p><br></p>
 <h3 id="infrastructure-as-code">Infrastructure as Code</h3>
 <ul>
 <li>使用程式碼定義 Infrastructure。</li>
@@ -1000,8 +1043,8 @@
 <li><strong>Imperative</strong>：描述執行的操作步驟。</li>
 </ul>
 </section>
-<section id="slide-22azure-bicep-簡介" class="slide level2">
-<h2>Slide 22：Azure Bicep 簡介</h2>
+<section id="azure-bicep-簡介" class="slide level2 scrollable">
+<h2>Azure Bicep 簡介</h2>
 <p>Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code Language，可透過 Azure Resource Manager 部署及管理 Azure Resources。</p>
 <h3 id="主要特色-1">主要特色</h3>
 <ul>
@@ -1026,15 +1069,30 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
 <span id="cb3-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-modernization-demo <span class="dt">\</span></span>
 <span id="cb3-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> main.bicep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="教學重點">教學重點</h3>
-<ul>
-<li>Bicep 定義 Azure Infrastructure。</li>
-<li>ARM 負責資源部署與管理。</li>
-<li>Day 3 將示範 GitHub Actions 如何執行 Bicep Deployment。</li>
-</ul>
-<p><strong>建議視覺：</strong> Bicep → ARM → Azure Resources。</p>
 </section>
-<section id="lab-1實作情境架構與學習目標" class="slide level2">
+<section id="bicep-deployment-flow" class="slide level2">
+<h2>Bicep Deployment Flow</h2>
+<p><img data-src="./pics/Azure_IaC_flow_Bicep.png" style="height:100.0%"></p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>Bicep 定義 Azure Infrastructure Layer。</li>
+<li>ARM 負責資源部署與管理，Bicep 只是其中的一種描述方式。</li>
+<li>Day 3 將示範 GitHub Actions 如何執行 Bicep Deployment。</li>
+<li>目前 Bicep 在一些還是 Preview 階段的功能/Azure 資源，可能會尚未完全穩定支援佈署。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="lab-1實作情境架構與學習目標" class="slide level2 scrollable">
 <h2>Lab 1：實作情境、架構與學習目標</h2>
 <p><strong>Lab Title：Deploy ASP.NET Core to Azure App Service</strong></p>
 <h3 id="scenario">Scenario</h3>
@@ -1059,8 +1117,8 @@
 <h3 id="expected-result">Expected Result</h3>
 <p>ASP.NET Core Application 成功部署並可透過 HTTPS 存取。</p>
 </section>
-<section id="探索-azure-portal-與-resource-groups" class="slide level2">
-<h2>探索 Azure Portal 與 Resource Groups</h2>
+<section id="探索-azure-portal-與-resource-group" class="slide level2 scrollable">
+<h2>探索 Azure Portal 與 Resource Group</h2>
 <h3 id="step-1登入-azure-portal">Step 1：登入 Azure Portal</h3>
 <ul>
 <li>使用 Azure Account 登入。</li>
@@ -1084,7 +1142,7 @@
 <li>Resource Group 位於預期的 Subscription。</li>
 </ul>
 </section>
-<section id="建立-azure-app-service" class="slide level2">
+<section id="建立-azure-app-service" class="slide level2 scrollable">
 <h2>建立 Azure App Service</h2>
 <h3 id="step-1建立-web-app">Step 1：建立 Web App</h3>
 <ol type="1">
@@ -1114,12 +1172,12 @@
 <li>Web App 已取得預設 HTTPS URL。</li>
 </ul>
 </section>
-<section id="部署-asp.net-core-應用程式" class="slide level2">
+<section id="部署-asp.net-core-應用程式" class="slide level2 scrollable">
 <h2>部署 ASP.NET Core 應用程式</h2>
 <h3 id="step-1準備-sample-application">Step 1：準備 Sample Application</h3>
 <ul>
-<li>開啟 VS Code。</li>
-<li>載入 Instructor-provided ASP.NET Core Application。</li>
+<li>開啟 Visual Studio/VS Code。</li>
+<li>載入 Lab-1 ASP.NET Core Application 專案。</li>
 <li>確認 .NET SDK 與專案 Target Framework 相容。</li>
 </ul>
 <h3 id="step-2build-application">Step 2：Build Application</h3>
@@ -1128,16 +1186,15 @@
 <h3 id="step-3publish-application">Step 3：Publish Application</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> publish <span class="at">-c</span> Release <span class="at">-o</span> ./publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="step-4deploy-to-azure-app-service">Step 4：Deploy to Azure App Service</h3>
-<p>使用預先準備的 ZIP Deployment Package，或 Instructor-provided Deployment Script。</p>
+<p>使用 Visual Studio 發佈精靈產生的 ZIP Deployment Package 進行部署。</p>
 <h3 id="step-5確認部署結果">Step 5：確認部署結果</h3>
 <ul>
 <li>開啟 Azure App Service。</li>
 <li>瀏覽 Application URL。</li>
 <li>確認首頁正常顯示。</li>
 </ul>
-<p><strong>教學提醒：</strong> Day 1 先完成應用程式部署，Day 2 再整合 Azure SQL Database。</p>
 </section>
-<section id="驗證部署結果與-troubleshooting" class="slide level2">
+<section id="驗證部署結果與-troubleshooting" class="slide level2 scrollable">
 <h2>驗證部署結果與 Troubleshooting</h2>
 <h3 id="deployment-validation-checklist">Deployment Validation Checklist</h3>
 <ul>
@@ -1169,7 +1226,7 @@
 <li>能透過瀏覽器正常存取應用程式。</li>
 </ul>
 </section>
-<section id="day-1-課程總結與重點回顧" class="slide level2">
+<section id="day-1-課程總結與重點回顧" class="slide level2 scrollable">
 <h2>Day 1 課程總結與重點回顧</h2>
 <h3 id="azure-fundamentals">Azure Fundamentals</h3>
 <ul>
