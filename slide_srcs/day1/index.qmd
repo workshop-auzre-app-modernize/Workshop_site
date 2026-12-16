@@ -55,6 +55,8 @@ Microsoft Azure 是 Microsoft 提供的 Cloud Computing Platform，讓組織透�
 
 ## 雲端運算與服務模型：IaaS、PaaS、SaaS
 
+&nbsp;
+
 Cloud Computing 依照服務供應商與使用者的管理責任，分為三種主要型態。
 
 | 模型 | 說明 | Azure 範例 |
@@ -63,6 +65,8 @@ Cloud Computing 依照服務供應商與使用者的管理責任，分為三種�
 | PaaS | 使用者主要管理應用程式與資料 | Azure App Service |
 | SaaS | 使用者直接使用完整軟體服務 | Microsoft 365 |
 
+&nbsp;
+
 ### Shared Responsibility Model
 
 - **IaaS**：使用者負責較多基礎架構設定。
@@ -70,7 +74,8 @@ Cloud Computing 依照服務供應商與使用者的管理責任，分為三種�
 - **SaaS**：服務供應商負責大部分應用程式平台管理。
 
 ::: {.callout-tip}
-App Modernization 除了由地上雲之外，還會評估如何從 IaaS 轉向 PaaS，以降低維運負擔。
+### App Modernization 方針
+App Modernization 除了從地上雲之外，還會評估如何從 IaaS 轉向 PaaS，以降低維運負擔。
 :::
 
 ##
@@ -107,7 +112,7 @@ App Modernization 除了由地上雲之外，還會評估如何從 IaaS 轉向 P
 [Azure Regions Paired Documentation](https://learn.microsoft.com/azure/reliability/regions-paired){target="_blank"}
 :::
 
-## Azure 資源組織架構
+## Azure 資源組織架構{.scrollable}
 
 Azure 使用階層式架構組織與管理資源。
 
@@ -116,9 +121,9 @@ Azure 使用階層式架構組織與管理資源。
 - **Management Group**：跨 Subscription 的治理範圍。
 - **Subscription**：資源管理、存取控制與計費邊界。
 - **Resource Group**：相關 Azure 資源的邏輯容器。
-- **Resource**：實際部署的 Azure 服務執行個體。<br/>[(ex: **Web App**, **Azure SQL Database**, **Azure Functions**, **Blob Storage**)]{style="font-size: 0.9em;"}
+- ***Resource***：實際部署的 Azure 服務執行個體。<br/>[(ex: **Web App**, **Azure SQL Database**, **Azure Functions**, **Blob Storage**)]{style="font-size: 0.9em;"}
 
-#### 資源階層
+#### 資源階層示意圖
 
 ```text
 Management Group
@@ -129,11 +134,13 @@ Management Group
         └── Azure SQL Database
 ```
 
-### Azure Resource Manager（ARM）
+## Azure Resource Manager（ARM）
 
 - Azure 的資源部署與管理服務。
 - 提供一致的 Resource Management API。
-- 支援 Azure Portal、Azure CLI、PowerShell 與 IaC。
+- 支援 Azure Portal、Azure CLI、Azure PowerShell Module 與 _IaC(Infrastructure as Code)_: [Bicep](https://github.com/Azure/bicep)/[Terraform](https://www.terraform.io/) 等工具。
+
+![](./pics/Azure_MgmtGroup_and_ARM.png){fig-align="center"}
 
 ## Azure 資源管理與治理基礎
 
@@ -264,7 +271,7 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 
 ![](./pics/Azure_private_network_traffic_flow.png){fig-align="center"}
 
-## Microsoft Entra ID 與 Azure RBAC
+## Microsoft Entra ID 與 Azure RBAC {.scrollable}
 
 ### Microsoft Entra ID
 
@@ -284,14 +291,15 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - Reader
 - User Access Administrator
 
+:::{.callout-important}
 ### Authentication vs. Authorization
 
 - **Authentication**：確認身分。
 - **Authorization**：決定可執行的操作。
+:::
 
-**課程延伸：** Day 3 將介紹 Microsoft Entra ID、MSAL 與 Managed Identity。
 
-## Azure 應用程式託管模型
+## Azure 應用程式託管模型{.scrollable}
 
 應用程式可依照架構及管理需求，選擇不同的 Azure Hosting Models。
 
@@ -311,17 +319,21 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - Deployment Complexity
 - Operational Cost
 
+:::{.callout-tip}
 ### 現代化方向
 
 - 傳統 VM Hosting 可以評估轉向 PaaS。
 - Monolithic Applications 可依需求進行 Containerization。
-- Event-driven Workloads 可評估 Serverless。
-
-**建議視覺：** Hosting Models 與管理責任比較圖。
+- Event-driven Workloads 可評估 Serverless (Azure Functions)。
+:::
 
 ## Azure App Service 基礎
 
-Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 的 Managed Platform。
+Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 的 Managed Platform (PaaS)。
+
+:::{.callout-note}
+Azure App Service 也稱為 Azure Web App。
+:::
 
 ### 主要特色
 
@@ -329,18 +341,16 @@ Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 
 - 支援 Windows 與 Linux Hosting。
 - 整合 CI/CD Deployment。
 - 提供 HTTPS、Custom Domains 與 Authentication 功能。
-- 支援 Scaling 與 Deployment Slots，實際能力取決於方案。
+- 支援 Scaling 與 Deployment Slots，實際能力取決於使用之SKU方案。
 
 ### 適合情境
 
-- ASP.NET Core MVC Applications
+- Web Frontend (ex: ASP.NET Core MVC Applications)
 - REST APIs
 - Business Web Applications
 - Traditional Web Application Modernization
 
-**課程情境：** 將既有 ASP.NET Core 應用程式部署至 Azure App Service。
-
-## Azure App Service 架構：Plans、Web Apps 與 Scaling
+## Azure App Service 架構：Plan、Web App 與 Scaling {.scrollable}
 
 ### App Service Plan
 
@@ -366,9 +376,13 @@ Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 
 - 可用於降低部署風險。
 - 需確認所選 Pricing Tier 是否支援。
 
-**建議視覺：** App Service Plan、Web Apps 與 Instances 關係圖。
+##
 
-## Azure Container Apps、AKS 與 Azure Functions
+![](./pics/AzureWebApp_Scale_up_out.png){fig-align="center"}
+
+## Azure Container Apps、AKS 與 Azure Functions {.scrollable}
+
+&nbsp;
 
 ### Azure Container Apps
 
@@ -387,16 +401,22 @@ Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 
 - Event-driven Serverless Compute。
 - 適合短時間任務、事件處理與自動化工作。
 
-### 比較重點
+##
+
+![](./pics/Azure_Container_compute_compare.png){fig-align="center"}
+
+:::{.callout-tip}
+### 選擇考量點
 
 - Deployment Model
 - Operational Complexity
 - Scaling
 - Infrastructure Control
+:::
 
-**建議視覺：** App Service、Container Apps、AKS 與 Functions 定位比較。
+## 如何選擇適合的 Azure 應用程式託管服務{.scrollable}
 
-## 如何選擇適合的 Azure 應用程式託管服務
+&nbsp;
 
 | 需求 | 建議優先評估 |
 |---|---|
@@ -405,6 +425,8 @@ Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 
 | Kubernetes Platform Requirements | AKS |
 | Event-driven Processing | Azure Functions |
 | 需要完整 OS Control | Azure Virtual Machines |
+
+<br/>
 
 ### Architecture Decision Factors
 
@@ -421,11 +443,13 @@ Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 
 - 簡化 ASP.NET Core Deployment。
 - 方便整合 Azure SQL、Managed Identity 與 GitHub Actions。
 
-## 應用程式現代化（Application Modernization）簡介
+## 應用程式現代化（Application Modernization）簡介{.scrollable}
 
-Application Modernization 是改善既有應用程式架構、部署方式及營運模式的過程。
+&nbsp;
 
-### 常見 Modernization Drivers
+Application Modernization：<br/>改善既有應用程式架構、部署方式及營運模式的過程。
+
+### 常見 Modernization Drivers(驅動因素)
 
 - Legacy Technology
 - High Maintenance Cost
@@ -434,7 +458,7 @@ Application Modernization 是改善既有應用程式架構、部署方式及營
 - Slow Release Cycles
 - Business Agility
 
-### Modernization Goals
+### Modernization Goals(現代化目標)
 
 - Improve Reliability
 - Increase Scalability
@@ -442,11 +466,16 @@ Application Modernization 是改善既有應用程式架構、部署方式及營
 - Improve Security
 - Enable Continuous Delivery
 
-**重要觀念：** Application Modernization 不一定代表重新開發整個系統。
+:::{.callout-tip}
+### 重要觀念 
+Application Modernization 不一定代表重新開發整個系統。
+:::
 
 ## 應用程式現代化的 6Rs 策略
 
-本課程採用以下 6Rs 分類作為教學模型。
+<br/>
+
+[6Rs Modernization Strategies](https://learn.microsoft.com/azure/app-modernization-guidance/plan/evaluate-strategies-through-the-6-rs){target="_blank"}
 
 | Strategy | 說明 |
 |---|---|
@@ -457,18 +486,16 @@ Application Modernization 是改善既有應用程式架構、部署方式及營
 | Rebuild | 重新開發應用程式 |
 | Replace | 使用其他產品或 SaaS 取代 |
 
-**補充：** 不同 Cloud Adoption Framework 及 Migration Methodology 對 Rs 的分類可能不同，例如 Retire、Retain 等。
+:::{.callout-note}
+不同 Cloud Adoption Framework 及 Migration Methodology 對 Rs 的分類可能不同，例如 Retain、Retire 等。
+:::
 
-### 課程情境
+##
 
-- App Service：Replatform。
-- Azure SQL Database：Database Replatform。
-- Managed Identity：Security Modernization。
-- GitHub Actions：Deployment Modernization。
+![](./pics/App_modernize_6Rs.png){fig-align="center"}
 
-**建議視覺：** 6Rs Modernization Strategy Diagram。
 
-## 如何選擇適合的應用程式現代化策略
+## 如何選擇適合的應用程式現代化策略{.scrollable}
 
 ### 評估面向
 
@@ -488,14 +515,23 @@ Application Modernization 是改善既有應用程式架構、部署方式及營
 - 採用手動部署。
 - 使用傳統 Connection String 管理資料庫帳密。
 
-### 建議 Modernization Path
+#### 建議 Modernization Path
 
 1. 將 Web Application 部署至 App Service。
 2. 將 SQL Server 移轉至 Azure SQL Database。
 3. 導入 Managed Identity。
 4. 使用 GitHub Actions 自動化部署。
 
-**建議視覺：** Application Modernization Roadmap。
+#### 課程情境Lab
+
+- App Service：Replatform。
+- Azure SQL Database：Database Replatform。
+- Managed Identity：Security Modernization。
+- GitHub Actions：Deployment Modernization。
+
+##
+
+![](./pics/App_modernization_roadmap.png){fig-align="center"}
 
 ## Azure Well-Architected Framework 簡介
 
