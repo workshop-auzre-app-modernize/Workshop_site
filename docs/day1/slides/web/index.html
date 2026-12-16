@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-html/tabby.min.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <title>App modernization for Azure Day1</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-1ddb21c2f84686f497aff9e1fdc170fd.css">
+  <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="index_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <style>
+  .center-xy {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translateY(-50%), translateX(-50%);
+  transform: translateY(-50%), translateX(-50%);
+  }
+  .text-center {
+  text-align: center;
+  }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">App modernization for Azure Day1</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="什麼是-microsoft-azure" class="slide level2">
+<h2>什麼是 Microsoft Azure？</h2>
+<p>Microsoft Azure 是 Microsoft 提供的 Cloud Computing Platform，讓組織透過雲端資源建置、部署及管理應用程式。</p>
+<h3 id="azure-的主要特色">Azure 的主要特色</h3>
+<ul>
+<li><strong>On-demand Resources</strong>：依需求配置運算、儲存與網路資源。</li>
+<li><strong>Elasticity</strong>：根據工作負載調整資源容量。</li>
+<li><strong>Global Infrastructure</strong>：利用全球資料中心部署應用程式。</li>
+<li><strong>Managed Services</strong>：減少基礎架構管理負擔。</li>
+<li><strong>Pay-as-you-go</strong>：依服務的計費模式及實際使用情況支付費用。</li>
+</ul>
+<h3 id="常見應用情境">常見應用情境</h3>
+<ul>
+<li>Web Applications 與 REST APIs</li>
+<li>Database Hosting</li>
+<li>Application Modernization</li>
+<li>Backup &amp; Disaster Recovery</li>
+<li>AI 與 Data Analytics</li>
+</ul>
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/On-prem_vs_Azure.png" class="r-stretch"></section>
+<section id="雲端運算與服務模型iaaspaassaas" class="slide level2">
+<h2>雲端運算與服務模型：IaaS、PaaS、SaaS</h2>
+<p>Cloud Computing 依照服務供應商與使用者的管理責任，分為三種主要型態。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>模型</th>
+<th>說明</th>
+<th>Azure 範例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>IaaS</td>
+<td>使用者管理作業系統與應用程式</td>
+<td>Azure Virtual Machines</td>
+</tr>
+<tr class="even">
+<td>PaaS</td>
+<td>使用者主要管理應用程式與資料</td>
+<td>Azure App Service</td>
+</tr>
+<tr class="odd">
+<td>SaaS</td>
+<td>使用者直接使用完整軟體服務</td>
+<td>Microsoft 365</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shared-responsibility-model">Shared Responsibility Model</h3>
+<ul>
+<li><strong>IaaS</strong>：使用者負責較多基礎架構設定。</li>
+<li><strong>PaaS</strong>：Azure 管理作業系統及部分平台元件。</li>
+<li><strong>SaaS</strong>：服務供應商負責大部分應用程式平台管理。</li>
+</ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>App Modernization 除了由地上雲之外，還會評估如何從 IaaS 轉向 PaaS，以降低維運負擔。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="section-1" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/shared_responsibility.png" class="r-stretch"></section>
+<section id="azure-全球基礎架構regions-與-availability-zones" class="slide level2">
+<h2>Azure 全球基礎架構：Regions 與 Availability Zones</h2>
+<h3 id="azure-region">Azure Region</h3>
+<ul>
+<li>Azure 資料中心部署的地理區域。</li>
+<li>部署 Azure 資源時的重要選項。</li>
+<li>選擇 Region 時需考量延遲、法規、服務可用性及成本。</li>
+</ul>
+<h3 id="availability-zone">Availability Zone</h3>
+<ul>
+<li>Region 內具備獨立電力、冷卻及網路基礎設施的資料中心群組。</li>
+<li>協助降低單一資料中心故障的影響。</li>
+<li>不同 Azure 服務對 Availability Zones 的支援方式可能不同。</li>
+</ul>
+<h3 id="region-selection-considerations">Region Selection Considerations</h3>
+<ol type="1">
+<li>Data Residency</li>
+<li>Latency</li>
+<li>Service Availability</li>
+<li>Disaster Recovery</li>
+<li>Pricing</li>
+</ol>
+</section>
+<section id="section-2" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/Azure_availability_zone.png" class="r-stretch"><div style="text-align: center;">
+<p><a href="https://learn.microsoft.com/azure/reliability/regions-paired">Azure Regions Paired Documentation</a></p>
+</div>
+</section>
+<section id="azure-資源組織架構" class="slide level2">
+<h2>Azure 資源組織架構</h2>
+<p>Azure 使用階層式架構組織與管理資源。</p>
+<h3 id="主要組成">主要組成</h3>
+<ul>
+<li><strong>Management Group</strong>：跨 Subscription 的治理範圍。</li>
+<li><strong>Subscription</strong>：資源管理、存取控制與計費邊界。</li>
+<li><strong>Resource Group</strong>：相關 Azure 資源的邏輯容器。</li>
+<li><strong>Resource</strong>：實際部署的 Azure 服務執行個體。<br><span style="font-size: 0.9em;">(ex: <strong>Web App</strong>, <strong>Azure SQL Database</strong>, <strong>Azure Functions</strong>, <strong>Blob Storage</strong>)</span></li>
+</ul>
+<h4 id="資源階層">資源階層</h4>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>Management Group</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>└── Subscription</span>
+<span id="cb1-3"><a href="" aria-label="3"></a>    └── Resource Group</span>
+<span id="cb1-4"><a href="" aria-label="4"></a>        ├── App Service Plan</span>
+<span id="cb1-5"><a href="" aria-label="5"></a>        ├── Web App</span>
+<span id="cb1-6"><a href="" aria-label="6"></a>        └── Azure SQL Database</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="azure-resource-managerarm">Azure Resource Manager（ARM）</h3>
+<ul>
+<li>Azure 的資源部署與管理服務。</li>
+<li>提供一致的 Resource Management API。</li>
+<li>支援 Azure Portal、Azure CLI、PowerShell 與 IaC。</li>
+</ul>
+</section>
+<section id="azure-資源管理與治理基礎" class="slide level2">
+<h2>Azure 資源管理與治理基礎</h2>
+<p>Azure Governance 確保雲端資源符合組織的安全性、合規性及成本管理要求。</p>
+<h3 id="主要治理工具">主要治理工具</h3>
+<ul>
+<li><strong>Azure RBAC</strong>：控制使用者及工作負載的資源存取權限。</li>
+<li><strong>Azure Policy</strong>：評估及強制執行資源治理規則。</li>
+<li><strong>Resource Locks</strong>：降低資源遭到意外刪除或修改的風險。</li>
+<li><strong>Tags</strong>：依部門、環境或專案分類資源。</li>
+<li><strong>Azure Cost Management</strong>：分析與管理雲端支出。</li>
+</ul>
+<h3 id="治理範例">治理範例</h3>
+<ul>
+<li>使用 Tags 區分 Development、Test 與 Production。</li>
+<li>使用 Azure Policy 限制可部署的 Regions。</li>
+<li>使用 RBAC 實作 Least Privilege。</li>
+</ul>
+</section>
+<section id="section-3" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/Azure_governance.png" class="r-stretch"><div style="text-align: center;">
+<p><a href="https://learn.microsoft.com/en-us/azure/governance/">Azure Governance Documentation</a></p>
+<p><a href="https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources">Azure Resource Locks Documentation</a></p>
+</div>
+</section>
+<section id="azure-compute-服務概觀" class="slide level2">
+<h2>Azure Compute 服務概觀</h2>
+<p>Azure 提供多種 Compute Services，適合不同的應用程式架構。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Azure Service</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Azure Virtual Machines</td>
+<td>傳統 VM-based Workloads</td>
+</tr>
+<tr class="even">
+<td>Azure App Service</td>
+<td>Web Applications 與 APIs</td>
+</tr>
+<tr class="odd">
+<td>Azure Container Apps</td>
+<td>Containerized Applications</td>
+</tr>
+<tr class="even">
+<td>Azure Kubernetes Service（AKS）</td>
+<td>Kubernetes-based Workloads</td>
+</tr>
+<tr class="odd">
+<td>Azure Functions</td>
+<td>Event-driven Serverless Applications</td>
+</tr>
+</tbody>
+</table>
+<h3 id="選擇-compute-service-的考量">選擇 Compute Service 的考量</h3>
+<ul>
+<li>Infrastructure Control</li>
+<li>Operational Complexity</li>
+<li>Scalability</li>
+<li>Application Architecture</li>
+<li>Cost</li>
+</ul>
+<p><strong>課程情境：</strong> ASP.NET Core Web Application 選擇 Azure App Service 作為主要 Hosting Platform。</p>
+<p><strong>建議視覺：</strong> Azure Compute Services Comparison。</p>
+</section>
+<section id="azure-storage-與-database-服務" class="slide level2">
+<h2>Azure Storage 與 Database 服務</h2>
+<h3 id="azure-storage-services">Azure Storage Services</h3>
+<ul>
+<li><strong>Azure Blob Storage</strong>：Object Storage。</li>
+<li><strong>Azure Files</strong>：Managed File Shares。</li>
+<li><strong>Azure Queue Storage</strong>：Message Queuing。</li>
+<li><strong>Azure Managed Disks</strong>：VM Block Storage。</li>
+</ul>
+<h3 id="azure-database-services">Azure Database Services</h3>
+<ul>
+<li><strong>Azure SQL Database</strong>：Managed Relational Database。</li>
+<li><strong>Azure SQL Managed Instance</strong>：具備較高 SQL Server 相容性的 PaaS 選項。</li>
+<li><strong>Azure Cosmos DB</strong>：Distributed NoSQL Database。</li>
+<li><strong>Azure Database for PostgreSQL</strong>：Managed PostgreSQL。</li>
+</ul>
+<h3 id="選擇資料服務的考量">選擇資料服務的考量</h3>
+<ul>
+<li>Relational vs.&nbsp;NoSQL</li>
+<li>Transaction Requirements</li>
+<li>Scalability</li>
+<li>Compatibility</li>
+<li>Management Responsibility</li>
+</ul>
+<p><strong>課程情境：</strong> Day 2 將 SQL Server 資料庫移轉至 Azure SQL Database。</p>
+</section>
+<section id="azure-networking-基礎" class="slide level2">
+<h2>Azure Networking 基礎</h2>
+<h3 id="azure-virtual-networkvnet">Azure Virtual Network（VNet）</h3>
+<ul>
+<li>在 Azure 中建立邏輯隔離的網路環境。</li>
+<li>支援 Subnets、Routing 及網路連線控制。</li>
+</ul>
+<h3 id="主要-networking-components">主要 Networking Components</h3>
+<ul>
+<li><strong>Subnet</strong>：將 VNet 劃分為不同網路區段。</li>
+<li><strong>Network Security Group（NSG）</strong>：控制允許或拒絕的網路流量。</li>
+<li><strong>Public IP Address</strong>：提供公網 IP 位址。</li>
+<li><strong>Private Endpoint</strong>：透過 Private Link 提供 Azure 服務的私有連線端點。</li>
+<li><strong>Azure Load Balancer</strong>：Layer 4 Traffic Distribution。</li>
+<li><strong>Application Gateway</strong>：Layer 7 Application Delivery。</li>
+</ul>
+<h3 id="重要觀念">重要觀念</h3>
+<ul>
+<li>Public Connectivity 不等於 Private Connectivity。</li>
+<li>Network Security 與 Identity Security 需要搭配使用。</li>
+<li>PaaS 服務不一定需要直接部署在 VNet 內。</li>
+</ul>
+<p><strong>建議視覺：</strong> Azure VNet、Subnet 與 Private Endpoint 示意圖。</p>
+</section>
+<section id="microsoft-entra-id-與-azure-rbac" class="slide level2">
+<h2>Microsoft Entra ID 與 Azure RBAC</h2>
+<h3 id="microsoft-entra-id">Microsoft Entra ID</h3>
+<ul>
+<li>Microsoft 的 Cloud Identity and Access Management 服務。</li>
+<li>管理 Users、Groups、Applications 與 Service Principals。</li>
+<li>支援 Authentication、Single Sign-On 與 Conditional Access。</li>
+</ul>
+<h3 id="azure-rbac">Azure RBAC</h3>
+<ul>
+<li>控制誰可以對 Azure Resources 執行哪些管理動作。</li>
+<li>由 Security Principal、Role Definition 與 Scope 組成。</li>
+</ul>
+<h3 id="常見-azure-roles">常見 Azure Roles</h3>
+<ul>
+<li>Owner</li>
+<li>Contributor</li>
+<li>Reader</li>
+<li>User Access Administrator</li>
+</ul>
+<h3 id="authentication-vs.-authorization">Authentication vs.&nbsp;Authorization</h3>
+<ul>
+<li><strong>Authentication</strong>：確認身分。</li>
+<li><strong>Authorization</strong>：決定可執行的操作。</li>
+</ul>
+<p><strong>課程延伸：</strong> Day 3 將介紹 Microsoft Entra ID、MSAL 與 Managed Identity。</p>
+</section>
+<section id="azure-應用程式託管模型" class="slide level2">
+<h2>Azure 應用程式託管模型</h2>
+<p>應用程式可依照架構及管理需求，選擇不同的 Azure Hosting Models。</p>
+<h3 id="主要-hosting-models">主要 Hosting Models</h3>
+<ol type="1">
+<li>VM-based Hosting</li>
+<li>Platform as a Service</li>
+<li>Container-based Hosting</li>
+<li>Kubernetes-based Hosting</li>
+<li>Serverless Hosting</li>
+</ol>
+<h3 id="選擇時需要考量">選擇時需要考量</h3>
+<ul>
+<li>Application Runtime</li>
+<li>Infrastructure Management</li>
+<li>Scaling Requirements</li>
+<li>Deployment Complexity</li>
+<li>Operational Cost</li>
+</ul>
+<h3 id="現代化方向">現代化方向</h3>
+<ul>
+<li>傳統 VM Hosting 可以評估轉向 PaaS。</li>
+<li>Monolithic Applications 可依需求進行 Containerization。</li>
+<li>Event-driven Workloads 可評估 Serverless。</li>
+</ul>
+<p><strong>建議視覺：</strong> Hosting Models 與管理責任比較圖。</p>
+</section>
+<section id="azure-app-service-基礎" class="slide level2">
+<h2>Azure App Service 基礎</h2>
+<p>Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 的 Managed Platform。</p>
+<h3 id="主要特色">主要特色</h3>
+<ul>
+<li>支援 ASP.NET Core、Java、Node.js、Python 等 Runtime。</li>
+<li>支援 Windows 與 Linux Hosting。</li>
+<li>整合 CI/CD Deployment。</li>
+<li>提供 HTTPS、Custom Domains 與 Authentication 功能。</li>
+<li>支援 Scaling 與 Deployment Slots，實際能力取決於方案。</li>
+</ul>
+<h3 id="適合情境">適合情境</h3>
+<ul>
+<li>ASP.NET Core MVC Applications</li>
+<li>REST APIs</li>
+<li>Business Web Applications</li>
+<li>Traditional Web Application Modernization</li>
+</ul>
+<p><strong>課程情境：</strong> 將既有 ASP.NET Core 應用程式部署至 Azure App Service。</p>
+</section>
+<section id="azure-app-service-架構plansweb-apps-與-scaling" class="slide level2">
+<h2>Azure App Service 架構：Plans、Web Apps 與 Scaling</h2>
+<h3 id="app-service-plan">App Service Plan</h3>
+<ul>
+<li>定義應用程式使用的運算資源。</li>
+<li>決定 Pricing Tier、Instance Size 與 Scaling 能力。</li>
+<li>多個 Web Apps 可以共用同一個 App Service Plan。</li>
+</ul>
+<h3 id="web-app">Web App</h3>
+<ul>
+<li>承載應用程式程式碼。</li>
+<li>設定 Runtime Stack。</li>
+<li>管理 Application Settings。</li>
+<li>提供應用程式存取端點。</li>
+</ul>
+<h3 id="scaling-options">Scaling Options</h3>
+<ul>
+<li><strong>Scale Up</strong>：增加 Instance 的運算規格。</li>
+<li><strong>Scale Out</strong>：增加執行個體數量。</li>
+</ul>
+<h3 id="deployment-slots">Deployment Slots</h3>
+<ul>
+<li>支援 Staging 與 Production 部署。</li>
+<li>可用於降低部署風險。</li>
+<li>需確認所選 Pricing Tier 是否支援。</li>
+</ul>
+<p><strong>建議視覺：</strong> App Service Plan、Web Apps 與 Instances 關係圖。</p>
+</section>
+<section id="azure-container-appsaks-與-azure-functions" class="slide level2">
+<h2>Azure Container Apps、AKS 與 Azure Functions</h2>
+<h3 id="azure-container-apps">Azure Container Apps</h3>
+<ul>
+<li>Managed Container Hosting。</li>
+<li>適合 Microservices、APIs 與 Background Processing。</li>
+<li>支援 Event-driven Scaling。</li>
+</ul>
+<h3 id="azure-kubernetes-serviceaks">Azure Kubernetes Service（AKS）</h3>
+<ul>
+<li>Managed Kubernetes。</li>
+<li>適合需要 Kubernetes Orchestration 的應用程式。</li>
+<li>提供較高的 Container Platform 控制能力。</li>
+</ul>
+<h3 id="azure-functions">Azure Functions</h3>
+<ul>
+<li>Event-driven Serverless Compute。</li>
+<li>適合短時間任務、事件處理與自動化工作。</li>
+</ul>
+<h3 id="比較重點">比較重點</h3>
+<ul>
+<li>Deployment Model</li>
+<li>Operational Complexity</li>
+<li>Scaling</li>
+<li>Infrastructure Control</li>
+</ul>
+<p><strong>建議視覺：</strong> App Service、Container Apps、AKS 與 Functions 定位比較。</p>
+</section>
+<section id="如何選擇適合的-azure-應用程式託管服務" class="slide level2">
+<h2>如何選擇適合的 Azure 應用程式託管服務</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>需求</th>
+<th>建議優先評估</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>傳統 ASP.NET Core Web App</td>
+<td>Azure App Service</td>
+</tr>
+<tr class="even">
+<td>Containerized API / Microservices</td>
+<td>Azure Container Apps</td>
+</tr>
+<tr class="odd">
+<td>Kubernetes Platform Requirements</td>
+<td>AKS</td>
+</tr>
+<tr class="even">
+<td>Event-driven Processing</td>
+<td>Azure Functions</td>
+</tr>
+<tr class="odd">
+<td>需要完整 OS Control</td>
+<td>Azure Virtual Machines</td>
+</tr>
+</tbody>
+</table>
+<h3 id="architecture-decision-factors">Architecture Decision Factors</h3>
+<ul>
+<li>Application Compatibility</li>
+<li>Operational Requirements</li>
+<li>Security Requirements</li>
+<li>Scalability</li>
+<li>Cost</li>
+<li>Team Skills</li>
+</ul>
+<h3 id="課程決策為什麼選擇-app-service">課程決策：為什麼選擇 App Service？</h3>
+<ul>
+<li>降低 Infrastructure Management。</li>
+<li>簡化 ASP.NET Core Deployment。</li>
+<li>方便整合 Azure SQL、Managed Identity 與 GitHub Actions。</li>
+</ul>
+</section>
+<section id="應用程式現代化application-modernization簡介" class="slide level2">
+<h2>應用程式現代化（Application Modernization）簡介</h2>
+<p>Application Modernization 是改善既有應用程式架構、部署方式及營運模式的過程。</p>
+<h3 id="常見-modernization-drivers">常見 Modernization Drivers</h3>
+<ul>
+<li>Legacy Technology</li>
+<li>High Maintenance Cost</li>
+<li>Limited Scalability</li>
+<li>Security Requirements</li>
+<li>Slow Release Cycles</li>
+<li>Business Agility</li>
+</ul>
+<h3 id="modernization-goals">Modernization Goals</h3>
+<ul>
+<li>Improve Reliability</li>
+<li>Increase Scalability</li>
+<li>Reduce Operational Overhead</li>
+<li>Improve Security</li>
+<li>Enable Continuous Delivery</li>
+</ul>
+<p><strong>重要觀念：</strong> Application Modernization 不一定代表重新開發整個系統。</p>
+</section>
+<section id="應用程式現代化的-6rs-策略" class="slide level2">
+<h2>應用程式現代化的 6Rs 策略</h2>
+<p>本課程採用以下 6Rs 分類作為教學模型。</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Strategy</th>
+<th>說明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Rehost</td>
+<td>將應用程式移轉至新的 Hosting Environment，盡量不修改程式</td>
+</tr>
+<tr class="even">
+<td>Replatform</td>
+<td>調整底層平台，減少維運負擔</td>
+</tr>
+<tr class="odd">
+<td>Refactor</td>
+<td>改善程式碼或內部設計</td>
+</tr>
+<tr class="even">
+<td>Rearchitect</td>
+<td>重新設計應用程式架構</td>
+</tr>
+<tr class="odd">
+<td>Rebuild</td>
+<td>重新開發應用程式</td>
+</tr>
+<tr class="even">
+<td>Replace</td>
+<td>使用其他產品或 SaaS 取代</td>
+</tr>
+</tbody>
+</table>
+<p><strong>補充：</strong> 不同 Cloud Adoption Framework 及 Migration Methodology 對 Rs 的分類可能不同，例如 Retire、Retain 等。</p>
+<h3 id="課程情境">課程情境</h3>
+<ul>
+<li>App Service：Replatform。</li>
+<li>Azure SQL Database：Database Replatform。</li>
+<li>Managed Identity：Security Modernization。</li>
+<li>GitHub Actions：Deployment Modernization。</li>
+</ul>
+<p><strong>建議視覺：</strong> 6Rs Modernization Strategy Diagram。</p>
+</section>
+<section id="如何選擇適合的應用程式現代化策略" class="slide level2">
+<h2>如何選擇適合的應用程式現代化策略</h2>
+<h3 id="評估面向">評估面向</h3>
+<ol type="1">
+<li>Business Requirements</li>
+<li>Application Architecture</li>
+<li>Technical Debt</li>
+<li>Database Dependencies</li>
+<li>Security Requirements</li>
+<li>Migration Cost and Risk</li>
+</ol>
+<h3 id="範例情境">範例情境</h3>
+<p>既有 ASP.NET Core 應用程式：</p>
+<ul>
+<li>部署於 On-premises Windows Server。</li>
+<li>使用 SQL Server。</li>
+<li>採用手動部署。</li>
+<li>使用傳統 Connection String 管理資料庫帳密。</li>
+</ul>
+<h3 id="建議-modernization-path">建議 Modernization Path</h3>
+<ol type="1">
+<li>將 Web Application 部署至 App Service。</li>
+<li>將 SQL Server 移轉至 Azure SQL Database。</li>
+<li>導入 Managed Identity。</li>
+<li>使用 GitHub Actions 自動化部署。</li>
+</ol>
+<p><strong>建議視覺：</strong> Application Modernization Roadmap。</p>
+</section>
+<section id="azure-well-architected-framework-簡介" class="slide level2">
+<h2>Azure Well-Architected Framework 簡介</h2>
+<p>Azure Well-Architected Framework 提供設計及改善 Azure Workloads 的架構原則。</p>
+<h3 id="five-pillars">Five Pillars</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Pillar</th>
+<th>核心目標</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reliability</td>
+<td>確保系統可用性與復原能力</td>
+</tr>
+<tr class="even">
+<td>Security</td>
+<td>保護應用程式、資料及身分</td>
+</tr>
+<tr class="odd">
+<td>Cost Optimization</td>
+<td>控制成本並提升資源使用效率</td>
+</tr>
+<tr class="even">
+<td>Operational Excellence</td>
+<td>改善部署、監控及維運流程</td>
+</tr>
+<tr class="odd">
+<td>Performance Efficiency</td>
+<td>有效運用資源並支援負載成長</td>
+</tr>
+</tbody>
+</table>
+<p>這五個 Pillars 需要依據實際 Business Requirements 進行權衡。</p>
+<p><strong>建議視覺：</strong> Well-Architected Framework Five Pillars。</p>
+</section>
+<section id="高可用性availability與擴展性scalability設計" class="slide level2">
+<h2>高可用性（Availability）與擴展性（Scalability）設計</h2>
+<h3 id="availability">Availability</h3>
+<ul>
+<li>確保服務在預期時間內可正常使用。</li>
+<li>考量 Redundancy 與 Failure Recovery。</li>
+<li>使用適當的 Azure Service Features 降低故障風險。</li>
+</ul>
+<h3 id="scalability">Scalability</h3>
+<ul>
+<li><strong>Vertical Scaling</strong>：增加單一 Instance 的資源。</li>
+<li><strong>Horizontal Scaling</strong>：增加 Instances 數量。</li>
+<li><strong>Autoscaling</strong>：根據預設規則或負載需求調整容量。</li>
+</ul>
+<h3 id="設計考量">設計考量</h3>
+<ul>
+<li>Stateless Application Design</li>
+<li>Session State Management</li>
+<li>Database Bottlenecks</li>
+<li>Health Monitoring</li>
+<li>Service Limits</li>
+</ul>
+<p><strong>建議視覺：</strong> Scale Up 與 Scale Out 比較圖。</p>
+</section>
+<section id="azure-安全性與成本最佳化考量" class="slide level2">
+<h2>Azure 安全性與成本最佳化考量</h2>
+<h3 id="security-best-practices">Security Best Practices</h3>
+<ul>
+<li>使用 Least Privilege。</li>
+<li>優先採用 Microsoft Entra ID。</li>
+<li>使用 Managed Identity 降低 Credentials Management。</li>
+<li>保護 Network Connectivity。</li>
+<li>啟用 Logging 與 Monitoring。</li>
+</ul>
+<h3 id="cost-optimization">Cost Optimization</h3>
+<ul>
+<li>選擇合適的 Pricing Tier。</li>
+<li>避免 Overprovisioning。</li>
+<li>使用 Tags 分類成本。</li>
+<li>設定 Budgets 與 Cost Alerts。</li>
+<li>定期檢視資源使用率。</li>
+</ul>
+<h3 id="課程情境-1">課程情境</h3>
+<ul>
+<li>Day 1：選擇適當的 App Service Plan。</li>
+<li>Day 2：評估 Azure SQL Database 成本。</li>
+<li>Day 3：強化 Security 與 Monitoring。</li>
+</ul>
+</section>
+<section id="infrastructure-as-codeiac基礎概念" class="slide level2">
+<h2>Infrastructure as Code（IaC）基礎概念</h2>
+<p>Infrastructure as Code（IaC）是使用程式碼描述及管理 Infrastructure 的方法。</p>
+<h3 id="傳統-infrastructure-provisioning">傳統 Infrastructure Provisioning</h3>
+<ul>
+<li>手動操作 Azure Portal。</li>
+<li>設定容易產生差異。</li>
+<li>難以重複建立一致環境。</li>
+</ul>
+<h3 id="infrastructure-as-code">Infrastructure as Code</h3>
+<ul>
+<li>使用程式碼定義 Infrastructure。</li>
+<li>支援 Version Control。</li>
+<li>可透過 CI/CD 自動化部署。</li>
+<li>提升 Repeatability 與 Consistency。</li>
+</ul>
+<h3 id="主要-iac-工具">主要 IaC 工具</h3>
+<ul>
+<li>Azure Bicep</li>
+<li>ARM Templates</li>
+<li>Terraform</li>
+</ul>
+<h3 id="declarative-vs.-imperative">Declarative vs.&nbsp;Imperative</h3>
+<ul>
+<li><strong>Declarative</strong>：描述期望的資源狀態。</li>
+<li><strong>Imperative</strong>：描述執行的操作步驟。</li>
+</ul>
+</section>
+<section id="slide-22azure-bicep-簡介" class="slide level2">
+<h2>Slide 22：Azure Bicep 簡介</h2>
+<p>Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code Language，可透過 Azure Resource Manager 部署及管理 Azure Resources。</p>
+<h3 id="主要特色-1">主要特色</h3>
+<ul>
+<li>Declarative Syntax</li>
+<li>Parameters</li>
+<li>Resource Declarations</li>
+<li>Modules</li>
+<li>Outputs</li>
+<li>Integration with Azure CLI</li>
+</ul>
+<h3 id="簡化的-bicep-範例">簡化的 Bicep 範例</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bicep number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="" aria-label="1"></a>param location string = resourceGroup().location</span>
+<span id="cb2-2"><a href="" aria-label="2"></a></span>
+<span id="cb2-3"><a href="" aria-label="3"></a>resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>  name: 'asp-modernization-demo'</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>  location: location</span>
+<span id="cb2-6"><a href="" aria-label="6"></a>  sku: {</span>
+<span id="cb2-7"><a href="" aria-label="7"></a>    name: 'B1'</span>
+<span id="cb2-8"><a href="" aria-label="8"></a>  }</span>
+<span id="cb2-9"><a href="" aria-label="9"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="部署指令">部署指令</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
+<span id="cb3-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-modernization-demo <span class="dt">\</span></span>
+<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> main.bicep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="教學重點">教學重點</h3>
+<ul>
+<li>Bicep 定義 Azure Infrastructure。</li>
+<li>ARM 負責資源部署與管理。</li>
+<li>Day 3 將示範 GitHub Actions 如何執行 Bicep Deployment。</li>
+</ul>
+<p><strong>建議視覺：</strong> Bicep → ARM → Azure Resources。</p>
+</section>
+<section id="lab-1實作情境架構與學習目標" class="slide level2">
+<h2>Lab 1：實作情境、架構與學習目標</h2>
+<p><strong>Lab Title：Deploy ASP.NET Core to Azure App Service</strong></p>
+<h3 id="scenario">Scenario</h3>
+<p>某企業目前使用 On-premises Infrastructure 執行 ASP.NET Core Web Application，希望將應用程式移轉至 Azure，以降低基礎架構管理成本。</p>
+<h3 id="lab-objectives">Lab Objectives</h3>
+<ol type="1">
+<li>熟悉 Azure Portal。</li>
+<li>建立 Azure Resource Group。</li>
+<li>建立 Azure App Service。</li>
+<li>部署 ASP.NET Core Application。</li>
+<li>驗證應用程式是否正常運作。</li>
+</ol>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Azure Subscription</li>
+<li>Azure Portal Access</li>
+<li>ASP.NET Core Sample Application</li>
+<li>.NET SDK</li>
+<li>VS Code</li>
+<li>Azure CLI</li>
+</ul>
+<h3 id="expected-result">Expected Result</h3>
+<p>ASP.NET Core Application 成功部署並可透過 HTTPS 存取。</p>
+</section>
+<section id="探索-azure-portal-與-resource-groups" class="slide level2">
+<h2>探索 Azure Portal 與 Resource Groups</h2>
+<h3 id="step-1登入-azure-portal">Step 1：登入 Azure Portal</h3>
+<ul>
+<li>使用 Azure Account 登入。</li>
+<li>確認目前使用的 Subscription。</li>
+<li>熟悉 Azure Portal Navigation。</li>
+</ul>
+<h3 id="step-2建立-resource-group">Step 2：建立 Resource Group</h3>
+<ol type="1">
+<li>搜尋 Resource Groups。</li>
+<li>選擇 Create。</li>
+<li>選擇 Subscription。</li>
+<li>輸入 Resource Group Name。</li>
+<li>選擇 Azure Region。</li>
+<li>Review + Create。</li>
+</ol>
+<h3 id="建議命名">建議命名</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="" aria-label="1"></a>rg-appmodernization-dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="驗證">驗證</h3>
+<ul>
+<li>Resource Group 已成功建立。</li>
+<li>Resource Group 位於預期的 Subscription。</li>
+</ul>
+</section>
+<section id="建立-azure-app-service" class="slide level2">
+<h2>建立 Azure App Service</h2>
+<h3 id="step-1建立-web-app">Step 1：建立 Web App</h3>
+<ol type="1">
+<li>在 Azure Portal 搜尋 App Services。</li>
+<li>選擇 Create Web App。</li>
+<li>選擇 Resource Group。</li>
+<li>輸入唯一的 Web App Name。</li>
+<li>選擇 Publish：Code。</li>
+<li>選擇適當的 .NET Runtime Stack。</li>
+<li>選擇 Operating System。</li>
+<li>選擇 Region。</li>
+</ol>
+<h3 id="step-2設定-app-service-plan">Step 2：設定 App Service Plan</h3>
+<ul>
+<li>建立新的 App Service Plan。</li>
+<li>選擇符合 Lab 需求的 Pricing Tier。</li>
+<li>確認預估成本。</li>
+</ul>
+<h3 id="step-3部署">Step 3：部署</h3>
+<ul>
+<li>Review + Create。</li>
+<li>等待 Azure 完成 Resource Provisioning。</li>
+</ul>
+<h3 id="驗證-1">驗證</h3>
+<ul>
+<li>Web App Provisioning Status 為成功。</li>
+<li>Web App 已取得預設 HTTPS URL。</li>
+</ul>
+</section>
+<section id="部署-asp.net-core-應用程式" class="slide level2">
+<h2>部署 ASP.NET Core 應用程式</h2>
+<h3 id="step-1準備-sample-application">Step 1：準備 Sample Application</h3>
+<ul>
+<li>開啟 VS Code。</li>
+<li>載入 Instructor-provided ASP.NET Core Application。</li>
+<li>確認 .NET SDK 與專案 Target Framework 相容。</li>
+</ul>
+<h3 id="step-2build-application">Step 2：Build Application</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> restore</span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="ex">dotnet</span> build</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="step-3publish-application">Step 3：Publish Application</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> publish <span class="at">-c</span> Release <span class="at">-o</span> ./publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="step-4deploy-to-azure-app-service">Step 4：Deploy to Azure App Service</h3>
+<p>使用預先準備的 ZIP Deployment Package，或 Instructor-provided Deployment Script。</p>
+<h3 id="step-5確認部署結果">Step 5：確認部署結果</h3>
+<ul>
+<li>開啟 Azure App Service。</li>
+<li>瀏覽 Application URL。</li>
+<li>確認首頁正常顯示。</li>
+</ul>
+<p><strong>教學提醒：</strong> Day 1 先完成應用程式部署，Day 2 再整合 Azure SQL Database。</p>
+</section>
+<section id="驗證部署結果與-troubleshooting" class="slide level2">
+<h2>驗證部署結果與 Troubleshooting</h2>
+<h3 id="deployment-validation-checklist">Deployment Validation Checklist</h3>
+<ul>
+<li>App Service 狀態為 Running。</li>
+<li>Application URL 可正常存取。</li>
+<li>HTTPS 正常運作。</li>
+<li>ASP.NET Core Application 正常啟動。</li>
+<li>Application Settings 符合預期。</li>
+</ul>
+<h3 id="常見問題">常見問題</h3>
+<ul>
+<li>Runtime Version Mismatch</li>
+<li>Application Startup Failure</li>
+<li>Incorrect Deployment Package</li>
+<li>Missing Configuration</li>
+<li>HTTP 500 Errors</li>
+</ul>
+<h3 id="troubleshooting-tools">Troubleshooting Tools</h3>
+<ul>
+<li>App Service Log Stream</li>
+<li>Application Logs</li>
+<li>Deployment Logs</li>
+<li>Azure Portal Diagnostics</li>
+</ul>
+<h3 id="lab-completion-criteria">Lab Completion Criteria</h3>
+<ul>
+<li>成功建立 Azure App Service。</li>
+<li>成功部署 ASP.NET Core Application。</li>
+<li>能透過瀏覽器正常存取應用程式。</li>
+</ul>
+</section>
+<section id="day-1-課程總結與重點回顧" class="slide level2">
+<h2>Day 1 課程總結與重點回顧</h2>
+<h3 id="azure-fundamentals">Azure Fundamentals</h3>
+<ul>
+<li>Cloud Computing Models</li>
+<li>Azure Regions</li>
+<li>Subscriptions 與 Resource Groups</li>
+<li>Azure Core Services</li>
+</ul>
+<h3 id="application-hosting">Application Hosting</h3>
+<ul>
+<li>Azure Virtual Machines</li>
+<li>Azure App Service</li>
+<li>Azure Container Apps</li>
+<li>AKS</li>
+<li>Azure Functions</li>
+</ul>
+<h3 id="application-modernization">Application Modernization</h3>
+<ul>
+<li>6Rs Strategies</li>
+<li>Modernization Assessment</li>
+<li>Azure Well-Architected Framework</li>
+</ul>
+<h3 id="infrastructure-automation">Infrastructure Automation</h3>
+<ul>
+<li>Infrastructure as Code</li>
+<li>Azure Bicep</li>
+</ul>
+<h3 id="hands-on-achievement">Hands-on Achievement</h3>
+<ul>
+<li>成功將 ASP.NET Core Application 部署至 Azure App Service。</li>
+</ul>
+<h3 id="day-2-preview">Day 2 Preview</h3>
+<ul>
+<li>Application Migration Assessment</li>
+<li>Azure SQL Database</li>
+<li>Azure Database Migration Service</li>
+<li>SQL Server Migration</li>
+<li>Application &amp; Database Integration</li>
+</ul>
+<h3 id="qa">Q&amp;A</h3>
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="index_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="index_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="index_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="index_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="index_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="index_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="index_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"right","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: false,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1400,
+
+        height: 1000,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+            let selectedAnnoteEl;
+            const selectorForAnnotation = ( cell, annotation) => {
+              let cellAttr = 'data-code-cell="' + cell + '"';
+              let lineAttr = 'data-code-annotation="' +  annotation + '"';
+              const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+              return selector;
+            }
+            const selectCodeLines = (annoteEl) => {
+              const doc = window.document;
+              const targetCell = annoteEl.getAttribute("data-target-cell");
+              const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+              const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+              const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+              const lineIds = lines.map((line) => {
+                return targetCell + "-" + line;
+              })
+              // Each band is positioned against its own containing block, which is
+              // not the offsetParent of the lines, so place it from client rects.
+              const placeBand = (band, firstEl, lastEl, codeBlock) => {
+                const container = band.offsetParent;
+                if (container === null) {
+                  return;
+                }
+                const containerRect = container.getBoundingClientRect();
+                // Reveal.js scales slides with a transform, so convert client
+                // pixels back to the CSS pixels of the container.
+                const scale = containerRect.height / container.offsetHeight || 1;
+                const firstRect = firstEl.getBoundingClientRect();
+                const lastRect = lastEl.getBoundingClientRect();
+                const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+                const height = (lastRect.bottom - firstRect.top) / scale;
+                band.style.top = top - 2 + "px";
+                band.style.height = height + 4 + "px";
+                if (codeBlock) {
+                  // Without the copy button wrapper, the containing block is wider
+                  // than the code block, so span the code block explicitly.
+                  const blockRect = codeBlock.getBoundingClientRect();
+                  band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+                  band.style.width = blockRect.width / scale + "px";
+                }
+              };
+              if (lineIds.length > 0) {
+                const el = window.document.getElementById(lineIds[0]);
+                const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                const parent = el.parentElement.parentElement;
+                // cook up a div (if necessary) and position it
+                let div = window.document.getElementById("code-annotation-line-highlight");
+                if (div === null) {
+                  div = window.document.createElement("div");
+                  div.setAttribute("id", "code-annotation-line-highlight");
+                  div.style.position = 'absolute';
+                  parent.appendChild(div);
+                }
+                placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+                let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                if (gutterDiv === null) {
+                  gutterDiv = window.document.createElement("div");
+                  gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                  gutterDiv.style.position = 'absolute';
+                  const codeCell = window.document.getElementById(targetCell);
+                  const gutter = codeCell.querySelector('.code-annotation-gutter');
+                  gutter.appendChild(gutterDiv);
+                }
+                placeBand(gutterDiv, el, lastEl);
+                selectedAnnoteEl = annoteEl;
+              }
+            };
+            const unselectCodeLines = () => {
+              const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+              elementsIds.forEach((elId) => {
+                const div = window.document.getElementById(elId);
+                if (div) {
+                  div.remove();
+                }
+              });
+              selectedAnnoteEl = undefined;
+            };
+              // Handle positioning of the toggle
+          window.addEventListener(
+            "resize",
+            throttle(() => {
+              elRect = undefined;
+              if (selectedAnnoteEl) {
+                selectCodeLines(selectedAnnoteEl);
+              }
+            }, 10)
+          );
+          function throttle(fn, ms) {
+          let throttle = false;
+          let timer;
+            return (...args) => {
+              if(!throttle) { // first call gets through
+                  fn.apply(this, args);
+                  throttle = true;
+              } else { // all the others get throttled
+                  if(timer) clearTimeout(timer); // cancel #2
+                  timer = setTimeout(() => {
+                    fn.apply(this, args);
+                    timer = throttle = false;
+                  }, ms);
+              }
+            };
+          }
+            // Attach click handler to the DT
+            const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+            for (const annoteDlNode of annoteDls) {
+              annoteDlNode.addEventListener('click', (event) => {
+                const clickedEl = event.target;
+                if (clickedEl !== selectedAnnoteEl) {
+                  unselectCodeLines();
+                  const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+                  if (activeEl) {
+                    activeEl.classList.remove('code-annotation-active');
+                  }
+                  selectCodeLines(clickedEl);
+                  clickedEl.classList.add('code-annotation-active');
+                } else {
+                  // Unselect the line
+                  unselectCodeLines();
+                  clickedEl.classList.remove('code-annotation-active');
+                }
+              });
+            }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
