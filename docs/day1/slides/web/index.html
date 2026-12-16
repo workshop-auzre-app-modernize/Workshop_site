@@ -243,6 +243,7 @@
 <img data-src="./pics/On-prem_vs_Azure.png" class="r-stretch"></section>
 <section id="雲端運算與服務模型iaaspaassaas" class="slide level2">
 <h2>雲端運算與服務模型：IaaS、PaaS、SaaS</h2>
+<p>&nbsp;</p>
 <p>Cloud Computing 依照服務供應商與使用者的管理責任，分為三種主要型態。</p>
 <table class="caption-top">
 <thead>
@@ -270,6 +271,7 @@
 </tr>
 </tbody>
 </table>
+<p>&nbsp;</p>
 <h3 id="shared-responsibility-model">Shared Responsibility Model</h3>
 <ul>
 <li><strong>IaaS</strong>：使用者負責較多基礎架構設定。</li>
@@ -282,10 +284,10 @@
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Tip</strong></p>
+<p><strong>App Modernization 方針</strong></p>
 </div>
 <div class="callout-content">
-<p>App Modernization 除了由地上雲之外，還會評估如何從 IaaS 轉向 PaaS，以降低維運負擔。</p>
+<p>App Modernization 除了從地上雲之外，還會評估如何從 IaaS 轉向 PaaS，以降低維運負擔。</p>
 </div>
 </div>
 </div>
@@ -324,7 +326,7 @@
 <p><a href="https://learn.microsoft.com/azure/reliability/regions-paired" target="_blank">Azure Regions Paired Documentation</a></p>
 </div>
 </section>
-<section id="azure-資源組織架構" class="slide level2">
+<section id="azure-資源組織架構" class="slide level2 scrollable">
 <h2>Azure 資源組織架構</h2>
 <p>Azure 使用階層式架構組織與管理資源。</p>
 <h3 id="主要組成">主要組成</h3>
@@ -332,22 +334,25 @@
 <li><strong>Management Group</strong>：跨 Subscription 的治理範圍。</li>
 <li><strong>Subscription</strong>：資源管理、存取控制與計費邊界。</li>
 <li><strong>Resource Group</strong>：相關 Azure 資源的邏輯容器。</li>
-<li><strong>Resource</strong>：實際部署的 Azure 服務執行個體。<br><span style="font-size: 0.9em;">(ex: <strong>Web App</strong>, <strong>Azure SQL Database</strong>, <strong>Azure Functions</strong>, <strong>Blob Storage</strong>)</span></li>
+<li><strong><em>Resource</em></strong>：實際部署的 Azure 服務執行個體。<br><span style="font-size: 0.9em;">(ex: <strong>Web App</strong>, <strong>Azure SQL Database</strong>, <strong>Azure Functions</strong>, <strong>Blob Storage</strong>)</span></li>
 </ul>
-<h4 id="資源階層">資源階層</h4>
+<h4 id="資源階層示意圖">資源階層示意圖</h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>Management Group</span>
 <span id="cb1-2"><a href="" aria-label="2"></a>└── Subscription</span>
 <span id="cb1-3"><a href="" aria-label="3"></a>    └── Resource Group</span>
 <span id="cb1-4"><a href="" aria-label="4"></a>        ├── App Service Plan</span>
 <span id="cb1-5"><a href="" aria-label="5"></a>        ├── Web App</span>
 <span id="cb1-6"><a href="" aria-label="6"></a>        └── Azure SQL Database</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="azure-resource-managerarm">Azure Resource Manager（ARM）</h3>
+</section>
+<section id="azure-resource-managerarm" class="slide level2">
+<h2>Azure Resource Manager（ARM）</h2>
 <ul>
 <li>Azure 的資源部署與管理服務。</li>
 <li>提供一致的 Resource Management API。</li>
-<li>支援 Azure Portal、Azure CLI、PowerShell 與 IaC。</li>
+<li>支援 Azure Portal、Azure CLI、Azure PowerShell Module 與 <em>IaC(Infrastructure as Code)</em>: <a href="https://github.com/Azure/bicep">Bicep</a>/<a href="https://www.terraform.io/">Terraform</a> 等工具。</li>
 </ul>
-</section>
+
+<img data-src="./pics/Azure_MgmtGroup_and_ARM.png" class="quarto-figure quarto-figure-center r-stretch"></section>
 <section id="azure-資源管理與治理基礎" class="slide level2">
 <h2>Azure 資源管理與治理基礎</h2>
 <p>Azure Governance 確保雲端資源符合組織的安全性、合規性及成本管理要求。</p>
@@ -522,7 +527,7 @@
 <h2></h2>
 
 <img data-src="./pics/Azure_private_network_traffic_flow.png" class="quarto-figure quarto-figure-center r-stretch"></section>
-<section id="microsoft-entra-id-與-azure-rbac" class="slide level2">
+<section id="microsoft-entra-id-與-azure-rbac" class="slide level2 scrollable">
 <h2>Microsoft Entra ID 與 Azure RBAC</h2>
 <h3 id="microsoft-entra-id">Microsoft Entra ID</h3>
 <ul>
@@ -542,14 +547,24 @@
 <li>Reader</li>
 <li>User Access Administrator</li>
 </ul>
-<h3 id="authentication-vs.-authorization">Authentication vs.&nbsp;Authorization</h3>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Authentication vs.&nbsp;Authorization</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li><strong>Authentication</strong>：確認身分。</li>
 <li><strong>Authorization</strong>：決定可執行的操作。</li>
 </ul>
-<p><strong>課程延伸：</strong> Day 3 將介紹 Microsoft Entra ID、MSAL 與 Managed Identity。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="azure-應用程式託管模型" class="slide level2">
+<section id="azure-應用程式託管模型" class="slide level2 scrollable">
 <h2>Azure 應用程式託管模型</h2>
 <p>應用程式可依照架構及管理需求，選擇不同的 Azure Hosting Models。</p>
 <h3 id="主要-hosting-models">主要 Hosting Models</h3>
@@ -568,36 +583,58 @@
 <li>Deployment Complexity</li>
 <li>Operational Cost</li>
 </ul>
-<h3 id="現代化方向">現代化方向</h3>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>現代化方向</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li>傳統 VM Hosting 可以評估轉向 PaaS。</li>
 <li>Monolithic Applications 可依需求進行 Containerization。</li>
-<li>Event-driven Workloads 可評估 Serverless。</li>
+<li>Event-driven Workloads 可評估 Serverless (Azure Functions)。</li>
 </ul>
-<p><strong>建議視覺：</strong> Hosting Models 與管理責任比較圖。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="azure-app-service-基礎" class="slide level2">
 <h2>Azure App Service 基礎</h2>
-<p>Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 的 Managed Platform。</p>
+<p>Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 的 Managed Platform (PaaS)。</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Azure App Service 也稱為 Azure Web App。</p>
+</div>
+</div>
+</div>
 <h3 id="主要特色">主要特色</h3>
 <ul>
 <li>支援 ASP.NET Core、Java、Node.js、Python 等 Runtime。</li>
 <li>支援 Windows 與 Linux Hosting。</li>
 <li>整合 CI/CD Deployment。</li>
 <li>提供 HTTPS、Custom Domains 與 Authentication 功能。</li>
-<li>支援 Scaling 與 Deployment Slots，實際能力取決於方案。</li>
+<li>支援 Scaling 與 Deployment Slots，實際能力取決於使用之SKU方案。</li>
 </ul>
 <h3 id="適合情境">適合情境</h3>
 <ul>
-<li>ASP.NET Core MVC Applications</li>
+<li>Web Frontend (ex: ASP.NET Core MVC Applications)</li>
 <li>REST APIs</li>
 <li>Business Web Applications</li>
 <li>Traditional Web Application Modernization</li>
 </ul>
-<p><strong>課程情境：</strong> 將既有 ASP.NET Core 應用程式部署至 Azure App Service。</p>
 </section>
-<section id="azure-app-service-架構plansweb-apps-與-scaling" class="slide level2">
-<h2>Azure App Service 架構：Plans、Web Apps 與 Scaling</h2>
+<section id="azure-app-service-架構planweb-app-與-scaling" class="slide level2 scrollable">
+<h2>Azure App Service 架構：Plan、Web App 與 Scaling</h2>
 <h3 id="app-service-plan">App Service Plan</h3>
 <ul>
 <li>定義應用程式使用的運算資源。</li>
@@ -622,10 +659,14 @@
 <li>可用於降低部署風險。</li>
 <li>需確認所選 Pricing Tier 是否支援。</li>
 </ul>
-<p><strong>建議視覺：</strong> App Service Plan、Web Apps 與 Instances 關係圖。</p>
 </section>
-<section id="azure-container-appsaks-與-azure-functions" class="slide level2">
+<section id="section-6" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/AzureWebApp_Scale_up_out.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="azure-container-appsaks-與-azure-functions" class="slide level2 scrollable">
 <h2>Azure Container Apps、AKS 與 Azure Functions</h2>
+<p>&nbsp;</p>
 <h3 id="azure-container-apps">Azure Container Apps</h3>
 <ul>
 <li>Managed Container Hosting。</li>
@@ -643,17 +684,32 @@
 <li>Event-driven Serverless Compute。</li>
 <li>適合短時間任務、事件處理與自動化工作。</li>
 </ul>
-<h3 id="比較重點">比較重點</h3>
+</section>
+<section id="section-7" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/Azure_Container_compute_compare.png" class="quarto-figure quarto-figure-center r-stretch"><div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>選擇考量點</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li>Deployment Model</li>
 <li>Operational Complexity</li>
 <li>Scaling</li>
 <li>Infrastructure Control</li>
 </ul>
-<p><strong>建議視覺：</strong> App Service、Container Apps、AKS 與 Functions 定位比較。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="如何選擇適合的-azure-應用程式託管服務" class="slide level2">
+<section id="如何選擇適合的-azure-應用程式託管服務" class="slide level2 scrollable">
 <h2>如何選擇適合的 Azure 應用程式託管服務</h2>
+<p>&nbsp;</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -684,6 +740,7 @@
 </tr>
 </tbody>
 </table>
+<p><br></p>
 <h3 id="architecture-decision-factors">Architecture Decision Factors</h3>
 <ul>
 <li>Application Compatibility</li>
@@ -700,10 +757,11 @@
 <li>方便整合 Azure SQL、Managed Identity 與 GitHub Actions。</li>
 </ul>
 </section>
-<section id="應用程式現代化application-modernization簡介" class="slide level2">
+<section id="應用程式現代化application-modernization簡介" class="slide level2 scrollable">
 <h2>應用程式現代化（Application Modernization）簡介</h2>
-<p>Application Modernization 是改善既有應用程式架構、部署方式及營運模式的過程。</p>
-<h3 id="常見-modernization-drivers">常見 Modernization Drivers</h3>
+<p>&nbsp;</p>
+<p>Application Modernization：<br>改善既有應用程式架構、部署方式及營運模式的過程。</p>
+<h3 id="常見-modernization-drivers驅動因素">常見 Modernization Drivers(驅動因素)</h3>
 <ul>
 <li>Legacy Technology</li>
 <li>High Maintenance Cost</li>
@@ -712,7 +770,7 @@
 <li>Slow Release Cycles</li>
 <li>Business Agility</li>
 </ul>
-<h3 id="modernization-goals">Modernization Goals</h3>
+<h3 id="modernization-goals現代化目標">Modernization Goals(現代化目標)</h3>
 <ul>
 <li>Improve Reliability</li>
 <li>Increase Scalability</li>
@@ -720,11 +778,24 @@
 <li>Improve Security</li>
 <li>Enable Continuous Delivery</li>
 </ul>
-<p><strong>重要觀念：</strong> Application Modernization 不一定代表重新開發整個系統。</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>重要觀念</strong></p>
+</div>
+<div class="callout-content">
+<p>Application Modernization 不一定代表重新開發整個系統。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="應用程式現代化的-6rs-策略" class="slide level2">
 <h2>應用程式現代化的 6Rs 策略</h2>
-<p>本課程採用以下 6Rs 分類作為教學模型。</p>
+<p><br></p>
+<p><a href="https://learn.microsoft.com/azure/app-modernization-guidance/plan/evaluate-strategies-through-the-6-rs" target="_blank">6Rs Modernization Strategies</a></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -759,17 +830,25 @@
 </tr>
 </tbody>
 </table>
-<p><strong>補充：</strong> 不同 Cloud Adoption Framework 及 Migration Methodology 對 Rs 的分類可能不同，例如 Retire、Retain 等。</p>
-<h3 id="課程情境">課程情境</h3>
-<ul>
-<li>App Service：Replatform。</li>
-<li>Azure SQL Database：Database Replatform。</li>
-<li>Managed Identity：Security Modernization。</li>
-<li>GitHub Actions：Deployment Modernization。</li>
-</ul>
-<p><strong>建議視覺：</strong> 6Rs Modernization Strategy Diagram。</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>不同 Cloud Adoption Framework 及 Migration Methodology 對 Rs 的分類可能不同，例如 Retain、Retire 等。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="如何選擇適合的應用程式現代化策略" class="slide level2">
+<section id="section-8" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/App_modernize_6Rs.png" class="quarto-figure quarto-figure-center r-stretch"></section>
+<section id="如何選擇適合的應用程式現代化策略" class="slide level2 scrollable">
 <h2>如何選擇適合的應用程式現代化策略</h2>
 <h3 id="評估面向">評估面向</h3>
 <ol type="1">
@@ -788,15 +867,25 @@
 <li>採用手動部署。</li>
 <li>使用傳統 Connection String 管理資料庫帳密。</li>
 </ul>
-<h3 id="建議-modernization-path">建議 Modernization Path</h3>
+<h4 id="建議-modernization-path">建議 Modernization Path</h4>
 <ol type="1">
 <li>將 Web Application 部署至 App Service。</li>
 <li>將 SQL Server 移轉至 Azure SQL Database。</li>
 <li>導入 Managed Identity。</li>
 <li>使用 GitHub Actions 自動化部署。</li>
 </ol>
-<p><strong>建議視覺：</strong> Application Modernization Roadmap。</p>
+<h4 id="課程情境lab">課程情境Lab</h4>
+<ul>
+<li>App Service：Replatform。</li>
+<li>Azure SQL Database：Database Replatform。</li>
+<li>Managed Identity：Security Modernization。</li>
+<li>GitHub Actions：Deployment Modernization。</li>
+</ul>
 </section>
+<section id="section-9" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/App_modernization_roadmap.png" class="quarto-figure quarto-figure-center r-stretch"></section>
 <section id="azure-well-architected-framework-簡介" class="slide level2">
 <h2>Azure Well-Architected Framework 簡介</h2>
 <p>Azure Well-Architected Framework 提供設計及改善 Azure Workloads 的架構原則。</p>
@@ -876,7 +965,7 @@
 <li>設定 Budgets 與 Cost Alerts。</li>
 <li>定期檢視資源使用率。</li>
 </ul>
-<h3 id="課程情境-1">課程情境</h3>
+<h3 id="課程情境">課程情境</h3>
 <ul>
 <li>Day 1：選擇適當的 App Service Plan。</li>
 <li>Day 2：評估 Azure SQL Database 成本。</li>
