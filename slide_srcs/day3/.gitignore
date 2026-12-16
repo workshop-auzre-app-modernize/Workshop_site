@@ -1,7 +1,0 @@
-docs/**
-**/*.html
-**/*_files/
-**/libs/*
-
-/.quarto/
-**/*.quarto_ipynb

@@ -1,0 +1,37 @@
+[
+  {
+    "objectID": "resources/README_zhtw.html",
+    "href": "resources/README_zhtw.html",
+    "title": "工作坊資源",
+    "section": "",
+    "text": "工作坊資源\n此資料夾包含三天 Azure 應用程式現代化 工作坊的支援教材與設定檔。\n\nAgenda.md - 完整工作坊議程，包含學習目標、每日主題、實作實驗、先決條件及預期成果。\nAdministrator Handout.docx - 提供講師與管理員使用的管理指引及環境設定資訊。\nAzure Policy Parameters.json - Azure Policy 參數，用於限制工作坊部署僅能使用核准的資源類型及台灣北部位置。\nComplete Admin Configuration.json - 管理員整合設定，包括 Azure Policy 參數，以及第 3 天驗證實驗所需的 Microsoft Entra ID 設定。"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Azure app modernize 工作坊",
+    "section": "",
+    "text": "Azure App Modernize Workshop 投影片以及相關資源"
+  },
+  {
+    "objectID": "index.html#課程內容",
+    "href": "index.html#課程內容",
+    "title": "Azure app modernize 工作坊",
+    "section": "課程內容",
+    "text": "課程內容\n\nDay 1: Azure Fundamentals & Application Modernization\n線上投影片 | PDF下載\n\n\nDay 2: Application & Database Migration to Azure\n線上投影片 | PDF下載\n\n\nDay 3: Secure Application Modernization & DevSecOps\n線上投影片 | PDF下載"
+  },
+  {
+    "objectID": "resources/Agenda.html",
+    "href": "resources/Agenda.html",
+    "title": "App Modernization for Azure",
+    "section": "",
+    "text": "Item\nDescription\n\n\n\n\nCourse Title\nApp Modernization for Azure\n\n\nDuration\n3 Days, 4 Hours per Day\n\n\nTotal Hours\n12 Hours\n\n\nLevel\nBeginner to Intermediate\n\n\nTarget Audience\nApplication Developers, IT Professionals, DevOps Engineers, Solution Architects\n\n\nDelivery Format\nInstructor-led Training with Hands-on Labs\n\n\n\n\n\n\nThis course introduces participants to modernizing applications using Microsoft Azure. It covers Azure fundamentals, application and database migration, Infrastructure as Code (IaC), CI/CD automation, modern authentication, application security, and monitoring.\nThe course follows a progressive learning journey:\n\nDay 1: Understand Azure - Azure fundamentals and application modernization strategies.\nDay 2: Migrate to Azure - Application and database migration.\nDay 3: Secure and Automate - DevSecOps, modern authentication, and infrastructure automation."
+  },
+  {
+    "objectID": "resources/Agenda.html#day-training-workshop-agenda",
+    "href": "resources/Agenda.html#day-training-workshop-agenda",
+    "title": "App Modernization for Azure",
+    "section": "",
+    "text": "Item\nDescription\n\n\n\n\nCourse Title\nApp Modernization for Azure\n\n\nDuration\n3 Days, 4 Hours per Day\n\n\nTotal Hours\n12 Hours\n\n\nLevel\nBeginner to Intermediate\n\n\nTarget Audience\nApplication Developers, IT Professionals, DevOps Engineers, Solution Architects\n\n\nDelivery Format\nInstructor-led Training with Hands-on Labs\n\n\n\n\n\n\nThis course introduces participants to modernizing applications using Microsoft Azure. It covers Azure fundamentals, application and database migration, Infrastructure as Code (IaC), CI/CD automation, modern authentication, application security, and monitoring.\nThe course follows a progressive learning journey:\n\nDay 1: Understand Azure - Azure fundamentals and application modernization strategies.\nDay 2: Migrate to Azure - Application and database migration.\nDay 3: Secure and Automate - DevSecOps, modern authentication, and infrastructure automation."
+  }
+]
