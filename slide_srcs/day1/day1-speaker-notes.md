@@ -3,7 +3,7 @@
 ## Speaker Notes
 
 **課程時間：** 4 小時（240 分鐘）  
-**投影片數量：** 28 頁  
+**投影片數量：** 41 頁  
 **目標對象：** Developers、IT Professionals、DevOps Engineers、Solution Architects  
 **課程程度：** Beginner to Intermediate
 
@@ -12,7 +12,7 @@
 # Module 1：Microsoft Azure 簡介
 
 **時間：40 分鐘**  
-**投影片：Slides 1–5**
+**投影片：Slides 1–10**
 
 ## Slide 1：什麼是 Microsoft Azure？
 
@@ -66,7 +66,25 @@ Cloud 並不保證在所有情境下都比 On-premises 便宜。
 
 ---
 
-## Slide 2：雲端運算與服務模型：IaaS、PaaS、SaaS
+## Slide 2：On-premises 與 Azure
+
+### 講解目標
+
+透過架構圖比較自行管理資料中心與使用 Azure 雲端服務的差異。
+
+### 講師講稿
+
+請學員觀察圖中 On-premises 與 Azure 的資源配置。On-premises 環境通常由組織自行採購、管理伺服器、儲存設備及網路；在 Azure 上則可依需求使用雲端資源，並依服務模型分擔管理工作。
+
+雲端並不代表管理責任消失，而是可以依工作負載選擇適當的服務，把部分基礎設施維運交由服務供應商處理。
+
+### 教學提醒
+
+接著用 IaaS、PaaS、SaaS 說明責任如何隨服務模型改變，不要把這張圖解讀成所有工作都由 Azure 負責。
+
+---
+
+## Slide 3：雲端運算與服務模型：IaaS、PaaS、SaaS
 
 ### 講解目標
 
@@ -138,7 +156,23 @@ Day 1 選擇 Azure App Service，就是希望學員理解從傳統 Hosting Model
 
 ---
 
-## Slide 3：Azure 全球基礎架構：Regions 與 Availability Zones
+## Slide 4：Shared Responsibility Model
+
+### 講解目標
+
+用責任分工圖強化 IaaS、PaaS、SaaS 的管理責任差異。
+
+### 講師講稿
+
+帶學員從圖中比較不同服務模型下，Customer 與 Cloud Provider 各自管理的範圍。越接近 SaaS，供應商管理的服務層通常越多；但 Customer 仍須妥善管理帳戶、存取權限、資料及設定。
+
+### 教學提醒
+
+可請學員用 Azure VM、App Service、Microsoft 365 各舉一例，說明哪些責任仍由使用者承擔。
+
+---
+
+## Slide 5：Azure 全球基礎架構：Regions 與 Availability Zones
 
 ### 講解目標
 
@@ -191,7 +225,23 @@ Availability Zone 是 Region 內具備獨立基礎設施的資料中心群組。
 
 ---
 
-## Slide 4：Azure 資源組織架構
+## Slide 6：Azure Availability Zones
+
+### 講解目標
+
+使用區域架構圖說明 Availability Zone 的隔離目的，以及它與 Region 的關係。
+
+### 講師講稿
+
+請學員辨認同一個 Region 內的不同 Availability Zones。各 Zone 具備獨立的電力、冷卻及網路基礎設施，可協助降低單一資料中心故障的影響。
+
+### 教學提醒
+
+Zone redundancy 仍取決於服務、Region、SKU 與部署設定；單純選擇一個 Region 並不會自動啟用跨 Zone 保護。
+
+---
+
+## Slide 7：Azure 資源組織架構
 
 ### 講解目標
 
@@ -254,7 +304,23 @@ Resource Group 主要是 Resource Management Boundary。
 
 ---
 
-## Slide 5：Azure 資源管理與治理基礎
+## Slide 8：Azure Resource Manager（ARM）
+
+### 講解目標
+
+說明 ARM 是 Azure 資源部署與管理的共同管理層，並連結 Portal、CLI、PowerShell 與 IaC 工具。
+
+### 講師講稿
+
+圖中同時呈現資源階層與 ARM。無論透過 Azure Portal、Azure CLI、Azure PowerShell、Bicep 或 Terraform 操作資源，請把 ARM 理解為承接 Azure Resource Management 請求的服務，而不是另一個要部署的應用程式。
+
+### 教學提醒
+
+Bicep 是描述 Azure Infrastructure 的語言；實際資源部署與管理由 ARM 處理。
+
+---
+
+## Slide 9：Azure 資源管理與治理基礎
 
 ### 講解目標
 
@@ -316,12 +382,28 @@ Azure RBAC 與 Azure Policy 的用途不同。
 
 ---
 
+## Slide 10：Azure Governance
+
+### 講解目標
+
+透過治理示意圖回顧 Azure RBAC、Policy、Tags、Resource Locks 與成本管理的不同用途。
+
+### 講師講稿
+
+請學員從圖中找出治理涵蓋的面向：存取控制、資源規範、資源保護、分類及成本管理。這些工具可以搭配使用，協助組織在不同層級落實治理。
+
+### 教學提醒
+
+再次區分 RBAC（誰能執行哪些操作）與 Policy（資源是否符合規範）；兩者並不能互相取代。
+
+---
+
 # Module 2：Azure 核心服務
 
 **時間：40 分鐘**  
-**投影片：Slides 6–9**
+**投影片：Slides 11–17**
 
-## Slide 6：Azure Compute 服務概觀
+## Slide 11：Azure Compute 服務概觀
 
 ### 講解目標
 
@@ -375,7 +457,23 @@ Hosting Service 的選擇應該根據實際需求，而不是技術複雜度。
 
 ---
 
-## Slide 7：Azure Storage 與 Database 服務
+## Slide 12：Compute Service Decision Flow
+
+### 講解目標
+
+使用決策流程圖示範如何從需求逐步篩選 Azure Compute Services。
+
+### 講師講稿
+
+不要直接從熟悉的技術或產品名稱開始選擇。先釐清是否需要完整作業系統控制、是否已有 Container、是否需要 Kubernetes，以及工作負載是否為事件驅動，再依流程圖評估合適的服務。
+
+### 教學提醒
+
+決策流程提供的是評估方向，不是唯一答案；Application Compatibility、營運能力、網路及成本需求仍需一起考量。
+
+---
+
+## Slide 13：Azure Storage 與 Database 服務
 
 ### 講解目標
 
@@ -394,6 +492,7 @@ Azure 提供不同類型的 Data Services。
 例如：
 
 - Blob Storage：圖片、文件及非結構化資料。
+- Table Storage：簡單的 NoSQL key-value 資料。
 - Azure Files：Shared File Storage。
 - Queue Storage：簡單的 Message Queuing。
 - Managed Disks：Azure VM 使用的 Block Storage。
@@ -427,7 +526,23 @@ Day 2 將進一步比較 Azure SQL Database、Managed Instance 與 SQL Server on
 
 ---
 
-## Slide 8：Azure Networking 基礎
+## Slide 14：資料服務選擇與佇列服務
+
+### 講解目標
+
+依資料型態、交易需求、相容性與管理責任選擇資料服務，並比較 Azure Queue Storage 與 Service Bus 的使用情境。
+
+### 講師講稿
+
+選擇資料服務時，先確認資料是關聯式或 NoSQL、是否需要交易、預期擴展方式及既有系統相容性。Queue Storage 適合較簡單、可平行處理且不要求嚴格順序的工作；Service Bus 則適合需要訊息順序、重複偵測、交易或 Dead-letter Queue 等進階訊息能力的情境。
+
+### 教學提醒
+
+兩種佇列服務並非只以「快慢」區分，應以訊息語意、可靠性需求及工作流程複雜度選擇。
+
+---
+
+## Slide 15：Azure Networking 基礎
 
 ### 講解目標
 
@@ -482,7 +597,23 @@ App Service VNet Integration 與 Private Endpoint 不是相同功能。
 
 ---
 
-## Slide 9：Microsoft Entra ID 與 Azure RBAC
+## Slide 16：Azure Private Network Traffic Flow
+
+### 講解目標
+
+配合網路流量圖，說明 Public Connectivity 與 Private Connectivity 的路徑差異。
+
+### 講師講稿
+
+請學員沿著圖中的流量方向，辨認應用程式、VNet、Private Endpoint 與目標 Azure Service 的關係。Private Endpoint 透過 Private Link 提供服務的私有連線端點；實際可達性仍須搭配正確的 DNS、網路路由及存取設定。
+
+### 教學提醒
+
+Private Endpoint 不會自動替應用程式完成所有網路設定；Network Security 與 Identity Security 也需分別設計。
+
+---
+
+## Slide 17：Microsoft Entra ID 與 Azure RBAC
 
 ### 講解目標
 
@@ -546,9 +677,9 @@ Day 3 會進一步區分：
 # Module 3：Azure 應用程式託管選項
 
 **時間：40 分鐘**  
-**投影片：Slides 10–14**
+**投影片：Slides 18–24**
 
-## Slide 10：Azure 應用程式託管模型
+## Slide 18：Azure 應用程式託管模型
 
 ### 講解目標
 
@@ -596,7 +727,7 @@ Hosting Model 的選擇不是單純的技術升級。
 
 ---
 
-## Slide 11：Azure App Service 基礎
+## Slide 19：Azure App Service 基礎
 
 ### 講解目標
 
@@ -612,7 +743,6 @@ Azure App Service 是 Azure 提供的 Managed Web Application Hosting Platform�
 - Java
 - Node.js
 - Python
-- PHP
 
 Azure App Service 可協助管理底層 Hosting Infrastructure。
 
@@ -645,7 +775,7 @@ App Service 是 Managed Platform，但仍需要妥善管理：
 
 ---
 
-## Slide 12：Azure App Service 架構：Plans、Web Apps 與 Scaling
+## Slide 20：Azure App Service 架構：Plan、Web App 與 Scaling
 
 ### 講解目標
 
@@ -698,7 +828,23 @@ App Service Plan 的選擇會直接影響成本與效能。
 
 ---
 
-## Slide 13：Azure Container Apps、AKS 與 Azure Functions
+## Slide 21：App Service Scale Up 與 Scale Out
+
+### 講解目標
+
+利用圖示比較增加單一執行個體規格與增加執行個體數量的差異。
+
+### 講師講稿
+
+Scale Up 是提高單一 Instance 的運算規格；Scale Out 則是增加 Instance 數量。兩種方式都會影響成本及應用程式容量，選擇時要依據負載特性與服務限制評估。
+
+### 教學提醒
+
+Scale Out 時應考慮 Stateless Design、Session State 與後端資料庫容量；增加 Instance 數量本身不等於高可用性。
+
+---
+
+## Slide 22：Azure Container Apps、AKS 與 Azure Functions
 
 ### 講解目標
 
@@ -755,7 +901,23 @@ Containerization 不代表一定需要 Kubernetes。
 
 ---
 
-## Slide 14：如何選擇適合的 Azure 應用程式託管服務
+## Slide 23：Container Compute 服務比較
+
+### 講解目標
+
+使用比較圖整理 Azure Container Apps、AKS 與 Azure Functions 的部署模型、營運複雜度、擴展及控制能力。
+
+### 講師講稿
+
+請學員依工作負載與平台需求比較這些服務：Container Apps 提供受管理的 Container Hosting；AKS 提供 Kubernetes Orchestration 與較高平台控制；Functions 適合事件驅動的程式執行。再帶回「需求先於服務」的選擇原則。
+
+### 教學提醒
+
+不要因為需要 Container 就直接選 AKS；若沒有 Kubernetes 特定需求，Container Apps 可能足以滿足需求且較簡化營運。
+
+---
+
+## Slide 24：如何選擇適合的 Azure 應用程式託管服務
 
 ### 講解目標
 
@@ -804,9 +966,9 @@ Containerization 不代表一定需要 Kubernetes。
 # Module 4：應用程式現代化策略
 
 **時間：30 分鐘**  
-**投影片：Slides 15–17**
+**投影片：Slides 25–29**
 
-## Slide 15：應用程式現代化（Application Modernization）簡介
+## Slide 25：應用程式現代化（Application Modernization）簡介
 
 ### 講解目標
 
@@ -862,7 +1024,7 @@ Cloud Migration 與 Application Modernization 有關，但不是相同概念。
 
 ---
 
-## Slide 16：應用程式現代化的 6Rs 策略
+## Slide 26：應用程式現代化的 6Rs 策略
 
 ### 講解目標
 
@@ -924,7 +1086,23 @@ IIS-hosted ASP.NET Core → Azure App Service。
 
 ---
 
-## Slide 17：如何選擇適合的應用程式現代化策略
+## Slide 27：6Rs Modernization Strategies 圖示
+
+### 講解目標
+
+透過 6Rs 圖示回顧策略類型，強調策略選擇應依應用程式與業務情境而定。
+
+### 講師講稿
+
+請學員選擇圖中的一種策略，並說明它對 Application Code、Architecture 與 Operations 的影響。以本課程為例，將 ASP.NET Core 移至 App Service 是 Replatform；此舉不代表應用程式其他部分已全面現代化。
+
+### 教學提醒
+
+圖示用來輔助記憶；實際專案可能採用多種策略，且不同方法論的 Rs 分類不完全相同。
+
+---
+
+## Slide 28：如何選擇適合的應用程式現代化策略
 
 ### 講解目標
 
@@ -985,12 +1163,28 @@ Modernization 通常是 Incremental Process。
 
 ---
 
+## Slide 29：Application Modernization Roadmap
+
+### 講解目標
+
+使用 Roadmap 圖串連本課程分階段進行的現代化工作。
+
+### 講師講稿
+
+以圖中的步驟回顧從 Application Hosting 開始，接續 Database Migration，再延伸至 Identity、安全設定、CI/CD 與 Monitoring 的漸進式路徑。說明每一步都可以獨立帶來改善，並依優先順序逐步完成。
+
+### 教學提醒
+
+Roadmap 是課程情境的示例，不是所有系統都必須依照完全相同的順序遷移。
+
+---
+
 # Module 5：Azure 架構設計基礎
 
 **時間：25 分鐘**  
-**投影片：Slides 18–20**
+**投影片：Slides 30–32**
 
-## Slide 18：Azure Well-Architected Framework 簡介
+## Slide 30：Azure Well-Architected Framework 簡介
 
 ### 講解目標
 
@@ -1042,7 +1236,7 @@ Five Pillars 之間可能存在 Trade-offs。
 
 ---
 
-## Slide 19：高可用性（Availability）與擴展性（Scalability）設計
+## Slide 31：高可用性（Availability）與擴展性（Scalability）設計
 
 ### 講解目標
 
@@ -1096,7 +1290,7 @@ Scaling 不等於 High Availability。
 
 ---
 
-## Slide 20：Azure 安全性與成本最佳化考量
+## Slide 32：Azure 安全性與成本最佳化考量
 
 ### 講解目標
 
@@ -1151,9 +1345,9 @@ Cloud Resources 可能在沒有使用者流量時仍持續產生成本。
 # Module 6：Infrastructure as Code 簡介
 
 **時間：15 分鐘**  
-**投影片：Slides 21–22**
+**投影片：Slides 33–35**
 
-## Slide 21：Infrastructure as Code（IaC）基礎概念
+## Slide 33：Infrastructure as Code（IaC）基礎概念
 
 ### 講解目標
 
@@ -1205,7 +1399,7 @@ IaC 不代表所有 Infrastructure 都必須完全自動化。
 
 ---
 
-## Slide 22：Azure Bicep 簡介
+## Slide 34：Azure Bicep 簡介
 
 ### 講解目標
 
@@ -1271,12 +1465,28 @@ Day 3 將展示 GitHub Actions 如何整合：
 
 ---
 
+## Slide 35：Bicep Deployment Flow
+
+### 講解目標
+
+利用部署流程圖說明 Bicep、ARM 與 Azure Resources 之間的關係。
+
+### 講師講稿
+
+請學員沿著流程圖理解：Bicep 描述期望的 Infrastructure，部署工具將定義提交給 ARM，由 ARM 驗證並部署或更新 Azure Resources。Bicep 是宣告資源狀態的語言，不是獨立的部署平台。
+
+### 教學提醒
+
+本頁聚焦 Infrastructure Deployment；Application Build 與 Application Deployment 是相關但不同的流程，Day 3 再說明如何由 GitHub Actions 串接。
+
+---
+
 # Module 7：Hands-on Lab 1
 
 **時間：35 分鐘**  
-**投影片：Slides 23–27**
+**投影片：Slides 36–40**
 
-## Slide 23：Lab 1：實作情境、架構與學習目標
+## Slide 36：Lab 1：實作情境、架構與學習目標
 
 ### 講解目標
 
@@ -1333,7 +1543,7 @@ Database Integration 將安排在 Day 2。
 
 ---
 
-## Slide 24：探索 Azure Portal 與 Resource Groups
+## Slide 37：探索 Azure Portal 與 Resource Group
 
 ### 講解目標
 
@@ -1379,7 +1589,7 @@ Resource Group 的 Region 主要決定 Resource Group Metadata 的儲存位置�
 
 ---
 
-## Slide 25：建立 Azure App Service
+## Slide 38：建立 Azure App Service
 
 ### 講解目標
 
@@ -1432,7 +1642,7 @@ Web App Name 必須符合 Azure Naming Requirements。
 
 ---
 
-## Slide 26：部署 ASP.NET Core 應用程式
+## Slide 39：部署 ASP.NET Core 應用程式
 
 ### 講解目標
 
@@ -1497,7 +1707,7 @@ Day 3 會進一步介紹 Secure Configuration 與 Managed Identity。
 
 ---
 
-## Slide 27：驗證部署結果與 Troubleshooting
+## Slide 40：驗證部署結果與 Troubleshooting
 
 ### 講解目標
 
@@ -1562,9 +1772,9 @@ Deployment Package 結構或內容不正確。
 # Module 8：課程回顧與 Q&A
 
 **時間：15 分鐘**  
-**投影片：Slide 28**
+**投影片：Slide 41**
 
-## Slide 28：Day 1 課程總結與重點回顧
+## Slide 41：Day 1 課程總結與重點回顧
 
 ### 講解目標
 
@@ -1660,15 +1870,15 @@ Day 2 將把 Modernization 延伸到 Database Layer。
 
 | Module | Slides | Duration |
 |---|---|---:|
-| Microsoft Azure 簡介 | 1–5 | 40 分鐘 |
-| Azure 核心服務 | 6–9 | 40 分鐘 |
-| Azure 應用程式託管選項 | 10–14 | 40 分鐘 |
-| 應用程式現代化策略 | 15–17 | 30 分鐘 |
-| Azure 架構設計基礎 | 18–20 | 25 分鐘 |
-| Infrastructure as Code 簡介 | 21–22 | 15 分鐘 |
-| Hands-on Lab 1 | 23–27 | 35 分鐘 |
-| 課程回顧與 Q&A | 28 | 15 分鐘 |
-| **Total** | **28 Slides** | **240 分鐘** |
+| Microsoft Azure 簡介 | 1–10 | 40 分鐘 |
+| Azure 核心服務 | 11–17 | 40 分鐘 |
+| Azure 應用程式託管選項 | 18–24 | 40 分鐘 |
+| 應用程式現代化策略 | 25–29 | 30 分鐘 |
+| Azure 架構設計基礎 | 30–32 | 25 分鐘 |
+| Infrastructure as Code 簡介 | 33–35 | 15 分鐘 |
+| Hands-on Lab 1 | 36–40 | 35 分鐘 |
+| 課程回顧與 Q&A | 41 | 15 分鐘 |
+| **Total** | **41 Slides** | **240 分鐘** |
 
 ## 講師準備事項
 
