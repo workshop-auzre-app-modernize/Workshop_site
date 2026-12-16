@@ -75,7 +75,7 @@ App Modernization 除了由地上雲之外，還會評估如何從 IaaS 轉向 P
 
 ##
 
-![](./pics/shared_responsibility.png)
+![](./pics/shared_responsibility.png){fig-align="center"}
 
 ## Azure 全球基礎架構：Regions 與 Availability Zones
 
@@ -101,10 +101,10 @@ App Modernization 除了由地上雲之外，還會評估如何從 IaaS 轉向 P
 
 ## 
 
-![](./pics/Azure_availability_zone.png)
+![](./pics/Azure_availability_zone.png){fig-align="center"}
 
 ::: {style="text-align: center;"}
-[Azure Regions Paired Documentation](https://learn.microsoft.com/azure/reliability/regions-paired)
+[Azure Regions Paired Documentation](https://learn.microsoft.com/azure/reliability/regions-paired){target="_blank"}
 :::
 
 ## Azure 資源組織架構
@@ -155,12 +155,12 @@ Azure Governance 確保雲端資源符合組織的安全性、合規性及成本
 
 ## 
 
-![](./pics/Azure_governance.png)
+![](./pics/Azure_governance.png){fig-align="center"}
 
 ::: {style="text-align: center;"}
-[Azure Governance Documentation](https://learn.microsoft.com/en-us/azure/governance/)
+[Azure Governance Documentation](https://learn.microsoft.com/en-us/azure/governance/){target="_blank"}
 
-[Azure Resource Locks Documentation](https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources)
+[Azure Resource Locks Documentation](https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources){target="_blank"}
 :::
 
 ## Azure Compute 服務概觀
@@ -175,7 +175,7 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 | Azure Kubernetes Service（AKS） | Kubernetes-based Workloads |
 | Azure Functions | Event-driven Serverless Applications |
 
-### 選擇 Compute Service 的考量
+### 選擇 Compute Service 的考量角度
 
 - Infrastructure Control
 - Operational Complexity
@@ -183,18 +183,25 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 - Application Architecture
 - Cost
 
-**課程情境：** ASP.NET Core Web Application 選擇 Azure App Service 作為主要 Hosting Platform。
+##
 
-**建議視覺：** Azure Compute Services Comparison。
+![](./pics/computer_service_decision_flow.png){fig-align="center"}
+
+::: {style="text-align: center;"}
+[Compute Decision Tree](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree){target="_blank"}
+:::
 
 ## Azure Storage 與 Database 服務
 
+<br/>
+
 ### Azure Storage Services
 
-- **Azure Blob Storage**：Object Storage。
-- **Azure Files**：Managed File Shares。
-- **Azure Queue Storage**：Message Queuing。
+- **Azure Blob Storage**：Object/Small binary data Storage。
+- **Azure Table Storage**： NoSQL key-value data Storage。
+- **Azure Queue Storage**：Message Queuing。(slow processing)
 - **Azure Managed Disks**：VM Block Storage。
+- **Azure Files**：Managed File Shares。
 
 ### Azure Database Services
 
@@ -203,7 +210,9 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 - **Azure Cosmos DB**：Distributed NoSQL Database。
 - **Azure Database for PostgreSQL**：Managed PostgreSQL。
 
-### 選擇資料服務的考量
+---
+
+### 選擇資料服務的考量角度
 
 - Relational vs. NoSQL
 - Transaction Requirements
@@ -211,7 +220,23 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 - Compatibility
 - Management Responsibility
 
-**課程情境：** Day 2 將 SQL Server 資料庫移轉至 Azure SQL Database。
+:::{.callout-note}
+Azure Queue Storage 與 Service Bus 使用情境比較：
+
++ 使用 **Azure Queue Storage**
+  * Web App 將耗時工作交給 Azure Functions 或 Background Worker。
+  * 工作可以平行執行。
+  * 不要求嚴格的執行順序。
+  * 可以容忍重複訊息，且處理邏輯相對簡單。
+  * 希望降低基礎設施成本。
+
++ 使用 **Service Bus**
+  * 多個 Microservices 需要可靠地交換訊息。
+  * 需要管理複雜的業務工作流程。
+  * 需要訊息順序、重複偵測或交易。
+  * 需要將失敗訊息送到 Dead-letter Queue。
+  * 預期未來會增加多個事件訂閱者。
+:::
 
 ## Azure Networking 基礎
 
@@ -229,13 +254,15 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 - **Azure Load Balancer**：Layer 4 Traffic Distribution。
 - **Application Gateway**：Layer 7 Application Delivery。
 
-### 重要觀念
-
-- Public Connectivity 不等於 Private Connectivity。
-- Network Security 與 Identity Security 需要搭配使用。
+:::{.callout-note}
+- Public Connectivity 使用 Public Endpoint；Private Connectivity 則透過 Private Network Path 存取服務。
+- Network Security 控制網路連線，Identity Security 控制身分與存取權限，兩者共同提供多層次安全防護。
 - PaaS 服務不一定需要直接部署在 VNet 內。
+:::
 
-**建議視覺：** Azure VNet、Subnet 與 Private Endpoint 示意圖。
+## 
+
+![](./pics/Azure_private_network_traffic_flow.png){fig-align="center"}
 
 ## Microsoft Entra ID 與 Azure RBAC
 
