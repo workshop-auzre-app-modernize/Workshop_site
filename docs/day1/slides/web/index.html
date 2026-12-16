@@ -293,7 +293,7 @@
 <section id="section-1" class="slide level2">
 <h2></h2>
 
-<img data-src="./pics/shared_responsibility.png" class="r-stretch"></section>
+<img data-src="./pics/shared_responsibility.png" class="quarto-figure quarto-figure-center r-stretch"></section>
 <section id="azure-全球基礎架構regions-與-availability-zones" class="slide level2">
 <h2>Azure 全球基礎架構：Regions 與 Availability Zones</h2>
 <h3 id="azure-region">Azure Region</h3>
@@ -320,8 +320,8 @@
 <section id="section-2" class="slide level2">
 <h2></h2>
 
-<img data-src="./pics/Azure_availability_zone.png" class="r-stretch"><div style="text-align: center;">
-<p><a href="https://learn.microsoft.com/azure/reliability/regions-paired">Azure Regions Paired Documentation</a></p>
+<img data-src="./pics/Azure_availability_zone.png" class="quarto-figure quarto-figure-center r-stretch"><div style="text-align: center;">
+<p><a href="https://learn.microsoft.com/azure/reliability/regions-paired" target="_blank">Azure Regions Paired Documentation</a></p>
 </div>
 </section>
 <section id="azure-資源組織架構" class="slide level2">
@@ -369,9 +369,9 @@
 <section id="section-3" class="slide level2">
 <h2></h2>
 
-<img data-src="./pics/Azure_governance.png" class="r-stretch"><div style="text-align: center;">
-<p><a href="https://learn.microsoft.com/en-us/azure/governance/">Azure Governance Documentation</a></p>
-<p><a href="https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources">Azure Resource Locks Documentation</a></p>
+<img data-src="./pics/Azure_governance.png" class="quarto-figure quarto-figure-center r-stretch"><div style="text-align: center;">
+<p><a href="https://learn.microsoft.com/en-us/azure/governance/" target="_blank">Azure Governance Documentation</a></p>
+<p><a href="https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources" target="_blank">Azure Resource Locks Documentation</a></p>
 </div>
 </section>
 <section id="azure-compute-服務概觀" class="slide level2">
@@ -407,7 +407,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="選擇-compute-service-的考量">選擇 Compute Service 的考量</h3>
+<h3 id="選擇-compute-service-的考量角度">選擇 Compute Service 的考量角度</h3>
 <ul>
 <li>Infrastructure Control</li>
 <li>Operational Complexity</li>
@@ -415,17 +415,24 @@
 <li>Application Architecture</li>
 <li>Cost</li>
 </ul>
-<p><strong>課程情境：</strong> ASP.NET Core Web Application 選擇 Azure App Service 作為主要 Hosting Platform。</p>
-<p><strong>建議視覺：</strong> Azure Compute Services Comparison。</p>
+</section>
+<section id="section-4" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/computer_service_decision_flow.png" class="quarto-figure quarto-figure-center r-stretch"><div style="text-align: center;">
+<p><a href="https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree" target="_blank">Compute Decision Tree</a></p>
+</div>
 </section>
 <section id="azure-storage-與-database-服務" class="slide level2">
 <h2>Azure Storage 與 Database 服務</h2>
+<p><br></p>
 <h3 id="azure-storage-services">Azure Storage Services</h3>
 <ul>
-<li><strong>Azure Blob Storage</strong>：Object Storage。</li>
-<li><strong>Azure Files</strong>：Managed File Shares。</li>
-<li><strong>Azure Queue Storage</strong>：Message Queuing。</li>
+<li><strong>Azure Blob Storage</strong>：Object/Small binary data Storage。</li>
+<li><strong>Azure Table Storage</strong>： NoSQL key-value data Storage。</li>
+<li><strong>Azure Queue Storage</strong>：Message Queuing。(slow processing)</li>
 <li><strong>Azure Managed Disks</strong>：VM Block Storage。</li>
+<li><strong>Azure Files</strong>：Managed File Shares。</li>
 </ul>
 <h3 id="azure-database-services">Azure Database Services</h3>
 <ul>
@@ -434,7 +441,10 @@
 <li><strong>Azure Cosmos DB</strong>：Distributed NoSQL Database。</li>
 <li><strong>Azure Database for PostgreSQL</strong>：Managed PostgreSQL。</li>
 </ul>
-<h3 id="選擇資料服務的考量">選擇資料服務的考量</h3>
+</section>
+<section class="slide level2">
+
+<h3 id="選擇資料服務的考量角度">選擇資料服務的考量角度</h3>
 <ul>
 <li>Relational vs.&nbsp;NoSQL</li>
 <li>Transaction Requirements</li>
@@ -442,7 +452,37 @@
 <li>Compatibility</li>
 <li>Management Responsibility</li>
 </ul>
-<p><strong>課程情境：</strong> Day 2 將 SQL Server 資料庫移轉至 Azure SQL Database。</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Azure Queue Storage 與 Service Bus 使用情境比較：</p>
+<ul>
+<li>使用 <strong>Azure Queue Storage</strong>
+<ul>
+<li>Web App 將耗時工作交給 Azure Functions 或 Background Worker。</li>
+<li>工作可以平行執行。</li>
+<li>不要求嚴格的執行順序。</li>
+<li>可以容忍重複訊息，且處理邏輯相對簡單。</li>
+<li>希望降低基礎設施成本。</li>
+</ul></li>
+<li>使用 <strong>Service Bus</strong>
+<ul>
+<li>多個 Microservices 需要可靠地交換訊息。</li>
+<li>需要管理複雜的業務工作流程。</li>
+<li>需要訊息順序、重複偵測或交易。</li>
+<li>需要將失敗訊息送到 Dead-letter Queue。</li>
+<li>預期未來會增加多個事件訂閱者。</li>
+</ul></li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 <section id="azure-networking-基礎" class="slide level2">
 <h2>Azure Networking 基礎</h2>
@@ -460,14 +500,28 @@
 <li><strong>Azure Load Balancer</strong>：Layer 4 Traffic Distribution。</li>
 <li><strong>Application Gateway</strong>：Layer 7 Application Delivery。</li>
 </ul>
-<h3 id="重要觀念">重要觀念</h3>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
 <ul>
-<li>Public Connectivity 不等於 Private Connectivity。</li>
-<li>Network Security 與 Identity Security 需要搭配使用。</li>
+<li>Public Connectivity 使用 Public Endpoint；Private Connectivity 則透過 Private Network Path 存取服務。</li>
+<li>Network Security 控制網路連線，Identity Security 控制身分與存取權限，兩者共同提供多層次安全防護。</li>
 <li>PaaS 服務不一定需要直接部署在 VNet 內。</li>
 </ul>
-<p><strong>建議視覺：</strong> Azure VNet、Subnet 與 Private Endpoint 示意圖。</p>
+</div>
+</div>
+</div>
 </section>
+<section id="section-5" class="slide level2">
+<h2></h2>
+
+<img data-src="./pics/Azure_private_network_traffic_flow.png" class="quarto-figure quarto-figure-center r-stretch"></section>
 <section id="microsoft-entra-id-與-azure-rbac" class="slide level2">
 <h2>Microsoft Entra ID 與 Azure RBAC</h2>
 <h3 id="microsoft-entra-id">Microsoft Entra ID</h3>
