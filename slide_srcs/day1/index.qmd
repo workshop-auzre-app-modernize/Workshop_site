@@ -219,7 +219,7 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 
 ---
 
-### 選擇資料服務的考量角度
+### 選擇資料服務的考量角度{.scrollable}
 
 - Relational vs. NoSQL
 - Transaction Requirements
@@ -245,7 +245,7 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
   * 預期未來會增加多個事件訂閱者。
 :::
 
-## Azure Networking 基礎
+## Azure Networking 基礎{.scrollable}
 
 ### Azure Virtual Network（VNet）
 
@@ -279,7 +279,7 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - 管理 Users、Groups、Applications 與 Service Principals。
 - 支援 Authentication、Single Sign-On 與 Conditional Access。
 
-### Azure RBAC
+### Azure RBAC(Role-Based Access Control)
 
 - 控制誰可以對 Azure Resources 執行哪些管理動作。
 - 由 Security Principal、Role Definition 與 Scope 組成。
@@ -311,7 +311,7 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 4. Kubernetes-based Hosting
 5. Serverless Hosting
 
-### 選擇時需要考量
+### 選擇考量
 
 - Application Runtime
 - Infrastructure Management
@@ -327,7 +327,7 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - Event-driven Workloads 可評估 Serverless (Azure Functions)。
 :::
 
-## Azure App Service 基礎
+## Azure App Service 基礎{.scrollable}
 
 Azure App Service 是用於託管 Web Applications、REST APIs 及 Web Backends 的 Managed Platform (PaaS)。
 
@@ -406,7 +406,7 @@ Azure App Service 也稱為 Azure Web App。
 ![](./pics/Azure_Container_compute_compare.png){fig-align="center"}
 
 :::{.callout-tip}
-### 選擇考量點
+### 選擇考量
 
 - Deployment Model
 - Operational Complexity
@@ -437,7 +437,7 @@ Azure App Service 也稱為 Azure Web App。
 - Cost
 - Team Skills
 
-### 課程決策：為什麼選擇 App Service？
+### 為什麼選擇 App Service？
 
 - 降低 Infrastructure Management。
 - 簡化 ASP.NET Core Deployment。
@@ -676,7 +676,7 @@ az deployment group create \
   --template-file main.bicep
 ```
 
-## Bicep Deployment Flow
+## Bicep Deployment Flow{.scrollable}
 
 ![](./pics/Azure_IaC_flow_Bicep.png){height="100%"}
 
