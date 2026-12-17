@@ -216,9 +216,9 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 - **Azure Cosmos DB**：Distributed NoSQL Database。
 - **Azure Database for PostgreSQL**：Managed PostgreSQL。
 
----
+## {.scrollable}
 
-### 選擇資料服務的考量角度{.scrollable}
+### 選擇資料服務的考量角度
 
 - Relational vs. NoSQL
 - Transaction Requirements
