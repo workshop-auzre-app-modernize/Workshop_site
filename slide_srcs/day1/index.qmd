@@ -802,7 +802,9 @@ dotnet publish -c Release -o ./publish
 
 ### Step 4：Deploy to Azure App Service
 
-使用 Visual Studio 發佈精靈產生的 ZIP Deployment Package 進行部署。
+用 Visual Studio 發佈精靈或CLI指令產生 ZIP Deployment Package 進行部署。
+
+![](./pics/Lab1_create_deploy_zip.png){height="100%" fig-align="center"}
 
 ### Step 5：確認部署結果
 
