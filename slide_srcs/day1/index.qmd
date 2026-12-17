@@ -684,7 +684,7 @@ az deployment group create \
 - Bicep 定義 Azure Infrastructure Layer。
 - ARM 負責資源部署與管理，Bicep 只是其中的一種描述方式。
 - Day 3 將示範 GitHub Actions 如何執行 Bicep Deployment。
-- 目前 Bicep 在一些還是 Preview 階段的功能/Azure 資源，可能會尚未完全穩定支援佈署。
+- 目前 Bicep 在一些還是 Preview 階段的 Azure 功能/資源，可能會尚未完全穩定支援佈署。
 :::
 
 ## Lab 1：實作情境、架構與學習目標{.scrollable}
@@ -848,7 +848,7 @@ dotnet publish -c Release -o ./publish
 
 [https://github.com/workshop-auzre-app-modernize/eShopOnWeb.git](https://github.com/workshop-auzre-app-modernize/eShopOnWeb.git){target="_blank"}
 
-此為[官方 eShopOnWeb 示範應用](https://github.com/dotnet/eShop){target="_blank"}精簡版(將原本內建的 Open AI 網站搜尋功能去除)的原始碼
+此為[官方 eShopOnWeb 示範應用](https://github.com/dotnet/eShop){target="_blank"}精簡版(將原本內建的 Open AI 網站搜尋功能去除)原始碼
 
 有架構電子書可在[ .NET 官網免費下載](eBook: https://dotnet.microsoft.com/download/e-book/aspnet/pdf){target="_blank"}
 
