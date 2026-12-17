@@ -1065,7 +1065,7 @@
 <span id="cb2-7"><a href="" aria-label="7"></a>    name: 'B1'</span>
 <span id="cb2-8"><a href="" aria-label="8"></a>  }</span>
 <span id="cb2-9"><a href="" aria-label="9"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="部署指令">部署指令</h3>
+<p>部署指令如下，Azure CLI 將會依照 Bicep 範本建立資源。</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
 <span id="cb3-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-modernization-demo <span class="dt">\</span></span>
 <span id="cb3-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> main.bicep</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1174,17 +1174,25 @@
 </section>
 <section id="部署-asp.net-core-應用程式" class="slide level2 scrollable">
 <h2>部署 ASP.NET Core 應用程式</h2>
+<p><a href="https://learn.microsoft.com/azure/app-service/quickstart-dotnetcore?tabs=net10">官方教學文件連結</a></p>
 <h3 id="step-1準備-sample-application">Step 1：準備 Sample Application</h3>
 <ul>
 <li>開啟 Visual Studio/VS Code。</li>
-<li>載入 Lab-1 ASP.NET Core Application 專案。</li>
-<li>確認 .NET SDK 與專案 Target Framework 相容。</li>
+<li>Clone 並載入 Lab-1 ASP.NET Core Application 專案。
+<ul>
+<li><a href="https://github.com/workshop-auzre-app-modernize/quickstart-deploy-aspnet-core-app-service" target="_blank">GitHub Repository</a></li>
+</ul></li>
+<li>確認 .NET SDK 與專案 Target Framework 相容。
+<ul>
+<li><p>可能需要額外安裝 <a href="https://dotnet.microsoft.com/en-us/download/dotnet/10.0">.NET SDK v10</a>：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-label="1"></a><span class="ex">winget</span> install dotnet-sdk-10</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+</ul></li>
 </ul>
 <h3 id="step-2build-application">Step 2：Build Application</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> restore</span>
-<span id="cb5-2"><a href="" aria-label="2"></a><span class="ex">dotnet</span> build</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> restore</span>
+<span id="cb6-2"><a href="" aria-label="2"></a><span class="ex">dotnet</span> build</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="step-3publish-application">Step 3：Publish Application</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> publish <span class="at">-c</span> Release <span class="at">-o</span> ./publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> publish <span class="at">-c</span> Release <span class="at">-o</span> ./publish</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="step-4deploy-to-azure-app-service">Step 4：Deploy to Azure App Service</h3>
 <p>使用 Visual Studio 發佈精靈產生的 ZIP Deployment Package 進行部署。</p>
 <h3 id="step-5確認部署結果">Step 5：確認部署結果</h3>
@@ -1225,6 +1233,19 @@
 <li>成功部署 ASP.NET Core Application。</li>
 <li>能透過瀏覽器正常存取應用程式。</li>
 </ul>
+<div class="callout callout-none no-icon callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<p><strong>進階練習：eShopOnWeb 示例應用程式</strong></p>
+</div>
+<div class="callout-content">
+<p><a href="https://github.com/workshop-auzre-app-modernize/eShopOnWeb.git" target="_blank">https://github.com/workshop-auzre-app-modernize/eShopOnWeb.git</a></p>
+<p>此為<a href="https://github.com/dotnet/eShop" target="_blank">官方 eShopOnWeb 示範應用</a>精簡版(將原本內建的 Open AI 網站搜尋功能去除)的原始碼</p>
+<p>有架構電子書可在<a href="eBook:%20https://dotnet.microsoft.com/download/e-book/aspnet/pdf" target="_blank">.NET 官網免費下載</a></p>
+<p>可參考<a href="https://nimblepros.github.io/eShopOnWeb/getting-started-for-beginners.html" target="_blank">原始作者的說明文件</a>了解如何使用與部署該應用程式。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="day-1-課程總結與重點回顧" class="slide level2 scrollable">
 <h2>Day 1 課程總結與重點回顧</h2>
