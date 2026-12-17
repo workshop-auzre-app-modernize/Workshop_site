@@ -48,7 +48,6 @@ Microsoft Azure 是 Microsoft 提供的 Cloud Computing Platform，讓組織透�
 - Backup & Disaster Recovery
 - AI 與 Data Analytics
 
-
 ##
 
 ![](./pics/On-prem_vs_Azure.png)
@@ -82,7 +81,7 @@ App Modernization 除了從地上雲之外，還會評估如何從 IaaS 轉向 P
 
 ![](./pics/shared_responsibility.png){fig-align="center"}
 
-## Azure 全球基礎架構：Regions 與 Availability Zones
+## Azure 全球基礎架構：Regions 與 Availability Zones {.scrollable}
 
 ### Azure Region
 
