@@ -219,7 +219,9 @@
 </section>
 <section id="應用程式移轉application-migration簡介" class="slide level2">
 <h2>應用程式移轉（Application Migration）簡介</h2>
+<p><br> <a href="https://learn.microsoft.com/azure/app-modernization-guidance/get-started/" target="_blank">App Modernization Guidance for Azure</a></p>
 <p>Application Migration 是將既有應用程式及其相依資源移轉至新的 Hosting Environment，並確保應用程式能持續正常運作的過程。</p>
+<p><br></p>
 <h3 id="為什麼企業需要-application-migration">為什麼企業需要 Application Migration？</h3>
 <ul>
 <li><strong>Infrastructure Modernization</strong>：降低傳統基礎架構維護負擔。</li>
@@ -228,7 +230,18 @@
 <li><strong>Security</strong>：導入現代化安全機制。</li>
 <li><strong>Operational Efficiency</strong>：簡化部署與維運流程。</li>
 </ul>
-<h3 id="application-migration-的主要挑戰">Application Migration 的主要挑戰</h3>
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/app_modernization_triggers.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="application-migration-的主要挑戰" class="slide level2">
+<h2>Application Migration 的主要挑戰</h2>
+<p><br></p>
 <ul>
 <li>Application Compatibility</li>
 <li>Infrastructure Dependencies</li>
@@ -237,15 +250,53 @@
 <li>Security Requirements</li>
 <li>Downtime Management</li>
 </ul>
-<h3 id="migration-vs.-modernization">Migration vs.&nbsp;Modernization</h3>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Migration vs.&nbsp;Modernization</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li><strong>Migration</strong>：將應用程式移轉至新的執行環境。</li>
 <li><strong>Modernization</strong>：進一步改善應用程式架構、部署、安全性與維運方式。</li>
 </ul>
-<p><strong>課程情境：</strong> Day 1 已將 ASP.NET Core Application 部署至 Azure App Service，Day 2 將進一步處理 Database Migration。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="應用程式評估assessment與相依性分析dependency-analysis" class="slide level2">
-<h2>應用程式評估（Assessment）與相依性分析（Dependency Analysis）</h2>
+<section id="應用現代化app-modernization-執行時間序" class="slide level2">
+<h2>應用現代化(App Modernization) 執行時間序</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/app_modernization_timeline.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>現代化(Modernization) 的執行時間序通常包括：</p>
+<ul>
+<li>評估現有應用程式與基礎架構。</li>
+<li>設計現代化架構與策略。</li>
+<li>實施現代化改造。</li>
+<li>測試與驗證。</li>
+<li>部署與優化。</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section id="探索發現-應用程式評估assessment-相依性分析dependency-analysis" class="slide level2 scrollable">
+<h2><em>探索發現</em>：<br>應用程式評估(Assessment) <br>&amp;<br>相依性分析(Dependency Analysis)</h2>
 <p>在開始 Migration 前，應先了解應用程式的架構、技術組成與相依資源。</p>
 <h3 id="application-assessment">Application Assessment</h3>
 <ul>
@@ -266,25 +317,34 @@
 <li>Network Services</li>
 <li>Background Jobs</li>
 </ul>
+<p><br></p>
 <h3 id="常見-assessment-tools">常見 Assessment Tools</h3>
 <ul>
-<li>Azure Migrate</li>
+<li>Azure Catalyst(之前稱為Azure Migrate)</li>
 <li>Azure App Service Migration Assistant</li>
 <li>Azure SQL Migration Assessment Tools</li>
 <li>Application Performance Monitoring Tools</li>
 </ul>
-<h3 id="assessment-output">Assessment Output</h3>
+<p><br></p>
+<h3 id="assessment-階段的產出">Assessment 階段的產出</h3>
 <ul>
 <li>Application Inventory</li>
-<li>Dependency Map</li>
+<li>Dependency Map (<strong><em>Application Dependency Map (ADM) Diagram</em></strong>)</li>
 <li>Compatibility Issues</li>
 <li>Migration Risks</li>
 <li>Recommended Migration Strategy</li>
 </ul>
-<p><strong>建議視覺：</strong> Application Dependency Mapping Diagram。</p>
 </section>
-<section id="規劃-azure-應用程式移轉" class="slide level2">
-<h2>規劃 Azure 應用程式移轉</h2>
+<section id="範例-adm-diagram" class="slide level2">
+<h2>範例 ADM Diagram</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/ADM_example.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="migration-strategy規劃應用程式移轉至-azure" class="slide level2 scrollable">
+<h2>Migration Strategy：規劃應用程式移轉至 Azure</h2>
 <p>成功的 Application Migration 需要明確的計畫與驗證流程。</p>
 <h3 id="migration-planning-process">Migration Planning Process</h3>
 <ol type="1">
@@ -314,9 +374,13 @@
 <li>Security Controls 正常運作。</li>
 <li>Migration Downtime 在可接受範圍內。</li>
 </ul>
-<p><strong>建議視覺：</strong> Application Migration Lifecycle。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/app_migration_lifecycle.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
 </section>
-<section id="將應用程式移轉至-azure-app-service" class="slide level2">
+<section id="將應用程式移轉至-azure-app-service" class="slide level2 scrollable">
 <h2>將應用程式移轉至 Azure App Service</h2>
 <p>Azure App Service 提供 Managed Hosting Platform，適合許多 Web Applications 與 REST APIs。</p>
 <h3 id="application-migration-considerations">Application Migration Considerations</h3>
@@ -351,9 +415,8 @@
 <li>Deploy Application。</li>
 <li>Validate Application Functions。</li>
 </ol>
-<p><strong>課程情境：</strong> Day 1 已完成 ASP.NET Core Application 的初步部署。</p>
 </section>
-<section id="容器化應用程式移轉azure-container-apps-與-aks" class="slide level2">
+<section id="容器化應用程式移轉azure-container-apps-與-aks" class="slide level2 scrollable">
 <h2>容器化應用程式移轉：Azure Container Apps 與 AKS</h2>
 <p>Containerization 可以將 Application 與 Runtime Dependencies 封裝為 Container Image。</p>
 <h3 id="containerization-benefits">Containerization Benefits</h3>
@@ -378,7 +441,7 @@
 <li>Event-driven Scaling</li>
 <li>Container Revision Management</li>
 </ul>
-<h3 id="azure-kubernetes-serviceaks">Azure Kubernetes Service（AKS）</h3>
+<h3 id="azure-kubernetes-serviceaks">Azure Kubernetes Service(AKS)</h3>
 <p>適合：</p>
 <ul>
 <li>Kubernetes-based Applications</li>
@@ -423,10 +486,23 @@
 </tr>
 </tbody>
 </table>
-<p><strong>教學重點：</strong> Containerization 不代表一定需要 Kubernetes。</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>Containerization 不代表一定需要 Kubernetes。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="資料庫現代化database-modernization簡介" class="slide level2">
-<h2>資料庫現代化（Database Modernization）簡介</h2>
+<section id="資料庫現代化database-modernization簡介" class="slide level2 scrollable">
+<h2>資料庫現代化(Database Modernization)簡介</h2>
+<p><br></p>
 <p>Database Modernization 是改善既有資料庫平台、架構及管理方式的過程。</p>
 <h3 id="database-modernization-drivers">Database Modernization Drivers</h3>
 <ul>
@@ -437,6 +513,20 @@
 <li>Security and Compliance</li>
 <li>High Availability Requirements</li>
 </ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>在進行 Database Modernization 前，建議也先進行 Database Assessment。</p>
+</div>
+</div>
+</div>
+<p><br></p>
 <h3 id="database-migration-vs.-modernization">Database Migration vs.&nbsp;Modernization</h3>
 <p><strong>Database Migration</strong></p>
 <p>將 Database Schema 與 Data 移轉至新的 Database Platform。</p>
@@ -450,17 +540,21 @@
 <li>Monitoring</li>
 <li>Operational Management</li>
 </ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Database_Azure_migration.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
 <h3 id="常見-modernization-approaches">常見 Modernization Approaches</h3>
 <ul>
 <li>SQL Server on Azure VMs</li>
 <li>Azure SQL Managed Instance</li>
 <li>Azure SQL Database</li>
 </ul>
-<h3 id="課程情境">課程情境</h3>
-<p>將既有 SQL Server Database 移轉至 Azure SQL Database，降低 Database Infrastructure Management 負擔。</p>
 </section>
-<section id="azure-sql-部署選項sql-databasemanaged-instance-與-sql-server-on-azure-vms" class="slide level2">
-<h2>Azure SQL 部署選項：SQL Database、Managed Instance 與 SQL Server on Azure VMs</h2>
+<section id="azure-sql-部署選項-sql-databasemanaged-instance-與-sql-server-on-azure-vms" class="slide level2 scrollable">
+<h2>Azure SQL 部署選項：<br>SQL Database、Managed Instance 與<br>SQL Server on Azure VMs</h2>
+<p><br></p>
 <p>Azure 提供不同的 SQL Server Hosting 與 Database Services。</p>
 <h3 id="azure-sql-database">Azure SQL Database</h3>
 <ul>
@@ -531,9 +625,16 @@
 </tr>
 </tbody>
 </table>
-<p><strong>建議視覺：</strong> Azure SQL Deployment Models Comparison。</p>
 </section>
-<section id="如何選擇適合的-azure-sql-部署模型" class="slide level2">
+<section id="azure-sql-deployment-models-comparison" class="slide level2">
+<h2>Azure SQL Deployment Models Comparison</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Azure_SQL_comparison.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="如何選擇適合的-azure-sql-部署模型" class="slide level2 scrollable">
 <h2>如何選擇適合的 Azure SQL 部署模型</h2>
 <p>選擇 Database Platform 時，需要同時考量相容性、維運需求及成本。</p>
 <h3 id="database-assessment-criteria">Database Assessment Criteria</h3>
@@ -576,11 +677,23 @@
 <li>依賴較多 SQL Server Instance Features：評估 Managed Instance。</li>
 <li>需要完整 OS 與 SQL Server Control：評估 SQL Server on Azure VM。</li>
 </ul>
-<p><strong>課程決策：</strong> 使用 Azure SQL Database 作為 ASP.NET Core Application 的 Target Database。</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>如沒有特別對 SQL Server Instance-level Features 的依賴，建議使用 Azure SQL Database 作為優先選擇的 Target Database。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="azure-database-migration-servicedms簡介" class="slide level2">
+<section id="azure-database-migration-servicedms簡介" class="slide level2 scrollable">
 <h2>Azure Database Migration Service（DMS）簡介</h2>
-<p>Azure Database Migration Service（DMS）協助將支援的來源資料庫移轉至 Azure Database Platforms。</p>
+<p><br>Azure Database Migration Service（DMS）協助將支援的來源資料庫移轉至 Azure Database Platforms。</p>
 <h3 id="dms-的主要用途">DMS 的主要用途</h3>
 <ul>
 <li>Database Migration Orchestration</li>
@@ -612,11 +725,11 @@
 <p><strong>Source：</strong> SQL Server</p>
 <p><strong>Target：</strong> Azure SQL Database</p>
 <p><strong>Migration Mode：</strong> Offline Migration</p>
-<p><strong>參考文件：</strong> <a href="https://learn.microsoft.com/en-us/data-migration/sql-server/database/database-migration-service">SQL Server to Azure SQL Database Offline Migration</a></p>
+<p><strong>參考文件：</strong> <a href="https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service">Migrate SQL Server to Azure SQL Database (offline)</a></p>
 </section>
-<section id="sql-server-資料庫移轉評估migration-assessment" class="slide level2">
-<h2>SQL Server 資料庫移轉評估（Migration Assessment）</h2>
-<p>Database Migration Assessment 用來識別可能影響 Migration 的相容性問題。</p>
+<section id="sql-server-資料庫移轉評估migration-assessment" class="slide level2 scrollable">
+<h2>SQL Server 資料庫移轉評估(Migration Assessment)</h2>
+<p><br> Database Migration Assessment 用來識別可能影響 Migration 的相容性問題。 <br></p>
 <h3 id="assessment-objectives">Assessment Objectives</h3>
 <ul>
 <li>Identify Unsupported Features</li>
@@ -676,11 +789,23 @@
 <li>Validate Schema Compatibility</li>
 <li>Prepare Target Database</li>
 </ul>
-<p><strong>教學重點：</strong> Migration Assessment 應在正式 Migration Execution 之前完成。</p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>Migration Assessment 應在正式 Migration Execution 之前完成。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="online-migration-與-offline-migration-比較" class="slide level2">
+<section id="online-migration-與-offline-migration-比較" class="slide level2 scrollable">
 <h2>Online Migration 與 Offline Migration 比較</h2>
-<p>Database Migration 可依照資料同步方式及 Downtime Requirements，區分為 Online 與 Offline Migration。</p>
+<p><br> Database Migration 可依照資料同步方式及 Downtime Requirements，分為 Online/Offline Migration。 <br></p>
 <h3 id="offline-migration">Offline Migration</h3>
 <ul>
 <li>Migration 期間通常需要停止來源資料的寫入。</li>
@@ -731,12 +856,13 @@
 </tr>
 </tbody>
 </table>
+<p><br></p>
 <h3 id="azure-sql-database-migration">Azure SQL Database Migration</h3>
 <p>目前 Azure Database Migration Service 對 Azure SQL Database Target 提供 Offline Migration Workflow。</p>
-<p><strong>本課程採用 Offline Migration。</strong></p>
 </section>
-<section id="sql-server-移轉至-azure-sql-database-的工作流程" class="slide level2">
+<section id="sql-server-移轉至-azure-sql-database-的工作流程" class="slide level2 scrollable">
 <h2>SQL Server 移轉至 Azure SQL Database 的工作流程</h2>
+<p><br></p>
 <h3 id="migration-architecture">Migration Architecture</h3>
 <p><strong>Source Environment</strong></p>
 <ul>
@@ -940,7 +1066,6 @@
 </ul>
 <h3 id="expected-result-2">Expected Result</h3>
 <p>Database Schema 與 Data 成功移轉至 Azure SQL Database。</p>
-<p><strong>重要：</strong> 實際 DMS Portal 操作與可用選項應以 Instructor 預先驗證的 Migration Workflow 為準。</p>
 </section>
 <section id="驗證移轉後的資料庫" class="slide level2">
 <h2>驗證移轉後的資料庫</h2>
