@@ -750,7 +750,7 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 
 **Lab Preparation：** 建議 Instructor 預先準備 Source SQL Server、Network Connectivity 與 Migration Permissions。
 
-## 評估 SQL Server 資料庫相容性
+## 評估 SQL Server 資料庫相容性{.scrollable}
 
 ### Step 1：Review Source Database
 
@@ -793,7 +793,7 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - Migration Blockers 已處理。
 - Database Schema 已確認可移轉。
 
-## 準備目標 Azure SQL Database
+## 準備目標 Azure SQL Database{.scrollable}
 
 ### Step 1：Create Azure SQL Database
 
@@ -839,7 +839,7 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 :::
 
-## 執行資料庫移轉
+## 執行資料庫移轉{.scrollable}
 
 ### Step 1：Prepare Azure Database Migration Service
 
@@ -881,7 +881,7 @@ Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 Database Schema 與 Data 成功移轉至 Azure SQL Database。
 
 
-## 驗證移轉後的資料庫
+## 驗證移轉後的資料庫{.scrollable}
 
 Migration Completion 不代表 Database Validation 已經完成。
 
@@ -930,7 +930,7 @@ FROM dbo.C*stomers;
 Row Count *omparison 是基本驗證方式，正式 Migration 仍應包*更完整的 Data Integrity Validation。
 :::
 
-## 常見資料庫移轉問題與 Troubleshooting
+## 常見資料庫移轉問題與 Troubleshooting {.scrollable}
 
 ### Common Migration Issues
 
@@ -974,7 +974,7 @@ Row Count *omparison 是基本驗證方式，正式 Migration 仍應包*更完�
 - Confirm Data
 - Confirm Application Connectivity
 
-## 將 ASP.NET Core 應用程式連接至 Azure SQL Database
+## 將 ASP.NET Core 應用程式連接至 Azure SQL Database {.scrollable}
 
 完成 Database Migration 後，需要更新 ASP.NET Core Application 的 Database Configuration。
 
@@ -1014,7 +1014,7 @@ Connection Timeout=30;
 
 使用 Managed Identity 與 Microsoft Entra Authentication，取代傳統 Database Password Management。
 
-## Azure SQL 連線設定、Networking 與 Configuration
+## Azure SQL 連線設定、Networking 與 Configuration{.scrollable}
 
 ### Azure SQL Connectivity
 
@@ -1062,7 +1062,7 @@ ASP.NET Core Application 需要透過正確的 Network Path 連接 Azure SQL Dat
 App Service VNet Integration 與 Azure SQL Private Endpoint 扮演不同角色，通常需要搭配適當的 DNS 與 Routing Configuration。
 :::
 
-## Day 2 課程總結與重點回顧
+## Day 2 課程總結與重點回顧{.scrollable}
 
 ### Application Migration
 
