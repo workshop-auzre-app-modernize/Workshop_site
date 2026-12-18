@@ -3,335 +3,555 @@
 ## Speaker Notes
 
 - 課程時間：4 小時（240 分鐘）
-- 投影片數量：21 頁
-- 投影片編號：Slides 1–21
-- 對象：Developers、IT Professionals、DevOps Engineers、Solution Architects
-- 程度：Beginner to Intermediate
+- 投影片數量：31 頁
+- 投影片編號：Slides 1–31
+- 目標對象：Developers、IT Professionals、DevOps Engineers、Solution Architects
+- 課程程度：Beginner to Intermediate
 
 ---
 
-# Module 1：應用程式移轉策略
+# Module 1：應用程式移轉基礎與規劃
 
-- 時間：30 分鐘
-- 投影片：Slides 1–3
+- 時間：45 分鐘
+- 投影片：Slides 1–9
 
 ## Slide 1：應用程式移轉（Application Migration）簡介
 
 ### 講解目標
 
-區分 Migration 與 Modernization，理解應用程式的相依資源。
+區分 Application Migration 與 Application Modernization，並說明企業移轉應用程式的原因。
 
 ### 講師講稿
 
-Day 1 已將 ASP.NET Core Application 部署至 Azure App Service，但這只是現代化的第一步。企業應用程式通常依賴 Database、File Storage、Authentication Services、External APIs 與 Background Jobs。Migration 重點是轉移執行環境並維持服務；Modernization 則進一步改善架構、安全、部署與維運。
+Application Migration 是將既有應用程式及其相依資源移至新的 Hosting Environment，並確保服務持續正常運作；Migration 重點是轉移執行環境，Modernization 則進一步改善架構、部署、安全與維運方式。
+
+可從 Infrastructure Modernization、Scalability、Reliability、Security 與 Operational Efficiency 五個面向說明企業為何需要移轉。也要提醒學員：部署到雲端不等於完成現代化，應用程式仍可能保留原本的架構限制與維運模式。
 
 ### 實務案例或教學引導
 
-若 Web App 已在 Azure，但 SQL Server 仍在 On-premises，還需要處理網路連線與資料庫移轉。
+以 Day 1 已部署至 Azure App Service 的 ASP.NET Core 應用程式為例：應用程式 Hosting 已移至 Azure，但如果 SQL Server、檔案儲存、Authentication 或 External API 仍留在不同環境，就仍需要處理完整相依性。
 
 ### 教學提醒
 
-提醒學員：Cloud Migration 不等於完成 Application Modernization。
-
-## Slide 2：應用程式評估（Assessment）與相依性分析（Dependency Analysis）
-
-### 講解目標
-
-辨識 Runtime、Configuration、Database 與 Network Dependencies。
-
-### 講師講稿
-
-在移轉前，先盤點 .NET Runtime、第三方套件、作業系統依賴、Configuration、Authentication、效能與資料流向。相依性分析不只檢查程式碼，也要檢查排程工作、共用檔案、外部 API 與 SQL Server。Assessment 的產出應包含相容性風險、待修正項目及移轉順序。
-
-### 實務案例或教學引導
-
-若原本的 Connection String 指向 SQLSERVER01，移轉後必須重新設定資料庫端點及驗證方式。
-
-### 教學提醒
-
-不要把 Assessment 當作單純的工具報告；必須把結果轉換成可執行的 Migration Plan。
-
-## Slide 3：規劃 Azure 應用程式移轉
-
-### 講解目標
-
-掌握 Discover、Assess、Plan、Prepare、Migrate、Validate、Cutover 與 Optimize。
-
-### 講師講稿
-
-完整移轉流程從盤點與評估開始，接著確認 Target Architecture、成本、停機時間、資料一致性與 Rollback Plan。完成 Azure Environment 準備後才進行移轉。移轉完成需驗證功能、效能、安全與資料，最後再進行正式 Cutover 與持續最佳化。
-
-### 實務案例或教學引導
-
-本課程的 Day 1、Day 2、Day 3 分別對應應用程式部署、資料庫移轉，以及安全與自動化改善。
-
-### 教學提醒
-
-正式環境一定要規劃 Rollback Criteria，不能只依賴部署成功訊息。
+一開始先讓學員分辨「改變執行環境」與「改變應用程式架構」的差異。
 
 ---
 
-# Module 2：應用程式移轉至 Azure
-
-- 時間：30 分鐘
-- 投影片：Slides 4–5
-
-## Slide 4：將應用程式移轉至 Azure App Service
+## Slide 2：應用程式現代化觸發因素圖
 
 ### 講解目標
 
-了解 App Service 的 Runtime、設定、檔案與網路相容性。
+透過圖示說明常見的現代化驅動因素。
 
 ### 講師講稿
 
-Azure App Service 是 Managed Web Hosting Platform，但應用程式仍需檢查 .NET Version、Windows-specific Components、第三方套件與環境設定。Configuration 可使用 App Service Application Settings。若程式依賴本機檔案，應評估 Azure Blob Storage 或其他 Persistent Storage。若要存取內部 API 或資料庫，則需另外規劃 Network Connectivity。
+請學員觀察圖中的 Trigger 類別，例如成本、維運負擔、擴展需求、可靠性、安全性與商務變更。企業通常不是只因為「要上雲」而啟動移轉，而是由多項技術或商務因素共同驅動。
 
-### 實務案例或教學引導
-
-ASP.NET Core 網站若依賴本機上傳目錄，在 Scale Out 時可能面臨資料存取一致性問題。
+可以請學員連結自己的系統現況，辨識最明顯的觸發因素，以及哪些因素真正具有優先順序。
 
 ### 教學提醒
 
-Managed Platform 減少基礎架構管理，不會自動解決應用程式相容性與安全性。
-
-## Slide 5：容器化應用程式移轉：Azure Container Apps 與 AKS
-
-### 講解目標
-
-比較 Container Apps 與 AKS 的使用情境。
-
-### 講師講稿
-
-Containerization 將 Application 與 Runtime Dependencies 封裝成 Container Image。Azure Container Apps 適合一般容器化 API、Microservices、Background Workers 與 Event-driven Workloads；AKS 適合需要 Kubernetes API、進階 Orchestration 與更高平台控制能力的團隊。選擇時需考量營運複雜度、團隊能力與應用程式需求。
-
-### 實務案例或教學引導
-
-ASP.NET Core Web App 可使用 App Service；Containerized Worker 可評估 Container Apps；需要 Kubernetes 原生控制的系統再評估 AKS。
-
-### 教學提醒
-
-Containerization 不等於必須使用 Kubernetes。
+不要只聚焦技術驅動；移轉決策應同時考量商務價值、風險與時程。
 
 ---
 
-# Module 3：資料庫現代化
+## Slide 3：Application Migration 的主要挑戰
+
+### 講解目標
+
+辨識 Migration 前後常見的相容性、相依性與停機風險。
+
+### 講師講稿
+
+主要挑戰包括 Application Compatibility、Infrastructure Dependencies、Database Dependencies、Network Connectivity、Security Requirements 與 Downtime Management。移轉時應先確認應用程式在新環境中的 Runtime、設定、權限、網路與資料存取是否仍然可用。
+
+Migration 與 Modernization 是不同層次：Migration 是移至新執行環境；Modernization 則進一步改善應用程式架構、部署、自動化、安全性與維運方式。
+
+### 教學提醒
+
+提醒學員不要把成功標準只訂為「應用程式成功部署」，應至少包含功能、資料、效能、安全與停機評估。
+
+---
+
+## Slide 4：應用現代化（App Modernization）執行時間序
+
+### 講解目標
+
+建立 Application Modernization 的階段性流程與時間序。
+
+### 講師講稿
+
+Modernization 通常依序包含評估、架構與策略設計、實施、測試驗證、部署及持續優化。這不是一次性活動；Cutover 後仍要監控效能、成本、安全與可用性。
+
+時間序中的重點是先評估現況，再決定移轉與現代化程度，避免在沒有盤點相依性的情況下直接改碼或部署。
+
+### 教學提醒
+
+強調 Assessment、Plan、Migration 與 Optimize 都是必要環節，否則容易出現測試不足或無法回復的移轉。
+
+---
+
+## Slide 5：探索發現：應用程式評估與相依性分析
+
+### 講解目標
+
+了解 Assessment 與 Dependency Analysis 的範圍及產出。
+
+### 講師講稿
+
+開始 Migration 前，應先確認 Application Runtime、Framework Version、Operating System Requirements、Third-party Libraries、Configuration Settings、Authentication Mechanisms 與 Performance Requirements。
+
+Dependency Analysis 要確認外部資源，包括 SQL Server、檔案儲存、External APIs、Authentication Services、Network Services 與 Background Jobs。常見工具包含 Azure Migrate、Azure App Service Migration Assistant、Azure SQL Migration Assessment Tools 與 Application Performance Monitoring Tools。
+
+Assessment 階段的產出應包含 Application Inventory、Dependency Map、Application Dependency Map（ADM）Diagram、Compatibility Issues、Migration Risks 與 Recommended Migration Strategy。
+
+### 實務案例或教學引導
+
+若 Connection String 指向內部 SQL Server 名稱，移轉後就要重新評估端點、DNS、防火牆、驗證方式與權限。
+
+### 教學提醒
+
+不要把 Assessment 當作單純工具報告；結果必須轉成可執行的 Migration Plan。
+
+---
+
+## Slide 6：範例 ADM Diagram
+
+### 講解目標
+
+理解如何用 Application Dependency Map 表達應用程式與相依資源的關係。
+
+### 講師講稿
+
+請學員辨識圖中的 Application、Database、File Storage、External Service、Network Boundary 與資料流向。ADM 不只是畫出元件，也要記錄通訊協定、連線位置與潛在單點風險。
+
+圖中的相依性可用來決定移轉順序、網路需求、資料切換順序以及需要保留的相容性。
+
+### 教學提醒
+
+可請學員指出哪些相依性應先移轉、哪些可分階段處理、哪些會造成 Cutover 阻擋。
+
+---
+
+## Slide 7：Migration Strategy：規劃應用程式移轉至 Azure
+
+### 講解目標
+
+掌握 Discover 到 Optimize 的完整 Migration Planning Process。
+
+### 講師講稿
+
+流程包含 Discover、Assess、Plan、Prepare、Migrate、Validate、Cutover 與 Optimize。規劃時要考量 Business Criticality、Migration Downtime、Data Consistency、Rollback Strategy、Security and Compliance 與 Cost Estimation。
+
+成功標準包括應用程式功能正常、資料正確完整、效能符合需求、安全控制正常，以及停機時間符合接受範圍。正式環境應明確定義完成與回復條件。
+
+### 實務案例或教學引導
+
+本課程可串起 Day 1 的 Application Hosting、Day 2 的 Database Migration，以及 Day 3 的 Security、Automation 與 Monitoring。
+
+### 教學提醒
+
+Cutover 前必須有驗證與 Rollback Criteria，不可只以部署成功作為完成標準。
+
+---
+
+## Slide 8：將應用程式移轉至 Azure App Service
+
+### 講解目標
+
+了解移至 Azure App Service 時的 Runtime、設定、檔案與網路考量。
+
+### 講師講稿
+
+Azure App Service 是 Managed Hosting Platform，適合許多 Web Application 與 REST API。移轉前要確認 Runtime Compatibility、Framework Version、Application Settings、Environment Variables、Connection Strings、Logging Configuration 與檔案系統相依性。
+
+本機檔案儲存會在 Scale Out 時造成一致性問題；應評估 Blob Storage 或其他 Persistent Storage。若應用程式要存取資料庫、內部 API 或其他私人網路資源，也要額外規劃 Network Connectivity。
+
+Migration Workflow 為 Assess、Create App Service、Configure Runtime and Settings、Deploy、Validate。
+
+### 教學提醒
+
+Managed Platform 會減少基礎架構管理，但不會自動解決應用程式相容性、網路或安全問題。
+
+---
+
+## Slide 9：容器化應用程式移轉：Azure Container Apps 與 AKS
+
+### 講解目標
+
+比較 Azure Container Apps 與 Azure Kubernetes Service 的適用情境。
+
+### 講師講稿
+
+Containerization 可將 Application 與 Runtime Dependencies 封裝成 Container Image，帶來一致的 Runtime Environment、可攜式部署套件、相依性隔離、CI/CD 整合及微服務支援。
+
+Azure Container Apps 適合 Containerized API、Microservices、Background Workers 與 Event-driven Application，具備 Managed Container Platform、Event-driven Scaling 與 Container Revision Management。
+
+AKS 適合需要 Kubernetes API、複雜 Microservices、進階 Container Orchestration 或完整 Kubernetes 控制能力的工作負載。選擇時要比較管理複雜度、團隊能力及部署需求。
+
+### 教學提醒
+
+Containerization 不代表一定需要 Kubernetes；若不需要 Kubernetes 原生控制，Container Apps 通常是較簡單的選項。
+
+---
+
+# Module 2：GitHub Copilot 現代化實作
 
 - 時間：35 分鐘
-- 投影片：Slides 6–8
+- 投影片：Slides 10–13
 
-## Slide 6：資料庫現代化（Database Modernization）簡介
-
-### 講解目標
-
-理解資料庫移轉與資料庫現代化的差異。
-
-### 講師講稿
-
-Database Migration 主要移轉 Schema 與 Data；Database Modernization 還包含備份、可用性、擴展、驗證、監控與維運模式的改善。當 Web App 已移至 Azure 而 Database 留在 On-premises，可能仍有延遲、連線與維運依賴。選擇 Target Platform 前必須先做相容性評估。
-
-### 實務案例或教學引導
-
-SQL Server on Azure VM 可保留較多傳統管理方式；Azure SQL Database 則減少許多平台維運工作。
-
-### 教學提醒
-
-不要預設所有 SQL Server 都適合直接移轉至 Azure SQL Database。
-
-## Slide 7：Azure SQL 部署選項：SQL Database、Managed Instance 與 SQL Server on Azure VMs
+## Slide 10：Lab 2.1：應用程式移轉至 Azure App Service
 
 ### 講解目標
 
-比較三種 Azure SQL Deployment Models。
+說明 Lab 2.1 的環境需求與來源專案。
 
 ### 講師講稿
 
-Azure SQL Database 是 PaaS Database Service，適合相容的 Cloud Applications。Azure SQL Managed Instance 提供較高的 SQL Server Instance-level Compatibility。SQL Server on Azure VM 是 IaaS，提供較多 OS 與 SQL Server 管理控制權，但也承擔較多維運責任。三者的選擇取決於功能相容性、網路、效能、成本與管理需求。
+Lab 使用 Modernize with Confidence Bootcamp 中 Lab 02 Upgrade with GitHub Copilot Modernization 與 Lab 03 Modernize the App Code for Azure 的簡化流程。
 
-### 實務案例或教學引導
-
-一般 ASP.NET Core 商務資料庫可優先評估 Azure SQL Database；大量 Instance-level Dependencies 可能更適合 Managed Instance。
+先確認 Azure Subscription、App Service Plan、Windows 開發環境、.NET Framework 4.8 Developer Pack、.NET SDK 10、Git、Visual Studio Code、GitHub Copilot Modernization 與 C# Dev Kit 已安裝。若適用也要準備 SQL Server，並複製 caldova-retail-legacy 原始程式碼。
 
 ### 教學提醒
 
-相容性不能只看產品名稱，應檢查實際使用的 SQL Features。
+授課前確認所有工具與 Azure 資源已可使用，避免 Lab 時間耗在環境準備。
 
-## Slide 8：如何選擇適合的 Azure SQL 部署模型
+---
+
+## Slide 11：Visual Studio Code with GitHub Copilot Modernization Extension
 
 ### 講解目標
 
-使用 Compatibility、Operations、Performance、Availability 與 Cost 評估。
+介紹 GitHub Copilot Modernization 擴充套件及支援的語言。
 
 ### 講師講稿
 
-先列出 SQL Server Agent Jobs、Cross-database References、Linked Servers、特殊 T-SQL 與其他 Instance-level Dependencies，再確認備份、復原、效能、資料量、授權與管理能力。Azure SQL Database 是本課程的 Target，因為 Sample Database 的設計假設不依賴不支援的 Instance-level Features。
+GitHub Copilot Modernization 已整合 .NET、Java、Python 與 Node.js 支援，可由 VS Code 擴充套件介面搜尋「copilot modernization」安裝。
 
-### 實務案例或教學引導
-
-若 Assessment 發現 SQL Server Agent Job，應評估將排程移至其他 Azure 服務，而非假設目標平台直接支援。
+此工具可協助 Assessment、相容性分析、升級建議、任務規劃及實作流程，但仍需要開發者審核產出，不能把 AI 建議視為已驗證的完成結果。
 
 ### 教學提醒
 
-Database Assessment 通過後仍須進行 Application Testing。
+提醒學員先確認工作區、分支與目標專案，再啟動任何自動化升級流程。
+
+---
+
+## Slide 12：Lab 操作流程
+
+### 講解目標
+
+完成 Lab 2.1 的環境初始化、評估與現代化操作。
+
+### 講師講稿
+
+先執行 `/init`，讓 Copilot 分析 Legacy .NET Framework 專案並嘗試建置專案，產生專案結構與元件描述。應確認指令中的專案版本與實際環境一致。
+
+接著啟動 GitHub Copilot Modernization 擴充套件、選擇 Start Assessment，再選擇 Custom Assessment。本 Lab 目前只選 Cloud Readiness 與 Azure App Service（Linux），並且必須選取 Full analysis，讓 AI Agent 執行完整分析。
+
+等待報告產生後，檢視現代化需求與建議，這個工作稱為 Application Portfolio Analysis。
+
+### 實務案例或教學引導
+
+可請學員比較 Assessment 報告中的相容性問題、Azure 目標平台及實際需要修改的程式碼。
+
+### 教學提醒
+
+Instruction/Agent 的分析是起點；報告中的建議仍須透過建置、測試及人工審查驗證。
+
+---
+
+## Slide 13：Lab 2.1 Step 2: Update the Application
+
+### 講解目標
+
+示範使用現代化工具協助升級 .NET 與更新應用程式架構。
+
+### 講師講稿
+
+可使用擴充套件的 Upgrade to a newer version of .NET 功能，或透過 GitHub Copilot Upgrade Agent 分階段更新程式碼。課程示範可包含將 MVC Pages 轉換為 Blazor、建立專用 Git Branch、保留既有驗證、圖片與靜態內容、確認 Sign-in、Cart 等核心功能。
+
+進行 Azure 準備時，可要求 Agent 制定只涉及 App Code 的 Plan：不要修改 Dockerfile 或 IaC、保留現有資料庫與設定、將 Azure 設定集中於 Startup、為 Redis 與 Application Insights 等服務設計可選且由設定驅動的整合。
+
+應要求 Agent 每個 Task 都先說明不處理會在 Azure 發生什麼問題，再取得核准後分項實作、建置、測試及提交分支。
+
+### 教學提醒
+
+保留現有行為與測試，是現代化升級的成功門檻；不要因為畫面現代化而忽略驗證、路由及資料流程。
+
+---
+
+# Module 3：資料庫現代化與 Azure SQL
+
+- 時間：35 分鐘
+- 投影片：Slides 14–17
+
+## Slide 14：資料庫現代化（Database Modernization）簡介
+
+### 講解目標
+
+區分 Database Migration 與 Database Modernization。
+
+### 講師講稿
+
+Database Migration 是將 Schema 與 Data 移至新的 Database Platform；Database Modernization 則進一步改善 Architecture、Authentication、Scalability、Availability、Monitoring 與 Operational Management。
+
+常見驅動因素包括 Legacy Infrastructure、Maintenance Overhead、Limited Scalability、Backup and Recovery、Security and Compliance 與 High Availability。
+
+對照常見選項：SQL Server on Azure VMs、Azure SQL Managed Instance 與 Azure SQL Database。
+
+### 教學提醒
+
+移轉前應先做 Database Assessment，且不要假設所有 SQL Server 都適合直接移至 Azure SQL Database。
+
+---
+
+## Slide 15：Azure SQL 部署選項
+
+### 講解目標
+
+比較 Azure SQL Database、Managed Instance 與 SQL Server on Azure VM。
+
+### 講師講稿
+
+Azure SQL Database 是 PaaS Database Service，適合相容的 Cloud Application，具有內建備份與高可用性能力。Azure SQL Managed Instance 是 Managed SQL Server Instance，提供較高的 Instance-level Compatibility。SQL Server on Azure VM 是 IaaS，提供完整 OS 與 SQL Server 控制，但 Customer 負責更多維運。
+
+比較時從 Service Model、OS Management、SQL Server Compatibility、Infrastructure Control 與典型使用情境五個面向說明。
+
+### 教學提醒
+
+相容性不能只看資料庫名稱或版本；應確認實際使用的 SQL Features、Jobs、Linked Servers 與 Cross-database 需求。
+
+---
+
+## Slide 16：Azure SQL Deployment Models Comparison
+
+### 講解目標
+
+透過比較圖選擇符合相容性與管理需求的部署模型。
+
+### 講師講稿
+
+請學員觀察三種目標平台的管理責任與控制程度。平台越接近 IaaS，Customer 保留的控制越高，但維運責任也越多。
+
+本課程的 Lab 使用 Azure SQL Database，因為其目標是減少平台維運並採用 Managed PaaS，但前提是評估結果確認沒有阻擋相容性的 Instance-level Feature。
+
+### 教學提醒
+
+選擇目標平台時也要納入成本、授權、資料量、備份、災難復原與團隊能力。
+
+---
+
+## Slide 17：如何選擇適合的 Azure SQL 部署模型
+
+### 講解目標
+
+使用 Compatibility、Management、Performance、Availability 與 Cost 建立決策準則。
+
+### 講師講稿
+
+先確認 SQL Server Features、T-SQL、Instance-level Dependencies、OS 或 SQL 維護需求、CPU/Memory/Storage、Transaction Throughput、備份保留與災難復原，再估算 Compute、Storage、Licensing 與 Operational Overhead。
+
+Decision Examples：
+
+- 一般 Web Application Database 優先評估 Azure SQL Database。
+- 大量 SQL Server Instance-level Features 評估 Managed Instance。
+- 需要完整 OS 與 SQL Server Control 評估 SQL Server on Azure VM。
+
+沒有特殊 Instance-level 相依性時，Azure SQL Database 是優先候選。
+
+### 教學提醒
+
+Assessment 通過後仍須進行 Application Testing，不能只依賴相容性報告。
 
 ---
 
 # Module 4：Azure Database Migration Service
 
-- 時間：50 分鐘
-- 投影片：Slides 9–12
+- 時間：45 分鐘
+- 投影片：Slides 18–22
 
-## Slide 9：Azure Database Migration Service（DMS）簡介
-
-### 講解目標
-
-認識 DMS 的角色、權限與連線需求。
-
-### 講師講稿
-
-Azure Database Migration Service 協助協調支援的資料庫移轉工作。此情境涉及 Source SQL Server、Target Azure SQL Database、Migration Service、Database Permissions 與 Network Connectivity。部分工作流程會用到 Self-hosted Integration Runtime，應依照已驗證的官方流程準備。DMS 不會取代相容性評估與移轉後驗證。
-
-### 實務案例或教學引導
-
-講師可展示 Source、DMS、Target 之間的資料流與控制流程。
-
-### 教學提醒
-
-是否需要 SHIR 取決於 Migration Workflow 與備份存取方式，不可一概而論。
-
-## Slide 10：SQL Server 資料庫移轉評估（Migration Assessment）
+## Slide 18：Azure Database Migration Service（DMS）簡介
 
 ### 講解目標
 
-辨識 Unsupported Features、Warnings 與 Migration Blockers。
+認識 DMS 的角色、元件與移轉考量。
 
 ### 講師講稿
 
-Azure SQL Database 與 SQL Server 並非完全相同。Assessment 應檢查 Tables、Views、Stored Procedures、Functions、Triggers，以及 SQL Server Agent Jobs、Cross-database Dependencies、Linked Servers 等功能。將結果區分為 Supported、Warning 與 Blocking Issue，並制定 Remediation Plan。
+Azure Database Migration Service 協助協調支援來源資料庫至 Azure Database Platform 的移轉，包括 Source/Target Connectivity、Migration Execution、Progress Monitoring 與 Status Tracking。
 
-### 實務案例或教學引導
+元件包括 Source Database、Target Database、DMS、Network Connectivity、Migration Credentials，以及依情境需要的 Self-hosted Integration Runtime。
 
-來源系統若有 SQL Server Agent Job，應安排替代排程機制並測試。
+本課程的 Source 是 SQL Server，Target 是 Azure SQL Database，Migration Mode 是 Offline Migration。DMS 不取代 Assessment 與移轉後驗證。
 
 ### 教學提醒
 
-Assessment 不只是測試連線；重點是辨識平台相容性問題。
+是否需要 Self-hosted Integration Runtime 要依實際 Source Network、備份存取與官方支援流程確認。
 
-## Slide 11：Online Migration 與 Offline Migration 比較
+---
+
+## Slide 19：SQL Server 資料庫移轉評估（Migration Assessment）
 
 ### 講解目標
 
-理解停機時間與資料同步差異。
+辨識 Unsupported、Warning 與 Blocking Findings。
 
 ### 講師講稿
 
-Offline Migration 通常需要 Planned Downtime，避免來源資料在移轉期間產生未同步的寫入。Online Migration 在支援的情境下利用持續同步降低 Cutover Downtime，但增加同步與切換複雜度。本課程採用 SQL Server 到 Azure SQL Database 的 DMS Offline Migration。
+Assessment 範圍包括 Tables、Views、Stored Procedures、Functions、Triggers，以及 SQL Server-specific Features、Cross-database Dependencies、Instance-level Objects、SQL Server Agent Jobs 與 External Dependencies。
 
-### 實務案例或教學引導
+找出 Supported Feature、Compatibility Warning、Unsupported Feature 與 Instance-level Dependency，並將結果轉成 Supported、需修正、需重新設計或需要改變目標平台的處置。
 
-示範停寫、移轉、驗證、更新 Connection Configuration、恢復服務的順序。
+Assessment 應在正式 Migration Execution 前完成，並確認所有 Migration Blockers 已處理或有明確例外。
 
 ### 教學提醒
 
-Online Migration 不代表零停機；實際能力需依目標平台與工具確認。
+若存在 SQL Server Agent Job，應評估改用其他 Azure 排程機制，不要假設目標平台直接支援相同功能。
 
-## Slide 12：SQL Server 移轉至 Azure SQL Database 的工作流程
+---
+
+## Slide 20：Online Migration 與 Offline Migration 比較
 
 ### 講解目標
 
-掌握 Assessment、Preparation、Execution、Validation 與 Cutover。
+比較兩種 Migration Mode 的停機與複雜度差異。
 
 ### 講師講稿
 
-首先確認來源版本、Schema、資料量與相依性；其次建立 Azure SQL Database 並設定 Connectivity、Authentication 與 Permissions。接著準備 DMS 與必要的 Integration Runtime，執行 Offline Migration。完成後比對 Schema、Data 與重要查詢，最後更新 Application Configuration 並執行 End-to-end Validation。
+Offline Migration 通常需要 Planned Downtime；移轉期間停止來源寫入，完成 Schema、Data 移轉與驗證後再更新 Application Configuration。
 
-### 實務案例或教學引導
+Online Migration 在支援的情境中透過持續同步減少 Cutover Downtime，但有 Initial Load、Change Synchronization 與切換複雜度。
 
-可以用流程圖標示 Source SQL Server、DMS、Azure SQL Database、App Service 的關係。
+目前本課程採用 SQL Server 至 Azure SQL Database 的 Offline Migration；是否支援 Online 要依工具與目標平台。
 
 ### 教學提醒
 
-Migration Completed 不等於 Application Cutover Completed。
+Online Migration 不代表 Zero Downtime，實際停機仍取決於最終同步、驗證與 Application Cutover。
+
+---
+
+## Slide 21：SQL Server 移轉至 Azure SQL Database 的工作流程
+
+### 講解目標
+
+掌握 Assessment、Target Preparation、Execution、Validation 與 Cutover。
+
+### 講師講稿
+
+Migration Architecture 包含 Source SQL Server、DMS 與 Azure SQL Database。流程依序為 Assessment、Target Preparation、Migration Service Preparation、Migration Execution、Validation 與 Application Cutover。
+
+Assessment 先確認相容性與 Blockers；Target Preparation 建立 Azure SQL Database 並設定 Connectivity、Authentication 與 Permissions；Migration Service Preparation 配置 DMS 與必要 Integration Runtime；Execution 選擇來源、Schema、Data 與 Offline Mode；最後驗證 Schema、Data 與 Application Connectivity，再進行 Cutover。
+
+### 教學提醒
+
+Migration Completed 不等於 Application Cutover Completed；切換應用程式設定後仍需 End-to-end Validation。
+
+---
+
+## Slide 22：Offline Migration Workflow 圖示
+
+### 講解目標
+
+透過架構圖描述 SQL Server Offline Migration 的資料與控制流程。
+
+### 講師講稿
+
+請學員沿著圖示區分 Source、DMS、Target 與 Network。Migration 時應確認來源停止寫入、資料與 Schema 完成傳輸，以及目標已經通過驗證。
+
+圖中的流程可配合課程操作順序：評估、建立目標、設定連線、執行移轉、驗證、更新應用程式設定。
+
+### 教學提醒
+
+可請學員指出失敗最可能發生在哪一段，以及應先檢查哪類 Log 或設定。
 
 ---
 
 # Module 5：Hands-on Lab 2
 
 - 時間：50 分鐘
-- 投影片：Slides 13–18
+- 投影片：Slides 23–28
 
-## Slide 13：Lab 2：資料庫移轉情境與先決條件
-
-### 講解目標
-
-說明 Lab 的環境、目標與成功條件。
-
-### 講師講稿
-
-Day 1 已將 ASP.NET Core Application 部署到 App Service。現在要把 SQL Server Sample Database 移轉到 Azure SQL Database。Lab 包含來源檢查、Assessment、Target Preparation、Offline Migration 與 Validation。學員需有 Azure Subscription、適當權限、Source Database 與可用的 Network Path。
-
-### 實務案例或教學引導
-
-講師預先準備 Source SQL Server、Sample Data、Migration Permissions 與備用 Target Database。
-
-### 教學提醒
-
-50 分鐘 Lab 應使用預先驗證的環境，避免把時間耗在建立網路與權限。
-
-## Slide 14：評估 SQL Server 資料庫相容性
+## Slide 23：Lab 2.2：資料庫移轉情境與先決條件
 
 ### 講解目標
 
-引導學員閱讀 Assessment Findings。
+說明 Lab 2.2 的情境、目標與先決條件。
 
 ### 講師講稿
 
-先檢查 SQL Server Version、Database Name、Schema、Data Size 與 Stored Procedures。使用預先準備的 Assessment Tool 或 Report，辨識 Unsupported Features、Warnings 與 Blockers。對於 Blocker，說明修正策略；在本次短時間 Lab 中，可使用已修正的 Sample Database 繼續。
+Lab 2.1 已將 ASP.NET Core Application 部署到 Azure App Service；目前 Database 仍位於原有 SQL Server。Lab 2.2 要將 Database 移至 Azure SQL Database。
 
-### 實務案例或教學引導
+目標包含 Review Source Database、Assess Compatibility、Prepare Azure SQL Database、Execute Offline Migration、Validate Migrated Database 與準備 Application Integration。
 
-請學員指出一項 Warning 與一項 Blocking Issue，並說明處理方式。
+學員需要 Azure Subscription、可連線的 Source SQL Server、SQL Credentials、Target Azure SQL Database、DMS、Network Connectivity 與適當的 Database Permissions。
 
 ### 教學提醒
 
-不要在課堂上臨時修正大量複雜 SQL 相容性問題。
+建議 Instructor 預先準備 Source、Target、Network 與 Permissions，讓學員專注於移轉流程與驗證。
 
-## Slide 15：準備目標 Azure SQL Database
+---
+
+## Slide 24：評估 SQL Server 資料庫相容性
 
 ### 講解目標
 
-建立 Target Database 並驗證連線。
+引導學員執行並閱讀 Migration Assessment Findings。
 
 ### 講師講稿
 
-在 Azure Portal 選擇 Subscription、Resource Group、Database Name、Logical SQL Server、Compute 與 Storage。依 Lab 需求設定 Firewall、Network Connectivity、Authentication 與 Migration Account Permissions。使用 SQL Client 驗證 Target Database 可以連線，並確認必要的 Database Roles。
+先確認 SQL Server Version、Database Name、Database Size、Tables、Views、Stored Procedures 與 Database Dependencies。使用 Assessment Tool 或預先準備的 Report，選擇 Target Platform Azure SQL Database，分析 Database Compatibility。
+
+檢查 Unsupported SQL Server Features、Incompatible Objects、Instance-level Dependencies 與 Schema Migration Blockers。需修正 Blockers、記錄 Warnings，並確認 Migration Readiness。
 
 ### 實務案例或教學引導
 
-講師可展示 Logical SQL Server 與單一 SQL Database 的關係。
+請學員指出一項 Warning、一項 Blocking Issue，以及建議的處置方式。
 
 ### 教學提醒
 
-避免開放過度寬鬆的 Firewall Rules；僅授予 Migration 必要權限。
+課堂上不應臨時修正大量複雜相容性問題；短時間 Lab 應使用已準備或已修正的 Sample Database。
 
-## Slide 16：執行資料庫移轉
+---
+
+## Slide 25：準備目標 Azure SQL Database
 
 ### 講解目標
 
-示範 DMS Offline Migration 與進度監控。
+建立並驗證 Azure SQL Database Target。
 
 ### 講師講稿
 
-確認 DMS Instance、Source Connection、Target Connection 及必要的 Integration Runtime 均已準備完成。選取 Source Database，確認 Migration Mode、Schema 與 Data 選項，啟動 Migration 並檢視 Status、Progress 與 Errors。若等待時間過長，切換至預先完成的 Target Database 進行後續驗證。
+在 Azure Portal 搜尋 Azure SQL、選擇 SQL Database，設定 Subscription、Resource Group、Database Name、Logical SQL Server、Compute 與 Storage。確認 Public 或 Private Connectivity、Firewall、Client Network Access、DNS、Authentication、Migration Account 與 Database Permissions。
 
-### 實務案例或教學引導
-
-請學員觀察 Migration Status 並記錄成功與失敗的判斷依據。
+使用 SQL Client Tool 驗證 Target Database 可以連線，並確認 Migration Account 具有必要權限。
 
 ### 教學提醒
 
-Portal 操作可能更新；授課前必須實際走完官方支援的工作流程。
+不要開放過寬的 Firewall Rule；只允許必要來源並依需求採用 Private Connectivity。
 
-## Slide 17：驗證移轉後的資料庫
+---
+
+## Slide 26：執行資料庫移轉
+
+### 講解目標
+
+示範 DMS Source/Target 設定、離線移轉與進度監控。
+
+### 講師講稿
+
+建立或選取 DMS Instance，確認 Source SQL Server、Target Azure SQL Database、Network Connectivity、認證與必要 Integration Runtime。
+
+設定 Source Connection、Target Connection、Source Database、Schema/Data 選項及 Offline Migration Mode，然後啟動 Migration 並監控 Progress、Status 與 Errors。
+
+若等待時間過長，可切換到預先完成的 Target Database 驗證結果，但仍需實際向學員說明 Migration Status 判斷方式。
+
+### 教學提醒
+
+授課前應實際走完官方支援流程；Portal UI 或推薦方式若更新，先確認正式操作步驟再授課。
+
+---
+
+## Slide 27：驗證移轉後的資料庫
 
 ### 講解目標
 
@@ -339,144 +559,160 @@ Portal 操作可能更新；授課前必須實際走完官方支援的工作流�
 
 ### 講師講稿
 
-DMS 顯示 Completed 後，先檢查 Tables、Views、Stored Procedures、Indexes 與 Constraints，再比較來源和目標的重要資料。Row Count 可作為初步驗證，但還需要檢查重要 Records、Relationships、Data Integrity 與 Critical Queries。最後確認應用程式使用的資料庫物件可正常執行。
+DMS 顯示 Completed 後，先驗證 Tables、Views、Stored Procedures、Functions、Indexes 與 Constraints。再比較 Table Row Counts、重要資料、Primary/Foreign Keys 與 Critical Queries。
 
-### 實務案例或教學引導
+Row Count 可以作為初步資料驗證，但不代表資料內容完全一致；正式移轉應加上 Data Integrity、Relationship 與關鍵業務查詢驗證。
 
-SQL 範例：`SELECT COUNT(1) AS TotalRecords FROM dbo.Customers;` 請依實際 Sample Database 的資料表名稱調整。
+投影片示例是 `SELECT COUNT(*) AS TotalRecords FROM dbo.Customers;`，實際名稱應依 Lab Sample Database 調整。
 
 ### 教學提醒
 
-Row Count 相同不代表內容完全一致。
+不要只看 Migration Status；Schema 與關鍵資料驗證、Application Query 都必須通過。
 
-## Slide 18：常見資料庫移轉問題與 Troubleshooting
+---
+
+## Slide 28：常見資料庫移轉問題與 Troubleshooting
 
 ### 講解目標
 
-建立以 Logs 與 Failed Stage 為核心的排錯流程。
+建立依 Failed Stage、Logs 與 Connectivity 排除問題的流程。
 
 ### 講師講稿
 
-常見問題包括 Network Connectivity、Firewall、DNS、Authentication、Permissions、Unsupported Schema Objects、Data Type Compatibility 與 Constraint Violations。排錯時先找出失敗階段，再檢查 DMS Status、Error Messages、Source 與 Target Connectivity、Permissions 和 Assessment Findings。修正後才重試支援的操作。
+常見問題包括 Connectivity、Firewall、DNS、Routing、Authentication、Missing Permissions、Unsupported Schema Objects、Incompatible SQL Features、Data Type Compatibility 與 Constraint Violations。
 
-### 實務案例或教學引導
+排錯時先識別失敗階段，再檢查 DMS Status、Error Messages、Source/Target Connectivity、Credentials、Permissions 與 Assessment Findings。修正後才重試支援的操作。
 
-示範區分 Connection Failure 與 Schema Compatibility Failure，避免使用同一種處理方式。
+Connection Failure 與 Schema Compatibility Failure 應採不同處置方式，不要在原因未確認前反覆重新執行 Migration。
 
 ### 教學提醒
 
-不要在原因未確認前反覆重新執行 Migration。
+使用「階段定位 → 設定驗證 → 權限與網路 → Schema/Data 修正」的順序，避免盲目重試。
 
 ---
 
 # Module 6：應用程式與資料庫整合
 
-- 時間：30 分鐘
-- 投影片：Slides 19–20
+- 時間：20 分鐘
+- 投影片：Slides 29–30
 
-## Slide 19：將 ASP.NET Core 應用程式連接至 Azure SQL Database
-
-### 講解目標
-
-了解 Connection Configuration 與 Application Validation。
-
-### 講師講稿
-
-完成 Database Migration 後，需更新 ASP.NET Core Application 的 Connection String 或相關設定，讓 App Service 連接新的 Azure SQL Database。建議使用 App Service Application Settings，而非將 Credentials 寫入 Source Code。連線設定應包含 Server、Database、Encryption 與支援的 Authentication Method。完成後測試資料查詢與主要業務功能。
-
-### 實務案例或教學引導
-
-Connection String 可指定 Server、Database、Encrypt 與 TrustServerCertificate 等設定，但仍需另外配置適當的 Authentication Method。
-
-### 教學提醒
-
-Day 3 再導入 Managed Identity 與 Passwordless Authentication。
-
-## Slide 20：Azure SQL 連線設定、Networking 與 Configuration
+## Slide 29：將 ASP.NET Core 應用程式連接至 Azure SQL Database
 
 ### 講解目標
 
-區分 Network Connectivity、Authentication 與 Authorization。
+理解 Database Migration 後的 Connection Configuration 與 Application Validation。
 
 ### 講師講稿
 
-應用程式成功存取 Azure SQL Database，必須同時具備正確 Network Path、有效身分驗證與資料庫授權。Public Endpoint 需設定適當的 Firewall Rules；Private Connectivity 可評估 Azure SQL Private Endpoint、App Service VNet Integration 與 Private DNS。VNet Integration 主要處理 App Service 的 Outbound Connectivity，而 Private Endpoint 提供支援服務的 Private Inbound Endpoint。
+完成 Database Migration 後，需要更新 ASP.NET Core Application 的 Database Configuration。建議使用 App Service Application Settings 管理設定，不要將 Credentials 寫入 Source Code。
+
+Connection Configuration 至少包含 Server、Database、Encryption 與支援的 Authentication Method。部署或重啟 Application 後要驗證 Database Connectivity、主要資料查詢與 End-to-end Business Functions。
 
 ### 實務案例或教學引導
 
-如果 DNS 仍解析到 Public Endpoint，Application 可能無法透過預期的 Private Network Path 連線。
+Connection String 可指定 `Server`、`Database`、`Encrypt` 與 `TrustServerCertificate`；實際認證仍應採 Lab 支援的方式配置，Production 環境則優先評估 Passwordless Authentication。
 
 ### 教學提醒
 
-建議檢查 Server Name、Database Name、DNS、Firewall、Authentication 與 Application Logs。
+Day 3 會進一步導入 Microsoft Entra ID、Managed Identity 與 Passwordless Authentication。
+
+---
+
+## Slide 30：Azure SQL 連線設定、Networking 與 Configuration
+
+### 講解目標
+
+區分 Network Connectivity、Authentication、Authorization 與 DNS 配置。
+
+### 講師講稿
+
+Application 可成功存取 Azure SQL，需要正確的 Network Path、有效身份驗證與資料庫授權。Public Endpoint 可透過 Firewall Rules 限制來源；Private Connectivity 可評估 Azure SQL Private Endpoint、App Service VNet Integration 與 Private DNS。
+
+App Service VNet Integration 處理 App Service 的 Outbound Connectivity；Azure SQL Private Endpoint 是 Azure SQL 資源的 Private Inbound Endpoint。兩者搭配時需確認 DNS、Routing 與防火牆。
+
+Troubleshooting 要檢查 Server Name、Database Name、Network Connectivity、Firewall Rules、Authentication 與 Application Logs。
+
+### 教學提醒
+
+若 DNS 仍解析到 Public Endpoint，Private Endpoint 設定可能沒有被實際使用；安全性還需搭配 Least Privilege、Encryption 與 Credential 管理。
 
 ---
 
 # Module 7：課程回顧與 Q&A
 
-- 時間：15 分鐘
-- 投影片：Slide 21
+- 時間：10 分鐘
+- 投影片：Slide 31
 
-## Slide 21：Day 2 課程總結與重點回顧
+## Slide 31：Day 2 課程總結與重點回顧
 
 ### 講解目標
 
-整合 Migration、Database Modernization、DMS 與 Application Integration。
+整合 Application Migration、Database Modernization、DMS 與 Application Integration。
 
 ### 講師講稿
 
-今天從 Application Assessment 與 Dependency Analysis 開始，接著比較 Azure SQL Database、Managed Instance 與 SQL Server on Azure VMs。實作部分使用 DMS Offline Migration，強調 Assessment、Execution、Schema Validation、Data Validation 與 Application Connectivity。Day 3 將延伸到 Microsoft Entra ID、MSAL、Managed Identity、Key Vault、GitHub Actions、Bicep 與 Application Insights。
+Day 2 從 Application Assessment 與 Dependency Analysis 開始，接著比較 Azure SQL Database、Managed Instance 與 SQL Server on Azure VM，再使用 DMS Offline Migration 完成 SQL Server 至 Azure SQL Database 的移轉。
 
-### 實務案例或教學引導
+實作重點包括 Assessment、Schema Validation、Data Validation、Application Connectivity 與 Troubleshooting。Application Modernization 不只移動 Hosting，也包含 Database、Security、Deployment 與 Operations 的持續改善。
 
-可向學員提出以下問題：Migration 與 Modernization 有何差異？為何需要 Assessment？DMS 顯示 Completed 後，為何仍需要 Validation？Private Endpoint 與 VNet Integration 有何差異？
+Day 3 將延伸到 Microsoft Entra ID、MSAL、Microsoft.Identity.Web、Managed Identity、Key Vault、GitHub Actions、Bicep、Azure Monitor 與 Application Insights。
 
 ### 教學提醒
 
-課程結語：Day 1 完成 Application Hosting；Day 2 完成 Database Migration；Day 3 將改善 Security、Automation 與 Monitoring。
+課程結語：Day 1 完成 Application Hosting；Day 2 完成或準備 Database Migration；Day 3 將改善 Security、Automation 與 Monitoring。
+
+### Q&A 引導問題
+
+- Migration 與 Modernization 有何差異？
+- 為何 Assessment 必須在 Migration 前完成？
+- DMS 顯示 Completed 後，為何仍需 Validation？
+- Azure SQL Database、Managed Instance 與 SQL Server on Azure VM 的決策差異是什麼？
+- App Service VNet Integration 與 Azure SQL Private Endpoint 分別負責什麼？
 
 ---
 
-# Day 2 Speaker Notes 使用建議
-
-## 教學時間配置
+# 教學時間配置
 
 | Module | Slides | Duration |
 |---|---|---:|
-| 應用程式移轉策略 | 1–3 | 30 分鐘 |
-| 應用程式移轉至 Azure | 4–5 | 30 分鐘 |
-| 資料庫現代化 | 6–8 | 35 分鐘 |
-| Azure Database Migration Service | 9–12 | 50 分鐘 |
-| Hands-on Lab 2 | 13–18 | 50 分鐘 |
-| 應用程式與資料庫整合 | 19–20 | 30 分鐘 |
-| 課程回顧與 Q&A | 21–21 | 15 分鐘 |
-| Total | 21 Slides | 240 分鐘 |
+| 應用程式移轉基礎與規劃 | 1–9 | 45 分鐘 |
+| GitHub Copilot 現代化實作 | 10–13 | 35 分鐘 |
+| 資料庫現代化與 Azure SQL | 14–17 | 35 分鐘 |
+| Azure Database Migration Service | 18–22 | 45 分鐘 |
+| Hands-on Lab 2 | 23–28 | 50 分鐘 |
+| 應用程式與資料庫整合 | 29–30 | 20 分鐘 |
+| 課程回顧與 Q&A | 31 | 10 分鐘 |
+| **Total** | **31 Slides** | **240 分鐘** |
 
-## 講師準備事項
+# 講師準備事項
 
-### Source SQL Server
+## Source SQL Server
 
 - 準備可連線的 SQL Server Sample Database。
 - 確認 Sample Data 與 Migration Account Permissions。
+- 預先確認 Assessment Findings 與任何已知 Compatibility Issue。
 
-### Azure SQL Database
+## Azure SQL Database
 
-- 準備 Target Database、Network Connectivity 與 Database Permissions。
+- 準備 Target Database、Logical SQL Server、Network Connectivity 與 Database Permissions。
 - 預先測試 SQL Client Connection。
+- 準備 Public 或 Private Connectivity 的示範環境。
 
-### Azure Database Migration Service
+## Azure Database Migration Service
 
 - 確認 DMS Offline Migration Workflow。
 - 依實際情境確認是否需要 Self-hosted Integration Runtime。
-- 預先完成 Migration Test 與備用資料庫。
+- 預先完成 Migration Test 與準備已完成的 Target Database，以應對時間不足或移轉等待。
 
-### Application Integration
+## Application Integration
 
 - 確認 Day 1 的 ASP.NET Core Application 正常運作。
 - 準備 Azure SQL Connection Configuration 與基本功能測試。
+- 預先確認 Managed Identity 與 Passwordless Authentication 留到 Day 3 示範。
 
-## 參考文件
+# 參考文件
 
 - [Azure Database Migration Service Offline Migration Tutorial](https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service)
 - [SQL Server to Azure SQL Database Assessment Rules](https://learn.microsoft.com/data-migration/sql-server/database/assessment-rules)
 - [Self-hosted Integration Runtime for Database Migrations](https://learn.microsoft.com/data-migration/sql-server/self-hosted-integration-runtime)
+- [Azure App Service Migration Assistant](https://learn.microsoft.com/azure/app-service/app-service-migration-assistant)

@@ -695,7 +695,11 @@ Database Migration 可依照資料同步方式及 Downtime Requirements，分為
 
 ## Lab 2.2：資料庫移轉情境與先決條件
 
+<br/> 
+
 **Lab Title：Migrate SQL Server to Azure SQL Database**
+
+原始教學：[Lab 05: Database Modernization Bootcamp](https://azure-samples.github.io/modernize-bootcamp/challenges/05-modernize-data/)
 
 ### Scenario
 
