@@ -709,6 +709,19 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 
 本次 Lab 將 Database 移轉至 Azure SQL Database。
 
+### Prerequisites
+
+在開始 Lab 之前，請確認已具備以下環境與資源：
+
+- 已建立的 Azure Subscription
+- 已部署的 ASP.NET Core Application
+- 原始 SQL Server Database
+- Azure SQL Database 目標環境
+- Azure Database Migration Service 實例
+- 所需的網路連線與權限
+
+[範例資料庫下載](https://github.com/Azure-Samples/modernize-bootcamp/blob/main/data/eshop.bacpac){target="_blank"}
+
 ### Lab Objectives
 
 1. Review Source SQL Server Database。
