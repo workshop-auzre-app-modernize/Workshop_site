@@ -557,9 +557,9 @@
 <ol type="1">
 <li>啟動 GitHub Copilot Modernization 擴充套件。 <img data-src="./pics/vscode_GHCP_modernization_ext_open.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
 <li>選擇「Start Assessment」功能。 <img data-src="./pics/vscode_GHCP_modernization_start_assessment.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
-<li>選擇『Recommended Assessment』: <img data-src="./pics/vscode_GHCP_modernization_ext_recommend_assessment.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
-<li>目前只選擇評估『Cloud Readiness』的部分，資安相關的部分暫不選取。 <img data-src="./pics/vscode_GHCP_modernization_ext_cloud_readiness.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
-<li>等待擴充套件分析應用程式，並生成現代化建議報告。</li>
+<li>選擇『Custom Assessment』: <img data-src="./pics/vscode_GHCP_modernization_ext_custom_assessment_0.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
+<li>目前只選擇評估『Cloud Readiness』和『Azure App Service(Linux)』的部分，『<strong>Full analysis</strong>』一定要選取，才會讓 GitHub Copilot AI Agent進行完整的分析。 <img data-src="./pics/vscode_GHCP_modernization_ext_custom_assessment_1.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
+<li>等待擴充套件分析應用程式，並生成現代化建議報告。 <img data-src="./pics/vscode_GHCP_modernization_ext_wait_assessment_report_gen.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
 <li>檢視報告，了解應用程式的現代化需求與建議的改進方向。</li>
 </ol>
 <p>此工作稱為 Application Portfolio Analysis。</p>
@@ -568,6 +568,60 @@
 <p><img data-src="./pics/app_portfolio_analysis.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
 </figure>
 </div>
+</section>
+<section id="lab-2.1-step-2-update-the-application" class="slide level2 scrollable">
+<h2>Lab 2.1 Step 2: Update the Application</h2>
+<p>可使用 GitHub Copilot Modernization 擴充套件提供的 Upgrade to a newer version of .NET 功能，或是使用 “GitHub Copilot Upgrade Agent” 互動式的AI代理來協助進行應用程式的升級與現代化。</p>
+<p>示範影片<br>(時間軸 1:10)：<a href="https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&amp;t=70" target="_blank">https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&amp;t=70</a></p>
+<iframe data-external="1" src="https://www.youtube.com/embed/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&amp;t=70" width="1000" height="600" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+<p>以下示範幾個 Prompt 在互動時使用：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource raw number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="" aria-label="1"></a>Convert the existing ASP.NET MVC pages to Blazor components in this .NET 10 application. This includes:</span>
+<span id="cb2-2"><a href="" aria-label="2"></a></span>
+<span id="cb2-3"><a href="" aria-label="3"></a>Before making any changes, create and switch to a new Git branch named blazor-ui-refresh. Keep all Blazor conversion changes on that branch.</span>
+<span id="cb2-4"><a href="" aria-label="4"></a></span>
+<span id="cb2-5"><a href="" aria-label="5"></a>Identify the MVC views, controllers, models, and services involved.</span>
+<span id="cb2-6"><a href="" aria-label="6"></a>Recommend whether Blazor Server interactivity or static server rendering is most appropriate for this app.</span>
+<span id="cb2-7"><a href="" aria-label="7"></a>Convert all existing pages one page at a time to use Blazor (preferably Blazor Server or Blazor WebAssembly, depending on suitability).</span>
+<span id="cb2-8"><a href="" aria-label="8"></a>Remove all non-Blazor pages and ensure routing is correctly configured.</span>
+<span id="cb2-9"><a href="" aria-label="9"></a>Preserve layout, validation, images, and existing user-facing behavior.</span>
+<span id="cb2-10"><a href="" aria-label="10"></a>Ensure all media (images, videos, etc.) are correctly referenced and rendered in the new Blazor components.</span>
+<span id="cb2-11"><a href="" aria-label="11"></a>Fix issues where the page renders blank or fails to load due to routing or layout problems.</span>
+<span id="cb2-12"><a href="" aria-label="12"></a>Leverage Blazor components to make it look more modern, sleek, and aesthetic.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource raw number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="" aria-label="1"></a>1. Build the solution to ensure no compilation errors</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>2. Run the application and verify all functionality</span>
+<span id="cb3-3"><a href="" aria-label="3"></a>3. Check that:</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>   - All pages load correctly and render as Blazor components</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>   - Images and static content display properly</span>
+<span id="cb3-6"><a href="" aria-label="6"></a>   - Sign-in still works for alice and bob (password Password1!) and the cart still holds its contents</span>
+<span id="cb3-7"><a href="" aria-label="7"></a>   - No MVC views or controllers are left behind in the routing</span>
+<span id="cb3-8"><a href="" aria-label="8"></a>   - The application starts cleanly from the Visual Studio Code terminal</span>
+<span id="cb3-9"><a href="" aria-label="9"></a></span>
+<span id="cb3-10"><a href="" aria-label="10"></a>Commit all the Blazor conversion changes on the blazor-ui-refresh branch with a clear commit message.</span>
+<span id="cb3-11"><a href="" aria-label="11"></a></span>
+<span id="cb3-12"><a href="" aria-label="12"></a>Push the blazor-ui-refresh branch to my fork on GitHub and give me the link to view it.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource raw number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="" aria-label="1"></a>   Analyze this application and propose the application code changes needed to run it on Azure.</span>
+<span id="cb4-2"><a href="" aria-label="2"></a></span>
+<span id="cb4-3"><a href="" aria-label="3"></a>   Scope the plan to app code only:</span>
+<span id="cb4-4"><a href="" aria-label="4"></a>   - No Dockerfile or infrastructure-as-code (Bicep/Terraform/ARM). Assume Azure resources are provisioned</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>     later; read endpoints and connection strings from configuration. Don't look at or consider the</span>
+<span id="cb4-6"><a href="" aria-label="6"></a>     infra/ folder; it belongs to a later step.</span>
+<span id="cb4-7"><a href="" aria-label="7"></a>   - Leave the database alone: same SQL Server, same connection details, same storage location.</span>
+<span id="cb4-8"><a href="" aria-label="8"></a>   - Keep all Azure setup in one place in startup code, and list every new configuration key in</span>
+<span id="cb4-9"><a href="" aria-label="9"></a>     appsettings.json with an empty placeholder.</span>
+<span id="cb4-10"><a href="" aria-label="10"></a>   - Cover Redis (session/cart cache) and Application Insights, plus any other Azure services the assessment</span>
+<span id="cb4-11"><a href="" aria-label="11"></a>     finds the app needs.</span>
+<span id="cb4-12"><a href="" aria-label="12"></a>   - Every new service must be optional and config-driven: empty setting = app runs as before; partially</span>
+<span id="cb4-13"><a href="" aria-label="13"></a>     filled = fail fast at startup with a clear error.</span>
+<span id="cb4-14"><a href="" aria-label="14"></a></span>
+<span id="cb4-15"><a href="" aria-label="15"></a>   Summarize the current gaps, propose a task plan with reasoning for each task, and create a new branch named</span>
+<span id="cb4-16"><a href="" aria-label="16"></a>   azure-code-prep. Stop for review - don't change any files yet.</span>
+<span id="cb4-17"><a href="" aria-label="17"></a></span>
+<span id="cb4-18"><a href="" aria-label="18"></a></span>
+<span id="cb4-19"><a href="" aria-label="19"></a>For each task in the plan, explain in plain language what would go wrong in Azure without it, and why you chose that approach.</span>
+<span id="cb4-20"><a href="" aria-label="20"></a></span>
+<span id="cb4-21"><a href="" aria-label="21"></a>Summarize progress against the approved plan: list completed tasks, the current task, remaining tasks, and any errors or blockers.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="資料庫現代化database-modernization簡介" class="slide level2 scrollable">
 <h2>資料庫現代化(Database Modernization)簡介</h2>
@@ -1177,8 +1231,8 @@
 <li>Test Critical Queries。</li>
 </ul>
 <h3 id="sql-validation-example">SQL Validation Example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="" aria-label="1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> TotalRecords</span>
-<span id="cb2-2"><a href="" aria-label="2"></a><span class="kw">FROM</span> dbo.C<span class="op">*</span>stomers;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="" aria-label="1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> TotalRecords</span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="kw">FROM</span> dbo.C<span class="op">*</span>stomers;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="application-datavalidation">Application Data*Validation</h3>
 <p>確認：</p>
 <ul>
@@ -1264,11 +1318,11 @@
 <li>Connection Configuration</li>
 </ul>
 <h3 id="connection-string-example">Connection String Example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="" aria-label="1"></a>Server=tcp:&lt;server-name&gt;.database.windows.net,1433;</span>
-<span id="cb3-2"><a href="" aria-label="2"></a>Initial Catalog=&lt;database-name&gt;;</span>
-<span id="cb3-3"><a href="" aria-label="3"></a>Encrypt=True;</span>
-<span id="cb3-4"><a href="" aria-label="4"></a>TrustServerCertificate=False;</span>
-<span id="cb3-5"><a href="" aria-label="5"></a>Connection Timeout=30;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb6-1"><a href="" aria-label="1"></a>Server=tcp:&lt;server-name&gt;.database.windows.net,1433;</span>
+<span id="cb6-2"><a href="" aria-label="2"></a>Initial Catalog=&lt;database-name&gt;;</span>
+<span id="cb6-3"><a href="" aria-label="3"></a>Encrypt=True;</span>
+<span id="cb6-4"><a href="" aria-label="4"></a>TrustServerCertificate=False;</span>
+<span id="cb6-5"><a href="" aria-label="5"></a>Connection Timeout=30;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="configuration-management">Configuration Management</h3>
 <ul>
 <li>使用 App Service Application Settings。</li>
