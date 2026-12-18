@@ -693,7 +693,7 @@ Database Migration 可依照資料同步方式及 Downtime Requirements，分為
 
 ![](./pics/SQL_DB_offline_migrate.png){height="100%" fig-align="center"}
 
-## Lab 2.2：資料庫移轉情境與先決條件
+## Lab 2.2：資料庫移轉情境與先決條件{.scrollable}
 
 <br/> 
 
