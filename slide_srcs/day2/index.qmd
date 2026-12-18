@@ -67,7 +67,7 @@ Application Migration 是將既有應用程式及其相依資源移轉至新的 
 - **Modernization**：進一步改善應用程式架構、部署、安全性與維運方式。
 :::
 
-## 應用現代化(App Modernization) 執行時間序
+## 應用現代化(App Modernization) 執行時間序{.scrollable}
 
 ![](./pics/app_modernization_timeline.png){height="100%" fig-align="center"}
 
