@@ -30,7 +30,12 @@ code-annotations: below
 
 ## 應用程式移轉（Application Migration）簡介
 
+<br/>
+[App Modernization Guidance for Azure](https://learn.microsoft.com/azure/app-modernization-guidance/get-started/){target="_blank"}
+
 Application Migration 是將既有應用程式及其相依資源移轉至新的 Hosting Environment，並確保應用程式能持續正常運作的過程。
+
+<br/>
 
 ### 為什麼企業需要 Application Migration？
 
@@ -40,7 +45,13 @@ Application Migration 是將既有應用程式及其相依資源移轉至新的 
 - **Security**：導入現代化安全機制。
 - **Operational Efficiency**：簡化部署與維運流程。
 
-### Application Migration 的主要挑戰
+##
+
+![](./pics/app_modernization_triggers.png){height="100%" fig-align="center"}
+
+## Application Migration 的主要挑戰
+
+<br/>
 
 - Application Compatibility
 - Infrastructure Dependencies
@@ -49,14 +60,28 @@ Application Migration 是將既有應用程式及其相依資源移轉至新的 
 - Security Requirements
 - Downtime Management
 
+::: {.callout-note}
 ### Migration vs. Modernization
 
 - **Migration**：將應用程式移轉至新的執行環境。
 - **Modernization**：進一步改善應用程式架構、部署、安全性與維運方式。
+:::
 
-**課程情境：** Day 1 已將 ASP.NET Core Application 部署至 Azure App Service，Day 2 將進一步處理 Database Migration。
+## 應用現代化(App Modernization) 執行時間序
 
-## 應用程式評估（Assessment）與相依性分析（Dependency Analysis）
+![](./pics/app_modernization_timeline.png){height="100%" fig-align="center"}
+
+:::{.callout-note}
+現代化(Modernization) 的執行時間序通常包括：
+
+- 評估現有應用程式與基礎架構。
+- 設計現代化架構與策略。
+- 實施現代化改造。
+- 測試與驗證。
+- 部署與優化。
+:::
+
+## _探索發現_：<br/>應用程式評估(Assessment) <br/>&<br/>相依性分析(Dependency Analysis){.scrollable}
 
 在開始 Migration 前，應先了解應用程式的架構、技術組成與相依資源。
 
@@ -80,24 +105,31 @@ Application Migration 是將既有應用程式及其相依資源移轉至新的 
 - Network Services
 - Background Jobs
 
+<br/>
+
 ### 常見 Assessment Tools
 
-- Azure Migrate
+- Azure Catalyst(之前稱為Azure Migrate)
 - Azure App Service Migration Assistant
 - Azure SQL Migration Assessment Tools
 - Application Performance Monitoring Tools
 
-### Assessment Output
+<br/>
+
+### Assessment 階段的產出
 
 - Application Inventory
-- Dependency Map
+- Dependency Map (***Application Dependency Map (ADM) Diagram***)
 - Compatibility Issues
 - Migration Risks
 - Recommended Migration Strategy
 
-**建議視覺：** Application Dependency Mapping Diagram。
+## 範例 ADM Diagram
 
-## 規劃 Azure 應用程式移轉
+![](./pics/ADM_example.png){height="100%" fig-align="center"}
+
+
+## Migration Strategy：規劃應用程式移轉至 Azure{.scrollable}
 
 成功的 Application Migration 需要明確的計畫與驗證流程。
 
@@ -129,9 +161,9 @@ Application Migration 是將既有應用程式及其相依資源移轉至新的 
 - Security Controls 正常運作。
 - Migration Downtime 在可接受範圍內。
 
-**建議視覺：** Application Migration Lifecycle。
+![](./pics/app_migration_lifecycle.png){height="100%" fig-align="center"}
 
-## 將應用程式移轉至 Azure App Service
+## 將應用程式移轉至 Azure App Service {.scrollable}
 
 Azure App Service 提供 Managed Hosting Platform，適合許多 Web Applications 與 REST APIs。
 
@@ -168,9 +200,7 @@ Azure App Service 提供 Managed Hosting Platform，適合許多 Web Application
 4. Deploy Application。
 5. Validate Application Functions。
 
-**課程情境：** Day 1 已完成 ASP.NET Core Application 的初步部署。
-
-## 容器化應用程式移轉：Azure Container Apps 與 AKS
+## 容器化應用程式移轉：Azure Container Apps 與 AKS {.scrollable}
 
 Containerization 可以將 Application 與 Runtime Dependencies 封裝為 Container Image。
 
@@ -197,7 +227,7 @@ Containerization 可以將 Application 與 Runtime Dependencies 封裝為 Contai
 - Event-driven Scaling
 - Container Revision Management
 
-### Azure Kubernetes Service（AKS）
+### Azure Kubernetes Service(AKS)
 
 適合：
 
@@ -215,9 +245,81 @@ Containerization 可以將 Application 與 Runtime Dependencies 封裝為 Contai
 | Application Deployment | Container-based | Kubernetes-based |
 | Typical Workload | APIs、Microservices | Complex Kubernetes Workloads |
 
-**教學重點：** Containerization 不代表一定需要 Kubernetes。
+:::{.callout-tip}
+ Containerization 不代表一定需要 Kubernetes。
+:::
 
-## 資料庫現代化（Database Modernization）簡介
+## Lab 2.1：應用程式移轉至 Azure App Service {.scrollable}
+
+<br/>
+[Modernize with Confidence Bootcamp](https://azure-samples.github.io/modernize-bootcamp/getting-started/) 的完整教學中<br/>`Lab 02: Upgrade with GitHub Copilot Modernization` <br/>&<br/> `Lab 03: Modernize the App Code for Azure` <br/>簡化實作流程
+
+### Prerequisites
+
+- Azure Subscription and create the following resources:
+  - Azure App Service
+  - Azure App Service Plan
+- Local Development Environment with GitHub Copilot subscription:
+  - Windows Operating System with [.NET Framework v4.8 Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net48){target="_blank"} & [.NET SDK v10](https://dotnet.microsoft.com/download/dotnet/10.0){target="_blank"} installed
+  - Git installed and configured
+  - Visual Studio Code with [GitHub Copilot modernization](https://marketplace.visualstudio.com/items?itemName=vscjava.migrate-java-to-azure) and [C# Dev Kit](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp){target="_blank"} extension(s) installed
+  - SQL Server installed (if applicable)
+- Git clone the original legacy Application Source Code, Repo:<br/>[https://github.com/workshop-auzre-app-modernize/caldova-retail-legacy](https://github.com/workshop-auzre-app-modernize/caldova-retail-legacy){target="_blank"}
+
+## Visual Studio Code with GitHub Copilot Modernization Extension {.scrollable}
+
+* 目前將所有支援的程式語言(.NET, Java, Python, Node.js)都收編整合在這 [GitHub Copilot modernization](https://marketplace.visualstudio.com/items?itemName=vscjava.migrate-java-to-azure){target="_blank"} 單一擴充套件
+
+* 擴充套件的功能簡介可參考[官方 Quickstart 文件](https://learn.microsoft.com/dotnet/azure/migration/appmod/quickstart?pivots=vscode){target="_blank"}
+
+![](./pics/vscode_GHCP_modernization_extension.png){height="100%" fig-align="center"}
+
+在 VSCode 的擴充安裝介面中搜尋『copilot modernization』，即可找到並安裝該擴充套件。
+
+![](./pics/vscode_GHCP_modernization_ext_search_install.png){height="100%" fig-align="center"}
+
+## Lab 操作流程{.scrollable}
+
+### Lab 2.1 Step 0: Prepare the Environment
+
+在這個步驟中，我們將確保開發環境已經準備好，包括安裝必要工具與擴充套件。
+
+建立GitHub Copilot Instruction md 檔案，以便後續 AI 在使用擴充套件進行應用程式現代化時更精準地提供建議：
+
+```raw
+/init This is a legacy .NET Framrework project tha I don't quite understand, inspect and describe each components carefully.
+```
+
+![使用 `/init` skill 初始化 GitHub Copilot Instruction md 檔案案](./pics/Lab2.1_0.png){height="100%" fig-align="center"}
+
+GitHub Copilot 應該會嘗試分析專案並且嘗試建置專案，以便產生此 Legacy 專案的完整結構與組件描述。
+
+<br/>
+
+### Lab 2.1 Step 1: Assess the Application {.scrollable}
+
+在這個步驟中，我們將使用 GitHub Copilot Modernization 擴充套件來評估應用程式的現代化需求。
+
+1. 啟動 GitHub Copilot Modernization 擴充套件。
+   ![](./pics/vscode_GHCP_modernization_ext_open.png){height="100%" fig-align="center"}
+2. 選擇「Start Assessment」功能。
+   ![](./pics/vscode_GHCP_modernization_start_assessment.png){height="100%" fig-align="center"}
+3. 選擇『Recommended Assessment』:
+   ![](./pics/vscode_GHCP_modernization_ext_recommend_assessment.png){height="100%" fig-align="center"}
+3. 目前只選擇評估『Cloud Readiness』的部分，資安相關的部分暫不選取。
+   ![](./pics/vscode_GHCP_modernization_ext_cloud_readiness.png){height="100%" fig-align="center"}
+3. 等待擴充套件分析應用程式，並生成現代化建議報告。
+4. 檢視報告，了解應用程式的現代化需求與建議的改進方向。
+
+此工作稱為 Application Portfolio Analysis。
+
+![](./pics/app_portfolio_analysis.png){height="100%" fig-align="center"}
+
+
+
+## 資料庫現代化(Database Modernization)簡介 {.scrollable}
+
+<br/>
 
 Database Modernization 是改善既有資料庫平台、架構及管理方式的過程。
 
@@ -229,6 +331,12 @@ Database Modernization 是改善既有資料庫平台、架構及管理方式的
 - Backup and Recovery Requirements
 - Security and Compliance
 - High Availability Requirements
+
+::: {.callout-tip}
+在進行 Database Modernization 前，建議也先進行 Database Assessment。
+:::
+
+<br/>
 
 ### Database Migration vs. Modernization
 
@@ -247,17 +355,18 @@ Database Modernization 是改善既有資料庫平台、架構及管理方式的
 - Monitoring
 - Operational Management
 
+![](./pics/Database_Azure_migration.png){height="100%" fig-align="center"}
+
 ### 常見 Modernization Approaches
 
 - SQL Server on Azure VMs
 - Azure SQL Managed Instance
 - Azure SQL Database
 
-### 課程情境
 
-將既有 SQL Server Database 移轉至 Azure SQL Database，降低 Database Infrastructure Management 負擔。
+## Azure SQL 部署選項：<br/>SQL Database、Managed Instance 與<br/>SQL Server on Azure VMs {.scrollable}
 
-## Azure SQL 部署選項：SQL Database、Managed Instance 與 SQL Server on Azure VMs
+<br/>
 
 Azure 提供不同的 SQL Server Hosting 與 Database Services。
 
@@ -291,9 +400,11 @@ Azure 提供不同的 SQL Server Hosting 與 Database Services。
 | Infrastructure Control | 低 | 中 | 高 |
 | Typical Use Case | Modern Cloud Apps | SQL Server Migration | Lift-and-Shift |
 
-**建議視覺：** Azure SQL Deployment Models Comparison。
+## Azure SQL Deployment Models Comparison
 
-## 如何選擇適合的 Azure SQL 部署模型
+![](./pics/Azure_SQL_comparison.png){height="100%" fig-align="center"}
+
+## 如何選擇適合的 Azure SQL 部署模型{.scrollable}
 
 選擇 Database Platform 時，需要同時考量相容性、維運需求及成本。
 
@@ -331,11 +442,13 @@ Azure 提供不同的 SQL Server Hosting 與 Database Services。
 - 依賴較多 SQL Server Instance Features：評估 Managed Instance。
 - 需要完整 OS 與 SQL Server Control：評估 SQL Server on Azure VM。
 
-**課程決策：** 使用 Azure SQL Database 作為 ASP.NET Core Application 的 Target Database。
+::: {.callout-tip}
+如沒有特別對 SQL Server Instance-level Features 的依賴，建議使用 Azure SQL Database 作為優先選擇的 Target Database。
+:::
 
-## Azure Database Migration Service（DMS）簡介
+## Azure Database Migration Service（DMS）簡介 {.scrollable}
 
-Azure Database Migration Service（DMS）協助將支援的來源資料庫移轉至 Azure Database Platforms。
+<br/>Azure Database Migration Service（DMS）協助將支援的來源資料庫移轉至 Azure Database Platforms。
 
 ### DMS 的主要用途
 
@@ -372,11 +485,13 @@ Azure Database Migration Service（DMS）協助將支援的來源資料庫移轉
 
 **Migration Mode：** Offline Migration
 
-**參考文件：** [SQL Server to Azure SQL Database Offline Migration](https://learn.microsoft.com/en-us/data-migration/sql-server/database/database-migration-service)
+**參考文件：** [Migrate SQL Server to Azure SQL Database (offline)](https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service)
 
-## SQL Server 資料庫移轉評估（Migration Assessment）
+## SQL Server 資料庫移轉評估(Migration Assessment){.scrollable}
 
+<br/>
 Database Migration Assessment 用來識別可能影響 Migration 的相容性問題。
+<br/>
 
 ### Assessment Objectives
 
@@ -420,11 +535,15 @@ Database Migration Assessment 用來識別可能影響 Migration 的相容性問
 - Validate Schema Compatibility
 - Prepare Target Database
 
-**教學重點：** Migration Assessment 應在正式 Migration Execution 之前完成。
+::: {.callout-important}
+Migration Assessment 應在正式 Migration Execution 之前完成。
+:::
 
-## Online Migration 與 Offline Migration 比較
+## Online Migration 與 Offline Migration 比較{.scrollable}
 
-Database Migration 可依照資料同步方式及 Downtime Requirements，區分為 Online 與 Offline Migration。
+<br/>
+Database Migration 可依照資料同步方式及 Downtime Requirements，分為 Online/Offline Migration。
+<br/>
 
 ### Offline Migration
 
@@ -449,13 +568,15 @@ Database Migration 可依照資料同步方式及 Downtime Requirements，區分
 | Cutover Planning | Required | Required |
 | Supported Scenarios | 依工具與目標而定 | 依工具與目標而定 |
 
+<br/>
+
 ### Azure SQL Database Migration
 
 目前 Azure Database Migration Service 對 Azure SQL Database Target 提供 Offline Migration Workflow。
 
-**本課程採用 Offline Migration。**
+## SQL Server 移轉至 Azure SQL Database 的工作流程{.scrollable}
 
-## SQL Server 移轉至 Azure SQL Database 的工作流程
+<br/>
 
 ### Migration Architecture
 
@@ -470,6 +591,8 @@ Database Migration 可依照資料同步方式及 Downtime Requirements，區分
 - Azure Database Migration Service
 - Azure SQL Database
 - Network Connectivity
+
+<br/>
 
 ### Offline Migration Workflow
 
@@ -499,15 +622,17 @@ Database Migration 可依照資料同步方式及 Downtime Requirements，區分
    - Update Application Configuration。
    - Validate End-to-end Functions。
 
-**建議視覺：** SQL Server → DMS → Azure SQL Database Migration Flow。
+## Offline Migration Workflow
 
-## Lab 2：資料庫移轉情境與先決條件
+![](./pics/SQL_DB_offline_migrate.png){height="100%" fig-align="center"}
+
+## Lab 2.2：資料庫移轉情境與先決條件
 
 **Lab Title：Migrate SQL Server to Azure SQL Database**
 
 ### Scenario
 
-Day 1 已將 ASP.NET Core Application 部署至 Azure App Service。
+Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 
 目前 Database 仍位於原有 SQL Server Environment。
 
@@ -625,7 +750,10 @@ Day 1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - Migration Account 可以連線。
 - Target Database 已準備好接收 Schema 與 Data。
 
-**教學提醒：** Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
+
+::: {.callout-note}
+Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
+:::
 
 ## 執行資料庫移轉
 
@@ -668,7 +796,6 @@ Day 1 已將 ASP.NET Core Application 部署至 Azure App Service。
 
 Database Schema 與 Data 成功移轉至 Azure SQL Database。
 
-**重要：** 實際 DMS Portal 操作與可用選項應以 Instructor 預先驗證的 Migration Workflow 為準。
 
 ## 驗證移轉後的資料庫
 
@@ -703,151 +830,153 @@ FROM dbo.C*stomers;
 
 確認：
 
-- Application Req*ired Tables 存在。
-- Required Data 已完*移轉。
+- Application Required Tables 存在。
+- Required Data 已完成移轉。
 - Database Queries 正常執行。
-- Dat* Integrity 符合預期。
+- Data Integrity 符合預期。
 
-### Validation C*ecklist
+### Validation Checklist
 
-- Schema Validation Passe*
+- Schema Validation Passed
 - Data Validation Passed
-- Databa*e Connectivity Passed
-- Critical Q*eries Passed
+- Database Connectivity Passed
+- Critical Queries Passed
 
-**教學提醒：** Row Count *omparison 是基本驗證方式，正式 Migration 仍應包*更完整的 Data Integrity Validation。
+:::{.callout-tip}
+Row Count *omparison 是基本驗證方式，正式 Migration 仍應包*更完整的 Data Integrity Validation。
+:::
 
-#* 常見資料庫移轉問題與 Troubleshooting
+## 常見資料庫移轉問題與 Troubleshooting
 
-### C*mmon Migration Issues
+### Common Migration Issues
 
-**Connectiv*ty Failure**
+**Connectivity Failure**
 
-- Incorrect Server N*me
+- Incorrect Server Name
 - Firewall Restrictions
-- DNS R*solution
+- DNS Resolution
 - Network Routing
 
-**Auth*ntication Failure**
+**Authentication Failure**
 
-- Incorrect C*edentials
-- Missing Database Permi*sions
-- Unsupported Authentication*Configuration
+- Incorrect Credentials
+- Missing Database Permissions
+- Unsupported Authentication Configuration
 
-**Schema Migration *ailure**
+**Schema Migration Failure**
 
-- Unsupported Database O*jects
+- Unsupported Database Objects
 - Incompatible SQL Features
-* Missing Dependencies
+- Missing Dependencies
 
-**Data Migr*tion Failure**
+**Data Migration Failure**
 
-- Data Type Compat*bility
+- Data Type Compatibility
 - Constraint Violations
-- M*gration Runtime Errors
+- Migration Runtime Errors
 
-### Troubl*shooting Process
+### Troubleshooting Process
 
-1. Identify Fail*d Migration Stage。
-2. Review DMS M*gration Status。
-3. Inspect Error M*ssages。
-4. Verify Source and Targe* Connectivity。
-5. Check Permission*。
-6. Resolve Issues and Retry Supp*rted Operations。
+1. Identify Failed Migration Stage
+2. Review DMS Migration Status
+3. Inspect Error MMessages
+4. Verify Source and Target Connectivity
+5. Check Permissions
+6. Resolve Issues and Retry Supported Operations
 
-### Migration Va*idation
+### Migration Validation
 
-- Confirm Schema。
-- Confi*m Data。
-- Confirm Application Conn*ctivity。
+- Confirm Schema
+- Confirm Data
+- Confirm Application Connectivity
 
-**教學重點：** Troubleshootin* 應根據 Migration Logs 與 Assessment F*ndings，而不是直接重新執行所有步驟。
+## 將 ASP.NET Core 應用程式連接至 Azure SQL Database
 
-## 將 ASP.NE* Core 應用程式連接至 Azure SQL Database
+完成 Database Migration 後，需要更新 ASP.NET Core Application 的 Database Configuration。
 
-*成 Database Migration 後，需要更新 ASP.NE* Core Application 的 Database Confi*uration。
+### Application Integration Components
 
-### Application Integrat*on Components
-
-- ASP.NET Core Appl*cation
+- ASP.NET Core Application
 - Azure App Service
-- Azure*SQL Database
+- Azure SQL Database
 - SQL Client Library
 * Connection Configuration
 
-### Con*ection String Example
+### Connection String Example
 
 ```text
-Ser*er=tcp:<server-name>.database.wind*ws.net,1433;
-Initial Catalog=<data*ase-name>;
+Server=tcp:<server-name>.database.windows.net,1433;
+Initial Catalog=<database-name>;
 Encrypt=True;
-TrustServ*rCertificate=False;
-Connection Tim*out=30;
+TrustServerCertificate=False;
+Connection Timeout=30;
 ```
 
-### Configuration Man*gement
+### Configuration Management
 
-- 使用 App Service Applicati*n Settings。
-- 避免將 Database Credent*als 寫入 Source Code。
-- 不同 Environme*t 使用不同 Configuration。
-- Production*Environment 應優先評估 Passwordless Aut*entication。
+- 使用 App Service Application Settings。
+- 避免將 Database Credentials 寫入 Source Code。
+- 不同 Environment 使用不同 Configuration。
+- Production Environment 應優先評估 Passwordless Authentication。
 
-### Integration Workf*ow
+### Integration Workflow
 
-1. Update Database Connection *onfiguration。
-2. Restart or Redepl*y Application if Required。
-3. Vali*ate Database Connectivity。
-4. Test*Application Functions。
+1. Update Database Connection Configuration。
+2. Restart or Redeploy Application if Required。
+3. Validate Database Connectivity。
+4. Test Application Functions。
 
-### Day 3 *review
+### Day 3 Preview
 
-使用 Managed Identity 與 Micr*soft Entra Authentication，取代傳統 Dat*base Password Management。
+使用 Managed Identity 與 Microsoft Entra Authentication，取代傳統 Database Password Management。
 
-## Azur* SQL 連線設定、Networking 與 Configurati*n
+## Azure SQL 連線設定、Networking 與 Configuration
 
 ### Azure SQL Connectivity
 
-ASP*NET Core Application 需要透過正確的 Netwo*k Path 連接 Azure SQL Database。
+ASP.NET Core Application 需要透過正確的 Network Path 連接 Azure SQL Database。
 
-###*Connectivity Components
+### Connectivity Components
 
-- Azure A*p Service
-- Azure SQL Logical Serv*r
+- Azure App Service
+- Azure SQL Logical Server
 - SQL Database
 - Firewall Rules
-* DNS Resolution
-- Authentication a*d Authorization
+- DNS Resolution
+- Authentication and Authorization
 
-### Public Connec*ivity
+### Public Connectivity
 
-- 使用 Azure SQL Public Endpo*nt。
+- 使用 Azure SQL Public Endpoint。
 - 透過 Firewall Rules 限制來源。
-- 必須*時考慮 Authentication 與 Network Secur*ty。
+- 必須時考慮 Authentication 與 Network Security。
 
 ### Private Connectivity
 
-- A*ure SQL Private Endpoint
-- App Ser*ice VNet Integration
-- Private DNS*Configuration
+- Azure SQL Private Endpoint
+- App Service VNet Integration
+- Private DNS Configuration
 - Network Routing
 
-#*# Troubleshooting Checklist
+### Troubleshooting Checklist
 
-1. Ve*ify Server Name。
-2. Verify Databas* Name。
-3. Check Network Connectivi*y。
-4. Check Firewall Rules。
-5. Ver*fy Authentication。
-6. Inspect Application Logs。
+- [ ] Verify Server Name
+- [ ] Verify Database Name
+- [ ] Check Network Connectivity
+- [ ] Check Firewall Rules
+- [ ] Verify Authentication
+- [ ] Inspect Application Logs
 
 ### Security Considerations
 
-- Enable Encryption in Transit。
-- Apply Least Privilege。
-- Avoid Hard-coded Credentials。
-- Consider Private Connectivity for Production Workloads。
+- Enable Encryption in Transit
+- Apply Least Privilege
+- Avoid Hard-coded Credentials
+- Consider Private Connectivity for Production Workloads
 
-**教學提醒：** App Service VNet Integration 與 Azure SQL Private Endpoint 扮演不同角色，通常需要搭配適當的 DNS 與 Routing Configuration。
+:::{.callout-note}
+App Service VNet Integration 與 Azure SQL Private Endpoint 扮演不同角色，通常需要搭配適當的 DNS 與 Routing Configuration。
+:::
 
 ## Day 2 課程總結與重點回顧
 
@@ -889,8 +1018,8 @@ ASP*NET Core Application 需要透過正確的 Netwo*k Path 連接 Azure SQL Dat
 - Azure Key Vault
 - Azure Monitor and Application Insights
 
-### Key Takeaway
-
+:::{.callout-important}
 **Application Modernization 不只是將 Application 移轉至 Cloud，也包含 Database、Security、Deployment 與 Operations 的持續改善。**
+:::
 
 ### Q&A
