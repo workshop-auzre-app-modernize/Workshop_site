@@ -304,18 +304,85 @@ GitHub Copilot 應該會嘗試分析專案並且嘗試建置專案，以便產�
    ![](./pics/vscode_GHCP_modernization_ext_open.png){height="100%" fig-align="center"}
 2. 選擇「Start Assessment」功能。
    ![](./pics/vscode_GHCP_modernization_start_assessment.png){height="100%" fig-align="center"}
-3. 選擇『Recommended Assessment』:
-   ![](./pics/vscode_GHCP_modernization_ext_recommend_assessment.png){height="100%" fig-align="center"}
-3. 目前只選擇評估『Cloud Readiness』的部分，資安相關的部分暫不選取。
-   ![](./pics/vscode_GHCP_modernization_ext_cloud_readiness.png){height="100%" fig-align="center"}
+3. 選擇『Custom Assessment』:
+   ![](./pics/vscode_GHCP_modernization_ext_custom_assessment_0.png){height="100%" fig-align="center"}
+3. 目前只選擇評估『Cloud Readiness』和『Azure App Service(Linux)』的部分，『**Full analysis**』一定要選取，才會讓 GitHub Copilot AI Agent進行完整的分析。
+   ![](./pics/vscode_GHCP_modernization_ext_custom_assessment_1.png){height="100%" fig-align="center"}
 3. 等待擴充套件分析應用程式，並生成現代化建議報告。
+   ![](./pics/vscode_GHCP_modernization_ext_wait_assessment_report_gen.png){height="100%" fig-align="center"}
 4. 檢視報告，了解應用程式的現代化需求與建議的改進方向。
 
 此工作稱為 Application Portfolio Analysis。
 
 ![](./pics/app_portfolio_analysis.png){height="100%" fig-align="center"}
 
+## Lab 2.1 Step 2: Update the Application {.scrollable}
 
+可使用 GitHub Copilot Modernization 擴充套件提供的 Upgrade to a newer version of .NET 功能，或是使用 "GitHub Copilot Upgrade Agent" 互動式的AI代理來協助進行應用程式的升級與現代化。
+
+示範影片<br/>(時間軸 1:10)：[https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&t=70](https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&t=70){target="_blank"}
+
+{{< video https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&t=70  width="1000" height="600" >}}
+
+以下示範幾個 Prompt 在互動時使用：
+
+```raw
+Convert the existing ASP.NET MVC pages to Blazor components in this .NET 10 application. This includes:
+
+Before making any changes, create and switch to a new Git branch named blazor-ui-refresh. Keep all Blazor conversion changes on that branch.
+
+Identify the MVC views, controllers, models, and services involved.
+Recommend whether Blazor Server interactivity or static server rendering is most appropriate for this app.
+Convert all existing pages one page at a time to use Blazor (preferably Blazor Server or Blazor WebAssembly, depending on suitability).
+Remove all non-Blazor pages and ensure routing is correctly configured.
+Preserve layout, validation, images, and existing user-facing behavior.
+Ensure all media (images, videos, etc.) are correctly referenced and rendered in the new Blazor components.
+Fix issues where the page renders blank or fails to load due to routing or layout problems.
+Leverage Blazor components to make it look more modern, sleek, and aesthetic.
+```
+
+<br/>
+
+```raw
+1. Build the solution to ensure no compilation errors
+2. Run the application and verify all functionality
+3. Check that:
+   - All pages load correctly and render as Blazor components
+   - Images and static content display properly
+   - Sign-in still works for alice and bob (password Password1!) and the cart still holds its contents
+   - No MVC views or controllers are left behind in the routing
+   - The application starts cleanly from the Visual Studio Code terminal
+
+Commit all the Blazor conversion changes on the blazor-ui-refresh branch with a clear commit message.
+
+Push the blazor-ui-refresh branch to my fork on GitHub and give me the link to view it.
+```
+
+<br/>
+
+```raw
+   Analyze this application and propose the application code changes needed to run it on Azure.
+
+   Scope the plan to app code only:
+   - No Dockerfile or infrastructure-as-code (Bicep/Terraform/ARM). Assume Azure resources are provisioned
+     later; read endpoints and connection strings from configuration. Don't look at or consider the
+     infra/ folder; it belongs to a later step.
+   - Leave the database alone: same SQL Server, same connection details, same storage location.
+   - Keep all Azure setup in one place in startup code, and list every new configuration key in
+     appsettings.json with an empty placeholder.
+   - Cover Redis (session/cart cache) and Application Insights, plus any other Azure services the assessment
+     finds the app needs.
+   - Every new service must be optional and config-driven: empty setting = app runs as before; partially
+     filled = fail fast at startup with a clear error.
+
+   Summarize the current gaps, propose a task plan with reasoning for each task, and create a new branch named
+   azure-code-prep. Stop for review - don't change any files yet.
+
+
+For each task in the plan, explain in plain language what would go wrong in Azure without it, and why you chose that approach.
+
+Summarize progress against the approved plan: list completed tasks, the current task, remaining tasks, and any errors or blockers.
+```
 
 ## 資料庫現代化(Database Modernization)簡介 {.scrollable}
 
