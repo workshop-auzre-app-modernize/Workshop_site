@@ -500,6 +500,75 @@
 </div>
 </div>
 </section>
+<section id="lab-2.1應用程式移轉至-azure-app-service" class="slide level2 scrollable">
+<h2>Lab 2.1：應用程式移轉至 Azure App Service</h2>
+<p><br> <a href="https://azure-samples.github.io/modernize-bootcamp/getting-started/">Modernize with Confidence Bootcamp</a> 的完整教學中<br><code>Lab 02: Upgrade with GitHub Copilot Modernization</code> <br>&amp;<br> <code>Lab 03: Modernize the App Code for Azure</code> <br>簡化實作流程</p>
+<h3 id="prerequisites">Prerequisites</h3>
+<ul>
+<li>Azure Subscription and create the following resources:
+<ul>
+<li>Azure App Service</li>
+<li>Azure App Service Plan</li>
+</ul></li>
+<li>Local Development Environment with GitHub Copilot subscription:
+<ul>
+<li>Windows Operating System with <a href="https://dotnet.microsoft.com/download/dotnet-framework/net48" target="_blank">.NET Framework v4.8 Developer Pack</a> &amp; <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank">.NET SDK v10</a> installed</li>
+<li>Git installed and configured</li>
+<li>Visual Studio Code with <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.migrate-java-to-azure">GitHub Copilot modernization</a> and <a href="https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csharp" target="_blank">C# Dev Kit</a> extension(s) installed</li>
+<li>SQL Server installed (if applicable)</li>
+</ul></li>
+<li>Git clone the original legacy Application Source Code, Repo:<br><a href="https://github.com/workshop-auzre-app-modernize/caldova-retail-legacy" target="_blank">https://github.com/workshop-auzre-app-modernize/caldova-retail-legacy</a></li>
+</ul>
+</section>
+<section id="visual-studio-code-with-github-copilot-modernization-extension" class="slide level2 scrollable">
+<h2>Visual Studio Code with GitHub Copilot Modernization Extension</h2>
+<ul>
+<li><p>目前將所有支援的程式語言(.NET, Java, Python, Node.js)都收編整合在這 <a href="https://marketplace.visualstudio.com/items?itemName=vscjava.migrate-java-to-azure" target="_blank">GitHub Copilot modernization</a> 單一擴充套件</p></li>
+<li><p>擴充套件的功能簡介可參考<a href="https://learn.microsoft.com/dotnet/azure/migration/appmod/quickstart?pivots=vscode" target="_blank">官方 Quickstart 文件</a></p></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/vscode_GHCP_modernization_extension.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<p>在 VSCode 的擴充安裝介面中搜尋『copilot modernization』，即可找到並安裝該擴充套件。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/vscode_GHCP_modernization_ext_search_install.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="lab-操作流程" class="slide level2 scrollable">
+<h2>Lab 操作流程</h2>
+<h3 id="lab-2.1-step-0-prepare-the-environment">Lab 2.1 Step 0: Prepare the Environment</h3>
+<p>在這個步驟中，我們將確保開發環境已經準備好，包括安裝必要工具與擴充套件。</p>
+<p>建立GitHub Copilot Instruction md 檔案，以便後續 AI 在使用擴充套件進行應用程式現代化時更精準地提供建議：</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource raw number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>/init This is a legacy .NET Framrework project tha I don't quite understand, inspect and describe each components carefully.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Lab2.1_0.png" style="height:100.0%"></p>
+<figcaption>使用 <code>/init</code> skill 初始化 GitHub Copilot Instruction md 檔案案</figcaption>
+</figure>
+</div>
+<p>GitHub Copilot 應該會嘗試分析專案並且嘗試建置專案，以便產生此 Legacy 專案的完整結構與組件描述。</p>
+<p><br></p>
+<h3 class="scrollable" id="lab-2.1-step-1-assess-the-application">Lab 2.1 Step 1: Assess the Application</h3>
+<p>在這個步驟中，我們將使用 GitHub Copilot Modernization 擴充套件來評估應用程式的現代化需求。</p>
+<ol type="1">
+<li>啟動 GitHub Copilot Modernization 擴充套件。 <img data-src="./pics/vscode_GHCP_modernization_ext_open.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
+<li>選擇「Start Assessment」功能。 <img data-src="./pics/vscode_GHCP_modernization_start_assessment.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
+<li>選擇『Recommended Assessment』: <img data-src="./pics/vscode_GHCP_modernization_ext_recommend_assessment.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
+<li>目前只選擇評估『Cloud Readiness』的部分，資安相關的部分暫不選取。 <img data-src="./pics/vscode_GHCP_modernization_ext_cloud_readiness.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
+<li>等待擴充套件分析應用程式，並生成現代化建議報告。</li>
+<li>檢視報告，了解應用程式的現代化需求與建議的改進方向。</li>
+</ol>
+<p>此工作稱為 Application Portfolio Analysis。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/app_portfolio_analysis.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</section>
 <section id="資料庫現代化database-modernization簡介" class="slide level2 scrollable">
 <h2>資料庫現代化(Database Modernization)簡介</h2>
 <p><br></p>
@@ -876,6 +945,7 @@
 <li>Azure SQL Database</li>
 <li>Network Connectivity</li>
 </ul>
+<p><br></p>
 <h3 id="offline-migration-workflow">Offline Migration Workflow</h3>
 <ol type="1">
 <li><strong>Assessment</strong>
@@ -911,13 +981,20 @@
 <li>Validate End-to-end Functions。</li>
 </ul></li>
 </ol>
-<p><strong>建議視覺：</strong> SQL Server → DMS → Azure SQL Database Migration Flow。</p>
 </section>
-<section id="lab-2資料庫移轉情境與先決條件" class="slide level2">
-<h2>Lab 2：資料庫移轉情境與先決條件</h2>
+<section id="offline-migration-workflow-1" class="slide level2">
+<h2>Offline Migration Workflow</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/SQL_DB_offline_migrate.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</section>
+<section id="lab-2.2資料庫移轉情境與先決條件" class="slide level2">
+<h2>Lab 2.2：資料庫移轉情境與先決條件</h2>
 <p><strong>Lab Title：Migrate SQL Server to Azure SQL Database</strong></p>
 <h3 id="scenario">Scenario</h3>
-<p>Day 1 已將 ASP.NET Core Application 部署至 Azure App Service。</p>
+<p>Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。</p>
 <p>目前 Database 仍位於原有 SQL Server Environment。</p>
 <p>本次 Lab 將 Database 移轉至 Azure SQL Database。</p>
 <h3 id="lab-objectives">Lab Objectives</h3>
@@ -929,7 +1006,7 @@
 <li>Validate Migrated Database。</li>
 <li>Prepare Application Integration。</li>
 </ol>
-<h3 id="prerequisites">Prerequisites</h3>
+<h3 id="prerequisites-1">Prerequisites</h3>
 <ul>
 <li>Azure Subscription</li>
 <li>Source SQL Server Database</li>
@@ -1025,7 +1102,19 @@
 <li>Migration Account 可以連線。</li>
 <li>Target Database 已準備好接收 Schema 與 Data。</li>
 </ul>
-<p><strong>教學提醒：</strong> Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="執行資料庫移轉" class="slide level2">
 <h2>執行資料庫移轉</h2>
@@ -1088,145 +1177,170 @@
 <li>Test Critical Queries。</li>
 </ul>
 <h3 id="sql-validation-example">SQL Validation Example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb1-1"><a href="" aria-label="1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> TotalRecords</span>
-<span id="cb1-2"><a href="" aria-label="2"></a><span class="kw">FROM</span> dbo.C<span class="op">*</span>stomers;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="" aria-label="1"></a><span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">AS</span> TotalRecords</span>
+<span id="cb2-2"><a href="" aria-label="2"></a><span class="kw">FROM</span> dbo.C<span class="op">*</span>stomers;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="application-datavalidation">Application Data*Validation</h3>
 <p>確認：</p>
 <ul>
-<li>Application Req*ired Tables 存在。</li>
-<li>Required Data 已完*移轉。</li>
+<li>Application Required Tables 存在。</li>
+<li>Required Data 已完成移轉。</li>
 <li>Database Queries 正常執行。</li>
-<li>Dat* Integrity 符合預期。</li>
+<li>Data Integrity 符合預期。</li>
 </ul>
-<h3 id="validation-cecklist">Validation C*ecklist</h3>
+<h3 id="validation-checklist-1">Validation Checklist</h3>
 <ul>
-<li>Schema Validation Passe*</li>
+<li>Schema Validation Passed</li>
 <li>Data Validation Passed</li>
-<li>Databa*e Connectivity Passed</li>
-<li>Critical Q*eries Passed</li>
+<li>Database Connectivity Passed</li>
+<li>Critical Queries Passed</li>
 </ul>
-<p><strong>教學提醒：</strong> Row Count <em>omparison 是基本驗證方式，正式 Migration 仍應包</em>更完整的 Data Integrity Validation。</p>
-<p>#* 常見資料庫移轉問題與 Troubleshooting</p>
-<h3 id="cmmon-migration-issues">C*mmon Migration Issues</h3>
-<p>**Connectiv*ty Failure**</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>Row Count <em>omparison 是基本驗證方式，正式 Migration 仍應包</em>更完整的 Data Integrity Validation。</p>
+</div>
+</div>
+</div>
+</section>
+<section id="常見資料庫移轉問題與-troubleshooting" class="slide level2">
+<h2>常見資料庫移轉問題與 Troubleshooting</h2>
+<h3 id="common-migration-issues">Common Migration Issues</h3>
+<p><strong>Connectivity Failure</strong></p>
 <ul>
-<li>Incorrect Server N*me</li>
+<li>Incorrect Server Name</li>
 <li>Firewall Restrictions</li>
-<li>DNS R*solution</li>
+<li>DNS Resolution</li>
 <li>Network Routing</li>
 </ul>
-<p>**Auth*ntication Failure**</p>
+<p><strong>Authentication Failure</strong></p>
 <ul>
-<li>Incorrect C*edentials</li>
-<li>Missing Database Permi*sions</li>
-<li>Unsupported Authentication*Configuration</li>
+<li>Incorrect Credentials</li>
+<li>Missing Database Permissions</li>
+<li>Unsupported Authentication Configuration</li>
 </ul>
-<p>**Schema Migration *ailure**</p>
+<p><strong>Schema Migration Failure</strong></p>
 <ul>
-<li>Unsupported Database O*jects</li>
+<li>Unsupported Database Objects</li>
 <li>Incompatible SQL Features</li>
 <li>Missing Dependencies</li>
 </ul>
-<p>**Data Migr*tion Failure**</p>
+<p><strong>Data Migration Failure</strong></p>
 <ul>
-<li>Data Type Compat*bility</li>
+<li>Data Type Compatibility</li>
 <li>Constraint Violations</li>
-<li>M*gration Runtime Errors</li>
+<li>Migration Runtime Errors</li>
 </ul>
-<h3 id="troublshooting-process">Troubl*shooting Process</h3>
+<h3 id="troubleshooting-process">Troubleshooting Process</h3>
 <ol type="1">
-<li>Identify Fail*d Migration Stage。</li>
-<li>Review DMS M*gration Status。</li>
-<li>Inspect Error M*ssages。</li>
-<li>Verify Source and Targe* Connectivity。</li>
-<li>Check Permission*。</li>
-<li>Resolve Issues and Retry Supp*rted Operations。</li>
+<li>Identify Failed Migration Stage</li>
+<li>Review DMS Migration Status</li>
+<li>Inspect Error MMessages</li>
+<li>Verify Source and Target Connectivity</li>
+<li>Check Permissions</li>
+<li>Resolve Issues and Retry Supported Operations</li>
 </ol>
-<h3 id="migration-vaidation">Migration Va*idation</h3>
+<h3 id="migration-validation">Migration Validation</h3>
 <ul>
-<li>Confirm Schema。</li>
-<li>Confi*m Data。</li>
-<li>Confirm Application Conn*ctivity。</li>
+<li>Confirm Schema</li>
+<li>Confirm Data</li>
+<li>Confirm Application Connectivity</li>
 </ul>
-<p><strong>教學重點：</strong> Troubleshootin* 應根據 Migration Logs 與 Assessment F*ndings，而不是直接重新執行所有步驟。</p>
 </section>
-<section id="將-asp.ne-core-應用程式連接至-azure-sql-database" class="slide level2">
-<h2>將 ASP.NE* Core 應用程式連接至 Azure SQL Database</h2>
-<p><em>成 Database Migration 後，需要更新 ASP.NE</em> Core Application 的 Database Confi*uration。</p>
-<h3 id="application-integraton-components">Application Integrat*on Components</h3>
+<section id="將-asp.net-core-應用程式連接至-azure-sql-database" class="slide level2">
+<h2>將 ASP.NET Core 應用程式連接至 Azure SQL Database</h2>
+<p>完成 Database Migration 後，需要更新 ASP.NET Core Application 的 Database Configuration。</p>
+<h3 id="application-integration-components">Application Integration Components</h3>
 <ul>
-<li>ASP.NET Core Appl*cation</li>
+<li>ASP.NET Core Application</li>
 <li>Azure App Service</li>
-<li>Azure*SQL Database</li>
+<li>Azure SQL Database</li>
 <li>SQL Client Library</li>
 <li>Connection Configuration</li>
 </ul>
-<h3 id="conection-string-example">Con*ection String Example</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="" aria-label="1"></a>Ser*er=tcp:&lt;server-name&gt;.database.wind*ws.net,1433;</span>
-<span id="cb2-2"><a href="" aria-label="2"></a>Initial Catalog=&lt;data*ase-name&gt;;</span>
-<span id="cb2-3"><a href="" aria-label="3"></a>Encrypt=True;</span>
-<span id="cb2-4"><a href="" aria-label="4"></a>TrustServ*rCertificate=False;</span>
-<span id="cb2-5"><a href="" aria-label="5"></a>Connection Tim*out=30;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="configuration-mangement">Configuration Man*gement</h3>
+<h3 id="connection-string-example">Connection String Example</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="" aria-label="1"></a>Server=tcp:&lt;server-name&gt;.database.windows.net,1433;</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>Initial Catalog=&lt;database-name&gt;;</span>
+<span id="cb3-3"><a href="" aria-label="3"></a>Encrypt=True;</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>TrustServerCertificate=False;</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>Connection Timeout=30;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="configuration-management">Configuration Management</h3>
 <ul>
-<li>使用 App Service Applicati*n Settings。</li>
-<li>避免將 Database Credent*als 寫入 Source Code。</li>
-<li>不同 Environme*t 使用不同 Configuration。</li>
-<li>Production<em>Environment 應優先評估 Passwordless Aut</em>entication。</li>
+<li>使用 App Service Application Settings。</li>
+<li>避免將 Database Credentials 寫入 Source Code。</li>
+<li>不同 Environment 使用不同 Configuration。</li>
+<li>Production Environment 應優先評估 Passwordless Authentication。</li>
 </ul>
-<h3 id="integration-workfow">Integration Workf*ow</h3>
+<h3 id="integration-workflow">Integration Workflow</h3>
 <ol type="1">
-<li>Update Database Connection *onfiguration。</li>
-<li>Restart or Redepl*y Application if Required。</li>
-<li>Vali*ate Database Connectivity。</li>
-<li>Test*Application Functions。</li>
+<li>Update Database Connection Configuration。</li>
+<li>Restart or Redeploy Application if Required。</li>
+<li>Validate Database Connectivity。</li>
+<li>Test Application Functions。</li>
 </ol>
-<h3 id="day-3-review">Day 3 *review</h3>
-<p>使用 Managed Identity 與 Micr<em>soft Entra Authentication，取代傳統 Dat</em>base Password Management。</p>
+<h3 id="day-3-preview">Day 3 Preview</h3>
+<p>使用 Managed Identity 與 Microsoft Entra Authentication，取代傳統 Database Password Management。</p>
 </section>
-<section id="azur-sql-連線設定networking-與-configuratin" class="slide level2">
-<h2>Azur* SQL 連線設定、Networking 與 Configurati*n</h2>
+<section id="azure-sql-連線設定networking-與-configuration" class="slide level2">
+<h2>Azure SQL 連線設定、Networking 與 Configuration</h2>
 <h3 id="azure-sql-connectivity">Azure SQL Connectivity</h3>
-<p>ASP<em>NET Core Application 需要透過正確的 Netwo</em>k Path 連接 Azure SQL Database。</p>
-<p>###*Connectivity Components</p>
+<p>ASP.NET Core Application 需要透過正確的 Network Path 連接 Azure SQL Database。</p>
+<h3 id="connectivity-components">Connectivity Components</h3>
 <ul>
-<li>Azure A*p Service</li>
-<li>Azure SQL Logical Serv*r</li>
+<li>Azure App Service</li>
+<li>Azure SQL Logical Server</li>
 <li>SQL Database</li>
 <li>Firewall Rules</li>
 <li>DNS Resolution</li>
-<li>Authentication a*d Authorization</li>
+<li>Authentication and Authorization</li>
 </ul>
-<h3 id="public-connecivity">Public Connec*ivity</h3>
+<h3 id="public-connectivity">Public Connectivity</h3>
 <ul>
-<li>使用 Azure SQL Public Endpo*nt。</li>
+<li>使用 Azure SQL Public Endpoint。</li>
 <li>透過 Firewall Rules 限制來源。</li>
-<li>必須<em>時考慮 Authentication 與 Network Secur</em>ty。</li>
+<li>必須時考慮 Authentication 與 Network Security。</li>
 </ul>
 <h3 id="private-connectivity">Private Connectivity</h3>
 <ul>
-<li>A*ure SQL Private Endpoint</li>
-<li>App Ser*ice VNet Integration</li>
-<li>Private DNS*Configuration</li>
+<li>Azure SQL Private Endpoint</li>
+<li>App Service VNet Integration</li>
+<li>Private DNS Configuration</li>
 <li>Network Routing</li>
 </ul>
-<p>#*# Troubleshooting Checklist</p>
-<ol type="1">
-<li>Ve*ify Server Name。</li>
-<li>Verify Databas* Name。</li>
-<li>Check Network Connectivi*y。</li>
-<li>Check Firewall Rules。</li>
-<li>Ver*fy Authentication。</li>
-<li>Inspect Application Logs。</li>
-</ol>
+<h3 id="troubleshooting-checklist">Troubleshooting Checklist</h3>
+<ul class="task-list">
+<li><label><input type="checkbox">Verify Server Name</label></li>
+<li><label><input type="checkbox">Verify Database Name</label></li>
+<li><label><input type="checkbox">Check Network Connectivity</label></li>
+<li><label><input type="checkbox">Check Firewall Rules</label></li>
+<li><label><input type="checkbox">Verify Authentication</label></li>
+<li><label><input type="checkbox">Inspect Application Logs</label></li>
+</ul>
 <h3 id="security-considerations">Security Considerations</h3>
 <ul>
-<li>Enable Encryption in Transit。</li>
-<li>Apply Least Privilege。</li>
-<li>Avoid Hard-coded Credentials。</li>
-<li>Consider Private Connectivity for Production Workloads。</li>
+<li>Enable Encryption in Transit</li>
+<li>Apply Least Privilege</li>
+<li>Avoid Hard-coded Credentials</li>
+<li>Consider Private Connectivity for Production Workloads</li>
 </ul>
-<p><strong>教學提醒：</strong> App Service VNet Integration 與 Azure SQL Private Endpoint 扮演不同角色，通常需要搭配適當的 DNS 與 Routing Configuration。</p>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>App Service VNet Integration 與 Azure SQL Private Endpoint 扮演不同角色，通常需要搭配適當的 DNS 與 Routing Configuration。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="day-2-課程總結與重點回顧" class="slide level2">
 <h2>Day 2 課程總結與重點回顧</h2>
@@ -1257,7 +1371,7 @@
 <li>驗證 Azure SQL Database Schema 與 Data。</li>
 <li>完成或準備 ASP.NET Core Application 的 Database Integration。</li>
 </ul>
-<h3 id="day-3-preview">Day 3 Preview</h3>
+<h3 id="day-3-preview-1">Day 3 Preview</h3>
 <ul>
 <li>DevSecOps</li>
 <li>GitHub Actions CI/CD</li>
@@ -1268,8 +1382,19 @@
 <li>Azure Key Vault</li>
 <li>Azure Monitor and Application Insights</li>
 </ul>
-<h3 id="key-takeaway">Key Takeaway</h3>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
 <p><strong>Application Modernization 不只是將 Application 移轉至 Cloud，也包含 Database、Security、Deployment 與 Operations 的持續改善。</strong></p>
+</div>
+</div>
+</div>
 <h3 id="qa">Q&amp;A</h3>
 
 </section>
