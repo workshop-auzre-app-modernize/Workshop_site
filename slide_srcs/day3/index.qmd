@@ -1,5 +1,5 @@
 ---
-title: "App modernization for Azure Day2"
+title: "App modernization for Azure Day3"
 format:
     revealjs:
         width: 1400
@@ -28,7 +28,7 @@ from: markdown+emoji
 code-annotations: below
 ---
 
-## DevSecOps 與 Shift-Left Security 簡介
+## DevSecOps 與 Shift-Left Security 簡介 {.scrollable}
 
 DevSecOps 將 Security 整合至 Application Development、Deployment 與 Operations，而非等到正式上線前才檢查。
 
@@ -52,7 +52,7 @@ DevSecOps 將 Security 整合至 Application Development、Deployment 與 Operat
 
 Day 1 完成 App Service 部署，Day 2 完成 Azure SQL Database 移轉；Day 3 將強化 Authentication、Workload Identity 與 CI/CD Security。
 
-## 安全的軟體開發與部署生命週期（Secure SDLC）
+## 安全的軟體開發與部署生命週期(Secure SDLC){.scrollable}
 
 ### Secure Delivery Pipeline
 
@@ -95,7 +95,7 @@ GitHub Actions 是 GitHub 提供的 Workflow Automation Platform，可用於 CI/
 5. Publish Application
 6. Deploy to Azure App Service
 
-## 使用 GitHub Actions 建置與部署 ASP.NET Core 應用程式
+## 使用 GitHub Actions 建置與部署 ASP.NET Core 應用程式{.scrollable}
 
 ### 簡化 Workflow 範例
 
