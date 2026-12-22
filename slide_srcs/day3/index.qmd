@@ -173,7 +173,7 @@ jobs:
 
 :::{.callout-note}
 - 嚴謹的CI/CD設計原則是建議區分 Build 與 Deployment Jobs。
-- Azure Web App 很早期就提供[使用『Publish Profile』進行部署](https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#generate-deployment-credentials){target="_blank"}，但這種方式需要開啟 `basic authentication` 功能，且此方法需管理 Publish Profile 寫在 GitHub Secrets 中的敏感資訊，安全性較低。
+- Azure Web App 很早期就提供[使用『Publish Profile』進行部署](https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#generate-deployment-credentials){target="_blank"}，但這種方式需要 Web App 開啟 [**`basic authentication`**](https://learn.microsoft.com/azure/app-service/deploy-configure-credentials?tabs=cli#basic-authentication-requirement){target="_blank"} 功能，且此方法需管理 Publish Profile 手動貼在 GitHub Secrets 中的敏感資訊，安全性較低。
 :::
 
 ## 使用 OIDC Workload Identity Federation 安全部署至 Azure {.scrollable}
@@ -183,7 +183,7 @@ jobs:
 - 在 GitHub Secrets 中保存長期有效的 Client Secret。
 - Secret Rotation 與外洩風險。
 
-### OIDC Federation
+### OIDC Federation 流程說明
 
 1. GitHub Actions Job 取得 [***GitHub OIDC Token***](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers){target="_blank"}。
 2. Microsoft Entra ID 驗證設定好的 Federated Identity Credential。
@@ -197,18 +197,34 @@ permissions:
   id-token: write
   contents: read
 steps:
-  - uses: azure/login@v2
+  - uses: azure/login@v3                                  # <1>
     with:
       client-id: ${{ vars.AZURE_CLIENT_ID }}
       tenant-id: ${{ vars.AZURE_TENANT_ID }}
       subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 ```
+1. 使用 [azure/login](https://github.com/marketplace/actions/azure-login) GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。
 
+<br/>
+
+::: {.callout-warning}
 ### 安全提醒
 
 - Federated Credential 的 Subject 必須符合 Repository、Branch 或 Environment 設定。
 - `id-token: write` 允許要求 OIDC Token，不等於授予 Azure 管理權限。
 - Azure RBAC 應限制在必要 Scope。
+:::
+
+### 步驟細節說明
+
+#### 使用 OIDC 登入 Azure
+
+透過 GitHub Actions 的 `azure/login` Action 並啟用 OIDC，可以安全地取得 Azure Deployment Identity，避免在 GitHub Secrets 中保存長期有效的 Client Secret。 
+
+#### OIDC Federation 驗證
+
+OIDC Federation 驗證是指 GitHub Actions 透過 OIDC Token 與 Microsoft Entra ID 的 Federated Identity Credential 進行身份驗證，取得 Azure 的 Access Token，進而執行受限的 Azure 操作。  
+
 
 ## 使用 Azure Bicep 實現 Infrastructure Automation {.scrollable}
 
