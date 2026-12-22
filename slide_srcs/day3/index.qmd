@@ -89,18 +89,22 @@ SDLC (Software Development Life Cycle) 是軟體開發與部署的標準流程�
 
 ## GitHub Actions 簡介 {.scrollable}
 
-GitHub Actions 是 GitHub 提供的 Workflow Automation Platform，可用於 CI/CD。
+[GitHub Actions](https://github.com/features/actions){target="_blank"} 是 GitHub 提供的 Workflow Automation Platform，可用於 CI/CD。
 
 ### 核心元件
 
-- Workflow：儲存在 `.github/workflows/` 的 YAML 定義。
-- Event：例如 `push`、`pull_request`、`workflow_dispatch`。
-- Job：在 Runner 上執行的一組 Steps。
-- Step：執行 Shell Command 或 Action。
-- Runner：執行 Workflow 的環境。
-- Secrets / Variables：管理設定值與機密資訊。
+- [Workflow](https://docs.github.com/en/actions/get-started/understand-github-actions#workflows){target="_blank"}：儲存在 `.github/workflows/` 的 YAML 定義。
+- [Event](https://docs.github.com/en/actions/get-started/understand-github-actions#events){target="_blank"}：例如 `push`、`pull_request`、`workflow_dispatch`。
+- [Job](https://docs.github.com/en/actions/get-started/understand-github-actions#jobs){target="_blank"}：在 Runner 上執行的一組 Steps。
+- Step：執行 Shell Command 或 [Action](https://docs.github.com/en/actions/get-started/understand-github-actions#actions){target="_blank"}。
+- [Runner](https://docs.github.com/en/actions/get-started/understand-github-actions#runners){target="_blank"}：執行 Workflow 的環境。
+- [Variables](https://docs.github.com/en/actions/concepts/workflows-and-actions/variables){target="_blank"} /[Secrets](https://docs.github.com/en/actions/concepts/security/secrets){target="_blank"}：管理 Workflow 設定值與機密資訊，Secret 用於儲存敏感資料，例如 API Key 或密碼，其內容不會在 Workflow 執行時/Run log 中被明文顯示。
 
-### ASP.NET Core CI/CD 流程
+:::{.callout-tip}
+GitHub Actions 的 YAML 語法可參考 [官方文件](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax){target="_blank"}。
+:::
+
+## ASP.NET Core CI/CD 流程(概念){.scrollable}
 
 1. Checkout Repository
 2. Setup .NET SDK
@@ -109,11 +113,26 @@ GitHub Actions 是 GitHub 提供的 Workflow Automation Platform，可用於 CI/
 5. Publish Application
 6. Deploy to Azure App Service
 
-## 使用 GitHub Actions 建置與部署 ASP.NET Core 應用程式{.scrollable}
+:::{.callout-tip}
+上述各階段的實際動作，不必全都用原本人工手動指令列操作轉寫在 GitHub Actions Workflow 的 YAML 中，[GitHub Marketplace 提供了許多現成的 Actions](https://github.com/marketplace?type=actions){target="_blank"} 可供使用/參考。
+:::
 
-### 簡化 Workflow 範例 - Build 階段
+:::{.callout-note}
+官方教學如何使用 GitHub 建置 .NET 專案的文件：
 
-```yaml
+* [Building and testing .NET(GitHub)](https://docs.github.com/en/actions/tutorials/build-and-test-code/net){target="_blank"}
+* [GitHub Actions and .NET(MS Learn)](https://learn.microsoft.com/dotnet/devops/github-actions-overview){target="_blank"}
+:::
+
+## 使用 GitHub Actions 建置與部署 ASP.NET Core 專案{.scrollable}
+
+以下拆分為 Build 與 Deployment 兩個階段解說。
+
+<br/>
+
+### Workflow - Build stage
+
+```{.yaml filename=".github/workflows/build.yml"}
 name: Build ASP.NET Core
 on:
   workflow_dispatch:
@@ -123,24 +142,38 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/checkout@v7                               # <1>
+      - uses: actions/setup-dotnet@v6                           # <2>
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore
-      - run: dotnet build --configuration Release --no-restore
-      - run: dotnet test --configuration Release --no-build
-      - run: dotnet publish --configuration Release --output ./publish
+      - run: dotnet restore                                     # <3>
+      - run: dotnet build --configuration Release --no-restore  # <3>
+      - run: dotnet test --configuration Release --no-build       # <3>
+      - run: dotnet publish --configuration Release --output ./publish  # <3>
 ```
+1. GitHub 官方提供的 [checkout Action](https://github.com/actions/checkout){target="_blank"} 可用於拉出 Git Repository 檔案內容。
+2. GitHub 官方提供的 [setup-dotnet Action](https://github.com/actions/setup-dotnet){target="_blank"} 可用於設定 .NET SDK。
+3. 使用 dotnet CLI 指令進行還原、建置、測試與產生發佈用的最終檔案。
 
-### Deployment Stage
+<br/>
 
-- 使用 `azure/login` 取得 Azure Deployment Identity。
-- 使用適當的 Azure App Service Deployment Action 或 Azure CLI 部署。
-- 建議區分 Build 與 Deployment Jobs。
+### Workflow - Deployment stage
+
+官方教學文件：
+
+::: {
+- [Quickstart: Create a GitHub workflow to publish an app(MS Learn)](https://learn.microsoft.com/dotnet/devops/dotnet-publish-github-action){target="_blank"}
+- [Deploy to Azure App Service by using GitHub Actions(MS Learn)](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid%2Caspnetcore#generate-deployment-credentials){target="_blank"}
+:::
+
+概念步驟：
+
+1. 取得 Azure Deployment Identity。
+2. 使用 [Azure App Service Deployment Action](https://github.com/marketplace/actions/azure-webapp){target="_blank"} 或 Azure CLI 利用步驟 1.取得的認證方式進行部署。
 
 :::{.callout-note}
-此範例只展示 Build；實際 Deployment 要能運作，需加入 Deployment Steps。
+- 嚴謹的CI/CD設計原則是建議區分 Build 與 Deployment Jobs。
+- Azure Web App 很早期就提供[使用『Publish Profile』進行部署](https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#generate-deployment-credentials){target="_blank"}，但這種方式需要開啟 `basic authentication` 功能，且此方法需管理 Publish Profile 寫在 GitHub Secrets 中的敏感資訊，安全性較低。
 :::
 
 ## 使用 OIDC Workload Identity Federation 安全部署至 Azure {.scrollable}
