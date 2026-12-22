@@ -429,7 +429,7 @@
 <div class="callout-content">
 <ul>
 <li>嚴謹的CI/CD設計原則是建議區分 Build 與 Deployment Jobs。</li>
-<li>Azure Web App 很早期就提供<a href="https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#generate-deployment-credentials" target="_blank">使用『Publish Profile』進行部署</a>，但這種方式需要開啟 <code>basic authentication</code> 功能，且此方法需管理 Publish Profile 寫在 GitHub Secrets 中的敏感資訊，安全性較低。</li>
+<li>Azure Web App 很早期就提供<a href="https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#generate-deployment-credentials" target="_blank">使用『Publish Profile』進行部署</a>，但這種方式需要 Web App 開啟 <a href="https://learn.microsoft.com/azure/app-service/deploy-configure-credentials?tabs=cli#basic-authentication-requirement" target="_blank"><strong><code>basic authentication</code></strong></a> 功能，且此方法需管理 Publish Profile 手動貼在 GitHub Secrets 中的敏感資訊，安全性較低。</li>
 </ul>
 </div>
 </div>
@@ -442,7 +442,7 @@
 <li>在 GitHub Secrets 中保存長期有效的 Client Secret。</li>
 <li>Secret Rotation 與外洩風險。</li>
 </ul>
-<h3 id="oidc-federation">OIDC Federation</h3>
+<h3 id="oidc-federation-流程說明">OIDC Federation 流程說明</h3>
 <ol type="1">
 <li>GitHub Actions Job 取得 <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers" target="_blank"><strong><em>GitHub OIDC Token</em></strong></a>。</li>
 <li>Microsoft Entra ID 驗證設定好的 Federated Identity Credential。</li>
@@ -450,21 +450,44 @@
 <li>Azure RBAC 控制 Deployment Identity 可執行的操作。</li>
 </ol>
 <h3 id="workflow-權限與登入">Workflow 權限與登入</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb1-1"><a href="" aria-label="1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
-<span id="cb1-2"><a href="" aria-label="2"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="cb1-3"><a href="" aria-label="3"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
-<span id="cb1-4"><a href="" aria-label="4"></a><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb1-5"><a href="" aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@v2</span></span>
-<span id="cb1-6"><a href="" aria-label="6"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="cb1-7"><a href="" aria-label="7"></a><span class="at">      </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> ${{ vars.AZURE_CLIENT_ID }}</span></span>
-<span id="cb1-8"><a href="" aria-label="8"></a><span class="at">      </span><span class="fu">tenant-id</span><span class="kw">:</span><span class="at"> ${{ vars.AZURE_TENANT_ID }}</span></span>
-<span id="cb1-9"><a href="" aria-label="9"></a><span class="at">      </span><span class="fu">subscription-id</span><span class="kw">:</span><span class="at"> ${{ vars.AZURE_SUBSCRIPTION_ID }}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="安全提醒">安全提醒</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2"><pre class="sourceCode numberSource yaml code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode yaml"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-label="1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
+<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-label="2"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-label="3"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-label="4"></a><span class="fu">steps</span><span class="kw">:</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@v3</span></span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-label="6"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-label="7"></a><span class="at">      </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> ${{ vars.AZURE_CLIENT_ID }}</span></span>
+<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-label="8"></a><span class="at">      </span><span class="fu">tenant-id</span><span class="kw">:</span><span class="at"> ${{ vars.AZURE_TENANT_ID }}</span></span>
+<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-label="9"></a><span class="at">      </span><span class="fu">subscription-id</span><span class="kw">:</span><span class="at"> ${{ vars.AZURE_SUBSCRIPTION_ID }}</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="5" data-code-annotation="1">使用 <a href="https://github.com/marketplace/actions/azure-login">azure/login</a> GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。</span>
+</dd>
+</dl>
+<p><br></p>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>安全提醒</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li>Federated Credential 的 Subject 必須符合 Repository、Branch 或 Environment 設定。</li>
 <li><code>id-token: write</code> 允許要求 OIDC Token，不等於授予 Azure 管理權限。</li>
 <li>Azure RBAC 應限制在必要 Scope。</li>
 </ul>
+</div>
+</div>
+</div>
+<h3 id="步驟細節說明">步驟細節說明</h3>
+<h4 id="使用-oidc-登入-azure">使用 OIDC 登入 Azure</h4>
+<p>透過 GitHub Actions 的 <code>azure/login</code> Action 並啟用 OIDC，可以安全地取得 Azure Deployment Identity，避免在 GitHub Secrets 中保存長期有效的 Client Secret。</p>
+<h4 id="oidc-federation-驗證">OIDC Federation 驗證</h4>
+<p>OIDC Federation 驗證是指 GitHub Actions 透過 OIDC Token 與 Microsoft Entra ID 的 Federated Identity Credential 進行身份驗證，取得 Azure 的 Access Token，進而執行受限的 Azure 操作。</p>
 </section>
 <section id="使用-azure-bicep-實現-infrastructure-automation" class="slide level2 scrollable">
 <h2>使用 Azure Bicep 實現 Infrastructure Automation</h2>
@@ -477,16 +500,16 @@
 <li>Outputs：提供部署結果。</li>
 </ul>
 <h3 id="bicep-範例">Bicep 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bicep number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="" aria-label="1"></a>param location string = resourceGroup().location</span>
-<span id="cb2-2"><a href="" aria-label="2"></a>param planName string = 'asp-modernization-demo'</span>
-<span id="cb2-3"><a href="" aria-label="3"></a></span>
-<span id="cb2-4"><a href="" aria-label="4"></a>resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
-<span id="cb2-5"><a href="" aria-label="5"></a>  name: planName</span>
-<span id="cb2-6"><a href="" aria-label="6"></a>  location: location</span>
-<span id="cb2-7"><a href="" aria-label="7"></a>  sku: {</span>
-<span id="cb2-8"><a href="" aria-label="8"></a>    name: 'B1'</span>
-<span id="cb2-9"><a href="" aria-label="9"></a>  }</span>
-<span id="cb2-10"><a href="" aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bicep number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>param location string = resourceGroup().location</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>param planName string = 'asp-modernization-demo'</span>
+<span id="cb1-3"><a href="" aria-label="3"></a></span>
+<span id="cb1-4"><a href="" aria-label="4"></a>resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
+<span id="cb1-5"><a href="" aria-label="5"></a>  name: planName</span>
+<span id="cb1-6"><a href="" aria-label="6"></a>  location: location</span>
+<span id="cb1-7"><a href="" aria-label="7"></a>  sku: {</span>
+<span id="cb1-8"><a href="" aria-label="8"></a>    name: 'B1'</span>
+<span id="cb1-9"><a href="" aria-label="9"></a>  }</span>
+<span id="cb1-10"><a href="" aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="教學重點">教學重點</h3>
 <ul>
 <li>Bicep 管理 Infrastructure；Application Deployment 是另一個步驟。</li>
@@ -505,15 +528,15 @@
 <li>部署 ASP.NET Core Application。</li>
 </ol>
 <h3 id="azure-cli-範例">Azure CLI 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
-<span id="cb3-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-appmodernization-dev <span class="dt">\</span></span>
-<span id="cb3-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> infra/main.bicep <span class="dt">\</span></span>
-<span id="cb3-4"><a href="" aria-label="4"></a>  <span class="at">--parameters</span> environment=dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
+<span id="cb2-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-appmodernization-dev <span class="dt">\</span></span>
+<span id="cb2-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> infra/main.bicep <span class="dt">\</span></span>
+<span id="cb2-4"><a href="" aria-label="4"></a>  <span class="at">--parameters</span> environment=dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="建議-repository-structure">建議 Repository Structure</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb4-1"><a href="" aria-label="1"></a>.github/workflows/deploy.yml</span>
-<span id="cb4-2"><a href="" aria-label="2"></a>infra/main.bicep</span>
-<span id="cb4-3"><a href="" aria-label="3"></a>src/ModernizationApp/</span>
-<span id="cb4-4"><a href="" aria-label="4"></a>tests/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="" aria-label="1"></a>.github/workflows/deploy.yml</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>infra/main.bicep</span>
+<span id="cb3-3"><a href="" aria-label="3"></a>src/ModernizationApp/</span>
+<span id="cb3-4"><a href="" aria-label="4"></a>tests/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="教學提醒">教學提醒</h3>
 <p>本課程不安排獨立 Bicep Lab；由講師示範預先準備的 GitHub Actions Workflow。</p>
 </section>
@@ -610,44 +633,44 @@
 <section id="在-asp.net-core-中整合-microsoft.identity.web" class="slide level2 scrollable">
 <h2>在 ASP.NET Core 中整合 Microsoft.Identity.Web</h2>
 <h3 id="nuget-packages">NuGet Packages</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web</span>
-<span id="cb5-2"><a href="" aria-label="2"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web.UI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web</span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web.UI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="application-configuration">Application Configuration</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb6-1"><a href="" aria-label="1"></a><span class="fu">{</span></span>
-<span id="cb6-2"><a href="" aria-label="2"></a>  <span class="dt">"AzureAd"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb6-3"><a href="" aria-label="3"></a>    <span class="dt">"Instance"</span><span class="fu">:</span> <span class="st">"https://login.microsoftonline.com/"</span><span class="fu">,</span></span>
-<span id="cb6-4"><a href="" aria-label="4"></a>    <span class="dt">"TenantId"</span><span class="fu">:</span> <span class="st">"&lt;tenant-id&gt;"</span><span class="fu">,</span></span>
-<span id="cb6-5"><a href="" aria-label="5"></a>    <span class="dt">"ClientId"</span><span class="fu">:</span> <span class="st">"&lt;client-id&gt;"</span><span class="fu">,</span></span>
-<span id="cb6-6"><a href="" aria-label="6"></a>    <span class="dt">"CallbackPath"</span><span class="fu">:</span> <span class="st">"/signin-oidc"</span></span>
-<span id="cb6-7"><a href="" aria-label="7"></a>  <span class="fu">}</span></span>
-<span id="cb6-8"><a href="" aria-label="8"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">{</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a>  <span class="dt">"AzureAd"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a>    <span class="dt">"Instance"</span><span class="fu">:</span> <span class="st">"https://login.microsoftonline.com/"</span><span class="fu">,</span></span>
+<span id="cb5-4"><a href="" aria-label="4"></a>    <span class="dt">"TenantId"</span><span class="fu">:</span> <span class="st">"&lt;tenant-id&gt;"</span><span class="fu">,</span></span>
+<span id="cb5-5"><a href="" aria-label="5"></a>    <span class="dt">"ClientId"</span><span class="fu">:</span> <span class="st">"&lt;client-id&gt;"</span><span class="fu">,</span></span>
+<span id="cb5-6"><a href="" aria-label="6"></a>    <span class="dt">"CallbackPath"</span><span class="fu">:</span> <span class="st">"/signin-oidc"</span></span>
+<span id="cb5-7"><a href="" aria-label="7"></a>  <span class="fu">}</span></span>
+<span id="cb5-8"><a href="" aria-label="8"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="asp.net-core-middleware">ASP.NET Core Middleware</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb7-1"><a href="" aria-label="1"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthentication</span><span class="op">(</span></span>
-<span id="cb7-2"><a href="" aria-label="2"></a>    OpenIdConnectDefaults<span class="op">.</span><span class="fu">AuthenticationScheme</span><span class="op">)</span></span>
-<span id="cb7-3"><a href="" aria-label="3"></a>    <span class="op">.</span><span class="fu">AddMicrosoftIdentityWebApp</span><span class="op">(</span>builder<span class="op">.</span><span class="fu">Configuration</span><span class="op">.</span><span class="fu">GetSection</span><span class="op">(</span><span class="st">"AzureAd"</span><span class="op">));</span></span>
-<span id="cb7-4"><a href="" aria-label="4"></a></span>
-<span id="cb7-5"><a href="" aria-label="5"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthorization</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb6-1"><a href="" aria-label="1"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthentication</span><span class="op">(</span></span>
+<span id="cb6-2"><a href="" aria-label="2"></a>    OpenIdConnectDefaults<span class="op">.</span><span class="fu">AuthenticationScheme</span><span class="op">)</span></span>
+<span id="cb6-3"><a href="" aria-label="3"></a>    <span class="op">.</span><span class="fu">AddMicrosoftIdentityWebApp</span><span class="op">(</span>builder<span class="op">.</span><span class="fu">Configuration</span><span class="op">.</span><span class="fu">GetSection</span><span class="op">(</span><span class="st">"AzureAd"</span><span class="op">));</span></span>
+<span id="cb6-4"><a href="" aria-label="4"></a></span>
+<span id="cb6-5"><a href="" aria-label="5"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthorization</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>需要引用 <code>Microsoft.AspNetCore.Authentication.OpenIdConnect</code> 與 <code>Microsoft.Identity.Web</code>；並在 Middleware Pipeline 中啟用 Authentication 與 Authorization。</p>
 </section>
 <section id="實作-microsoft-entra-id-使用者身分驗證user-authentication" class="slide level2 scrollable">
 <h2>實作 Microsoft Entra ID 使用者身分驗證（User Authentication）</h2>
 <h3 id="asp.net-core-configuration">ASP.NET Core Configuration</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb8-1"><a href="" aria-label="1"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">AspNetCore</span><span class="op">.</span><span class="fu">Authentication</span><span class="op">.</span><span class="fu">OpenIdConnect</span><span class="op">;</span></span>
-<span id="cb8-2"><a href="" aria-label="2"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">Identity</span><span class="op">.</span><span class="fu">Web</span><span class="op">;</span></span>
-<span id="cb8-3"><a href="" aria-label="3"></a></span>
-<span id="cb8-4"><a href="" aria-label="4"></a><span class="dt">var</span> builder <span class="op">=</span> WebApplication<span class="op">.</span><span class="fu">CreateBuilder</span><span class="op">(</span>args<span class="op">);</span></span>
-<span id="cb8-5"><a href="" aria-label="5"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthentication</span><span class="op">(</span>OpenIdConnectDefaults<span class="op">.</span><span class="fu">AuthenticationScheme</span><span class="op">)</span></span>
-<span id="cb8-6"><a href="" aria-label="6"></a>    <span class="op">.</span><span class="fu">AddMicrosoftIdentityWebApp</span><span class="op">(</span>builder<span class="op">.</span><span class="fu">Configuration</span><span class="op">.</span><span class="fu">GetSection</span><span class="op">(</span><span class="st">"AzureAd"</span><span class="op">));</span></span>
-<span id="cb8-7"><a href="" aria-label="7"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthorization</span><span class="op">();</span></span>
-<span id="cb8-8"><a href="" aria-label="8"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddRazorPages</span><span class="op">();</span></span>
-<span id="cb8-9"><a href="" aria-label="9"></a></span>
-<span id="cb8-10"><a href="" aria-label="10"></a><span class="dt">var</span> app <span class="op">=</span> builder<span class="op">.</span><span class="fu">Build</span><span class="op">();</span></span>
-<span id="cb8-11"><a href="" aria-label="11"></a>app<span class="op">.</span><span class="fu">UseHttpsRedirection</span><span class="op">();</span></span>
-<span id="cb8-12"><a href="" aria-label="12"></a>app<span class="op">.</span><span class="fu">UseRouting</span><span class="op">();</span></span>
-<span id="cb8-13"><a href="" aria-label="13"></a>app<span class="op">.</span><span class="fu">UseAuthentication</span><span class="op">();</span></span>
-<span id="cb8-14"><a href="" aria-label="14"></a>app<span class="op">.</span><span class="fu">UseAuthorization</span><span class="op">();</span></span>
-<span id="cb8-15"><a href="" aria-label="15"></a>app<span class="op">.</span><span class="fu">MapRazorPages</span><span class="op">();</span></span>
-<span id="cb8-16"><a href="" aria-label="16"></a>app<span class="op">.</span><span class="fu">Run</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb7-1"><a href="" aria-label="1"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">AspNetCore</span><span class="op">.</span><span class="fu">Authentication</span><span class="op">.</span><span class="fu">OpenIdConnect</span><span class="op">;</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">Identity</span><span class="op">.</span><span class="fu">Web</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="" aria-label="3"></a></span>
+<span id="cb7-4"><a href="" aria-label="4"></a><span class="dt">var</span> builder <span class="op">=</span> WebApplication<span class="op">.</span><span class="fu">CreateBuilder</span><span class="op">(</span>args<span class="op">);</span></span>
+<span id="cb7-5"><a href="" aria-label="5"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthentication</span><span class="op">(</span>OpenIdConnectDefaults<span class="op">.</span><span class="fu">AuthenticationScheme</span><span class="op">)</span></span>
+<span id="cb7-6"><a href="" aria-label="6"></a>    <span class="op">.</span><span class="fu">AddMicrosoftIdentityWebApp</span><span class="op">(</span>builder<span class="op">.</span><span class="fu">Configuration</span><span class="op">.</span><span class="fu">GetSection</span><span class="op">(</span><span class="st">"AzureAd"</span><span class="op">));</span></span>
+<span id="cb7-7"><a href="" aria-label="7"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthorization</span><span class="op">();</span></span>
+<span id="cb7-8"><a href="" aria-label="8"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddRazorPages</span><span class="op">();</span></span>
+<span id="cb7-9"><a href="" aria-label="9"></a></span>
+<span id="cb7-10"><a href="" aria-label="10"></a><span class="dt">var</span> app <span class="op">=</span> builder<span class="op">.</span><span class="fu">Build</span><span class="op">();</span></span>
+<span id="cb7-11"><a href="" aria-label="11"></a>app<span class="op">.</span><span class="fu">UseHttpsRedirection</span><span class="op">();</span></span>
+<span id="cb7-12"><a href="" aria-label="12"></a>app<span class="op">.</span><span class="fu">UseRouting</span><span class="op">();</span></span>
+<span id="cb7-13"><a href="" aria-label="13"></a>app<span class="op">.</span><span class="fu">UseAuthentication</span><span class="op">();</span></span>
+<span id="cb7-14"><a href="" aria-label="14"></a>app<span class="op">.</span><span class="fu">UseAuthorization</span><span class="op">();</span></span>
+<span id="cb7-15"><a href="" aria-label="15"></a>app<span class="op">.</span><span class="fu">MapRazorPages</span><span class="op">();</span></span>
+<span id="cb7-16"><a href="" aria-label="16"></a>app<span class="op">.</span><span class="fu">Run</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="保護頁面">保護頁面</h3>
 <ul>
 <li>在需要登入的 Razor Page 使用 <code>[Authorize]</code>。</li>
@@ -1014,14 +1037,14 @@
 <li>使用支援 Microsoft Entra Authentication 的 SQL Client。</li>
 </ol>
 <h3 id="sql-授權示例">SQL 授權示例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb9-1"><a href="" aria-label="1"></a><span class="kw">CREATE</span> <span class="fu">USER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>] <span class="kw">FROM</span> EXTERNAL PROVIDER;</span>
-<span id="cb9-2"><a href="" aria-label="2"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datareader <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span>
-<span id="cb9-3"><a href="" aria-label="3"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datawriter <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="" aria-label="1"></a><span class="kw">CREATE</span> <span class="fu">USER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>] <span class="kw">FROM</span> EXTERNAL PROVIDER;</span>
+<span id="cb8-2"><a href="" aria-label="2"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datareader <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span>
+<span id="cb8-3"><a href="" aria-label="3"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datawriter <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="connection-string-概念">Connection String 概念</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a href="" aria-label="1"></a>Server=tcp:&lt;server&gt;.database.windows.net,1433;</span>
-<span id="cb10-2"><a href="" aria-label="2"></a>Database=&lt;database&gt;;</span>
-<span id="cb10-3"><a href="" aria-label="3"></a>Authentication=Active Directory Managed Identity;</span>
-<span id="cb10-4"><a href="" aria-label="4"></a>Encrypt=True;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href="" aria-label="1"></a>Server=tcp:&lt;server&gt;.database.windows.net,1433;</span>
+<span id="cb9-2"><a href="" aria-label="2"></a>Database=&lt;database&gt;;</span>
+<span id="cb9-3"><a href="" aria-label="3"></a>Authentication=Active Directory Managed Identity;</span>
+<span id="cb9-4"><a href="" aria-label="4"></a>Encrypt=True;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>此範例以支援該 Authentication Mode 的 Microsoft.Data.SqlClient 為前提；實際 Permissions 應依應用程式操作需求調整。</p>
 </section>
 <section id="msalmanaged-identity-與-github-oidc-身分驗證流程比較" class="slide level2 scrollable">
@@ -1096,14 +1119,14 @@
 <li>驗證成功與拒絕存取的情境。</li>
 </ol>
 <h3 id="c-範例">C# 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb11-1"><a href="" aria-label="1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Identity</span><span class="op">;</span></span>
-<span id="cb11-2"><a href="" aria-label="2"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Security</span><span class="op">.</span><span class="fu">KeyVault</span><span class="op">.</span><span class="fu">Secrets</span><span class="op">;</span></span>
-<span id="cb11-3"><a href="" aria-label="3"></a></span>
-<span id="cb11-4"><a href="" aria-label="4"></a><span class="dt">var</span> client <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClient</span><span class="op">(</span></span>
-<span id="cb11-5"><a href="" aria-label="5"></a>    <span class="kw">new</span> <span class="fu">Uri</span><span class="op">(</span><span class="st">"https://&lt;vault-name&gt;.vault.azure.net/"</span><span class="op">),</span></span>
-<span id="cb11-6"><a href="" aria-label="6"></a>    <span class="kw">new</span> <span class="fu">DefaultAzureCredential</span><span class="op">());</span></span>
-<span id="cb11-7"><a href="" aria-label="7"></a></span>
-<span id="cb11-8"><a href="" aria-label="8"></a>KeyVaultSecret secret <span class="op">=</span> await client<span class="op">.</span><span class="fu">GetSecretAsync</span><span class="op">(</span><span class="st">"DemoSetting"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb10-1"><a href="" aria-label="1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Identity</span><span class="op">;</span></span>
+<span id="cb10-2"><a href="" aria-label="2"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Security</span><span class="op">.</span><span class="fu">KeyVault</span><span class="op">.</span><span class="fu">Secrets</span><span class="op">;</span></span>
+<span id="cb10-3"><a href="" aria-label="3"></a></span>
+<span id="cb10-4"><a href="" aria-label="4"></a><span class="dt">var</span> client <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClient</span><span class="op">(</span></span>
+<span id="cb10-5"><a href="" aria-label="5"></a>    <span class="kw">new</span> <span class="fu">Uri</span><span class="op">(</span><span class="st">"https://&lt;vault-name&gt;.vault.azure.net/"</span><span class="op">),</span></span>
+<span id="cb10-6"><a href="" aria-label="6"></a>    <span class="kw">new</span> <span class="fu">DefaultAzureCredential</span><span class="op">());</span></span>
+<span id="cb10-7"><a href="" aria-label="7"></a></span>
+<span id="cb10-8"><a href="" aria-label="8"></a>KeyVaultSecret secret <span class="op">=</span> await client<span class="op">.</span><span class="fu">GetSecretAsync</span><span class="op">(</span><span class="st">"DemoSetting"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="安全提醒-1">安全提醒</h3>
 <ul>
 <li>Local Development 與 Azure Hosting 可能使用不同的 Credential Source。</li>
