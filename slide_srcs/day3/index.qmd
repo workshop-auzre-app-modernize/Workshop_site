@@ -132,7 +132,7 @@ GitHub Actions 的 YAML 語法可參考 [官方文件](https://docs.github.com/e
 
 ### Workflow - Build stage
 
-```{.yaml filename=".github/workflows/build.yml"}
+```{.yaml filename=".github/workflows/example-cicd.yml"}
 name: Build ASP.NET Core
 on:
   workflow_dispatch:
@@ -176,32 +176,41 @@ jobs:
 - Azure Web App 很早期就提供[使用『Publish Profile』進行部署](https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#generate-deployment-credentials){target="_blank"}，但這種方式需要 Web App 開啟 [**`basic authentication`**](https://learn.microsoft.com/azure/app-service/deploy-configure-credentials?tabs=cli#basic-authentication-requirement){target="_blank"} 功能，且此方法需管理 Publish Profile 手動貼在 GitHub Secrets 中的敏感資訊，安全性較低。
 :::
 
-## 使用 OIDC Workload Identity Federation 安全部署至 Azure {.scrollable}
+## OIDC Workload Identity Federation 安全部署 Azure<br/>概念解說 {.scrollable}
+
+<br/>
 
 ### 傳統方法的挑戰
 
 - 在 GitHub Secrets 中保存長期有效的 Client Secret。
 - Secret Rotation 與外洩風險。
 
-### OIDC Federation 流程說明
+### OpenID Connect(OIDC) Federation 設定流程之概念說明
 
-1. GitHub Actions Job 取得 [***GitHub OIDC Token***](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers){target="_blank"}。
+0. 在 Azure 端建立 GitHub OIDC Federation 所需的資源: <br/>
+   在 Azure Portal 的 [Web App Deploymoent Center 管理頁面](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment){target="_blank"} 設定 "Continuous Deployment"，並選擇 [***User-Assigned Managed Identity***](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment?tabs=github#what-does-the-user-assigned-identity-option-do-for-github-actions){target="_blank"} 以自動設定/建立完整的 Azure RBAC 授權的 ***Federated Identity Credential***。
+   
+   :::{.callout-note}
+   也可用 Azure CLI 手動建立 ***User-Assigned Managed Identity***、***Azure RBAC Assignment***、***Federated Credential***，但頗繁瑣。
+   :::
+
+1. GitHub Actions Job 使用 Azure Login Action 取得 [***GitHub OIDC Token***](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers){target="_blank"}。
 2. Microsoft Entra ID 驗證設定好的 Federated Identity Credential。
 3. Workflow 取得用於 Azure 的 Access Token。
 4. Azure RBAC 控制 Deployment Identity 可執行的操作。
 
 ### Workflow 權限與登入
 
-```yaml
+```{.yaml filename=".github/workflows/example-cicd.yml"}
 permissions:
   id-token: write
   contents: read
 steps:
-  - uses: azure/login@v3                                  # <1>
-    with:
-      client-id: ${{ vars.AZURE_CLIENT_ID }}
-      tenant-id: ${{ vars.AZURE_TENANT_ID }}
-      subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+  - uses: azure/login@v3                                    # <1>
+    with:                                                   # <1>
+      client-id: ${{ secrets.AZURE_CLIENT_ID }}             # <1>
+      tenant-id: ${{ secrets.AZURE_TENANT_ID }}             # <1>
+      subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} # <1>
 ```
 1. 使用 [azure/login](https://github.com/marketplace/actions/azure-login) GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。
 
@@ -215,16 +224,44 @@ steps:
 - Azure RBAC 應限制在必要 Scope。
 :::
 
-### 步驟細節說明
+## OIDC Workload Identity Federation 安全部署 Azure<br/>操作步驟說明 {.scrollable}
 
-#### 使用 OIDC 登入 Azure
+### Web App Deploymoent Center 設定
 
-透過 GitHub Actions 的 `azure/login` Action 並啟用 OIDC，可以安全地取得 Azure Deployment Identity，避免在 GitHub Secrets 中保存長期有效的 Client Secret。 
+1. 在 Azure Portal 的 Web App Deployment Center 管理頁面，設定 "Continuous Deployment"，按下 "Authorize" 與 GitHub 網站進行 OAuth 的連結設定：
 
-#### OIDC Federation 驗證
+![](./pics/Azure_webapp_set_GitHub_01.png){height="100%" fig-align="center"}
 
-OIDC Federation 驗證是指 GitHub Actions 透過 OIDC Token 與 Microsoft Entra ID 的 Federated Identity Credential 進行身份驗證，取得 Azure 的 Access Token，進而執行受限的 Azure 操作。  
+2. 選擇要使用的 GitHub Repository 所屬之 Organization (例如下圖的 `workshop-auzre-app-modernize`)，使其右側按鈕顯示為 Revoke，然後再按『Authorize AzureAppService』:
 
+![](./pics/Azure_webapp_set_GitHub_02.png){height="100%" fig-align="center"}
+
+3. 回歸在 Azure Portal 的 Web App Deployment Center 管理頁面，選擇要用來佈署的 GitHub Organization, Repository & Branch:
+
+![](./pics/Azure_webapp_set_GitHub_03.png){height="100%" fig-align="center"}
+
+4. 選擇 "Add a workflow:" 以便讓 Azure 自動建立 GitHub Repository 上的 GitHub Action YAML 檔，並選擇 User-Assigned Managed Identity 以便建立 Federated Identity Credential：
+
+![](./pics/Azure_webapp_set_GitHub_04.png){height="100%" fig-align="center"}
+
+5. 頁面捲回最上頭按 Save 儲存，等儲存完成後，完成 GitHub Action CI/CD：
+
+![](./pics/Azure_webapp_set_GitHub_05.png){height="100%" fig-align="center"}
+
+
+### 檢閱上述流程後建立的設定：
+
+Azure 自動建立適合 GitHub Action 佈署的 Azure RBAC 授權(Website Contributor)的 Federated Identity Credential (User-Assigned Managed Identity)：
+
+![](./pics/Azure_webapp_GitHub_CICD_managed_identity.png){height="100%" fig-align="center"}
+
+GitHub Repository 也自動建立了一個新 git commit，新增自動建立的 GitHub Actions Workflow YAML 檔，已經定義好 Build & Deploy 的流程內容：
+
+![](./pics/Azure_set_GitHub_action_file.png){height="100%" fig-align="center"}
+
+也正確地把GitHub Action需要跟 Azure 進行 OIDC 驗證的設定，加入到 GitHub Secrets 中：
+
+![](./pics/Azure_set_GitHub_secrets.png){height="100%" fig-align="center"}
 
 ## 使用 Azure Bicep 實現 Infrastructure Automation {.scrollable}
 
