@@ -715,7 +715,7 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 
 - 已建立的 Azure Subscription
 - 已部署的 ASP.NET Core Application
-- Azure Database Migration Service 實例
+- Azure Database Migration Service 實例(<br/>使用的 Azure Subscription 需有啟用 [`Microsoft.AzureArcData` provider 的權限](https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource)方可建立)
 - 所需的網路連線與權限
 
 安裝 LocalDB, SSMS 以便管理本地 SQL Server 與進行資料庫移轉。
