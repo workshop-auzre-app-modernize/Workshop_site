@@ -1000,9 +1000,9 @@ Application Insights 需要適當的 Instrumentation 與 Configuration，不能�
 
 ### Three-day Review
 
-- Day 1：Deploy Application to Azure App Service。
-- Day 2：Migrate SQL Server to Azure SQL Database。
-- Day 3：Secure、Automate、Monitor。
+- [ ] Day 1：Azure Intro, Deploy Application to Azure App Service
+- [ ] Day 2：Migrate Legacy App to Azure App Service, Migrate SQL Server to Azure SQL Database
+- [ ] Day 3：GitHub Actions CI/CD、Secure RBAC access、Azure Monitor
 
 ### Key Takeaways
 
