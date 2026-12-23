@@ -756,8 +756,6 @@ app.Run();
 
 [完整範例教學](https://learn.microsoft.com/azure/azure-sql/database/azure-sql-passwordless-migration)
 
-### 目標架構
-
 ![](./pics/Azure_SQL_DB_paswordless_access.png){height="100%" fig-align="center"}
 
 
@@ -821,10 +819,16 @@ Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。
 
 - 使用 Azure RBAC 或適當的 Access Control Model。
 - 遵循 Least Privilege。
-- 啟用 Logging 與必要的 Network Restrictions。
-- 不將 Secrets 直接提交到 Git Repository。
+- 啟用 Logging 與必要的 Network Restrictions，限制非授權的存取。
+- 不將 Secrets 直接寫在程式碼或設定檔，而被意外提交到 Git Repository。
 
 ## 使用 Managed Identity 存取 Azure Key Vault {.scrollable}
+
+<br/>
+
+[官方範例教學](https://learn.microsoft.com/azure/key-vault/general/tutorial-net-create-vault-azure-web-app){target="_blank"}
+
+![](./pics/Azure_KeyVault_access.png){height="100%" fig-align="center"}
 
 ### Integration Workflow
 
@@ -836,22 +840,35 @@ Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。
 
 ### C# 範例
 
+需先安裝 [Azure.Security.KeyVault.Secrets](https://www.nuget.org/packages/Azure.Security.KeyVault.Secrets){target="_blank"} Nuget 套件。
+
 ```{.cs} 
 using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
+using Azure.Core;
 
-var client = new SecretClient(
-    new Uri("https://<vault-name>.vault.azure.net/"),
-    new DefaultAzureCredential());
+SecretClientOptions options = new SecretClientOptions()
+    {
+        Retry =
+        {
+            Delay= TimeSpan.FromSeconds(2),
+            MaxDelay = TimeSpan.FromSeconds(16),
+            MaxRetries = 5,
+            Mode = RetryMode.Exponential
+         }
+    };
+var client = new SecretClient(new Uri("https://<vault-name>.vault.azure.net/"), new DefaultAzureCredential(), options);
 
-KeyVaultSecret secret = await client.GetSecretAsync("DemoSetting");
+KeyVaultSecret secret = client.GetSecret("<secret-name>");
+string secretValue = secret.Value;
 ```
 
 ::: {.callout-tip}
 ### Best Practices
+- [Azure Key Vault Secrets Client Library for .NET 官方說明](https://learn.microsoft.com/dotnet/api/overview/azure/security.keyvault.secrets-readme){target="_blank"}
 - Local Development 與 Azure Hosting 可使用不同的 Credential Source。
 - Managed Identity 仍需要正確的 Key Vault Authorization。
-- 不要將 Secret Value 寫入 Application Logs。
+- 不要將 Secret Value 內容寫入至 Application Logs。
 :::
 
 ## Lab 3：安全應用程式架構與實作目標 {.scrollable}
@@ -868,11 +885,11 @@ KeyVaultSecret secret = await client.GetSecretAsync("DemoSetting");
 4. Retrieve a Demo Secret from Key Vault。
 5. Run Prepared GitHub Actions Deployment。
 
-### 45 分鐘實作策略
+<!-- ### 45 分鐘實作策略
 
 - 學員實作：Sign-in 驗證、Managed Identity 設定與結果確認。
 - Instructor-led Demo：必要的 Entra Permissions、SQL Authorization、Key Vault 與 OIDC 設定。
-- 使用預先準備的 Application Code、Azure Resources 與 Workflow。
+- 使用預先準備的 Application Code、Azure Resources 與 Workflow。 -->
 
 ### Expected Result
 
@@ -918,9 +935,9 @@ KeyVaultSecret secret = await client.GetSecretAsync("DemoSetting");
 - Application 可執行必要的 SELECT 或 UPDATE。
 - 沒有權限時，Database 會拒絕存取。
 
-### 教學提醒
-
+:::{.callout-note}
 SQL Authentication Configuration 與 Network Connectivity 必須分別確認。
+:::
 
 ## 在 ASP.NET Core 中整合 Azure Key Vault {.scrollable}
 
@@ -943,26 +960,6 @@ SQL Authentication Configuration 與 Network Connectivity 必須分別確認。
 
 Application 能使用 Managed Identity 存取指定的 Key Vault Secret。
 
-## 使用 GitHub Actions 自動化應用程式部署 {.scrollable}
-
-### Lab Steps
-
-1. 開啟 Instructor-provided GitHub Repository。
-2. 檢查 `.github/workflows/deploy.yml`。
-3. 確認 Workflow 使用 OIDC Federation，而非長期有效的 Client Secret。
-4. 使用 `workflow_dispatch` 執行準備好的 Workflow。
-5. 檢查 Build、Test、Azure Login 與 Deployment Logs。
-6. 確認 App Service 已部署新版本。
-
-### Instructor Demo
-
-- 展示 Bicep Infrastructure Deployment Step。
-- 說明 Azure RBAC Scope 與 GitHub Environment Protection。
-
-### 成功條件
-
-Workflow 成功執行，Application 在 Azure App Service 正常運作。
-
 ## 使用 Azure Monitor 與 Application Insights 監控應用程式 {.scrollable}
 
 ### Azure Monitor
@@ -977,16 +974,17 @@ Workflow 成功執行，Application 在 Azure App Service 正常運作。
 - Application Performance
 - Distributed Tracing（依實際 Instrumentation）
 
-### Demo Checklist
+### Checklist
 
-1. 開啟 Application Insights Resource。
-2. 檢查 Requests 與 Failures。
-3. 查看 Azure SQL Dependency Telemetry（若已啟用）。
-4. 示範如何根據 Telemetry 排查問題。
+- [ ] 開啟 Application Insights Resource。
+- [ ] 檢查 Requests 與 Failures。
+- [ ] 查看 Azure SQL Dependency Telemetry（若已啟用）。
+- [ ] 如何根據 Telemetry 排查問題。
+- [ ] 使用 [Kusto Query Language (KQL)](https://docs.microsoft.com/azure/data-explorer/kusto/query/){target="_blank"} 查詢 Telemetry 內容。
 
-### 注意
-
-Application Insights 需要適當的 Instrumentation 與 Configuration，不能假設部署 App Service 後所有 Telemetry 都會自動完整產生。
+::: {.callout-note}
+Application Insights 需要適當的 Instrumentation 與 Configuration，不能假設部署 App Service 後所有 Telemetry 資料都會自動完整產生和轉送至 Application Insights。
+:::
 
 ## 最終應用程式現代化架構與課程總結 {.scrollable}
 
