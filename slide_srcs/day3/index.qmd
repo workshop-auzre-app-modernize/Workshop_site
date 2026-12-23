@@ -132,7 +132,7 @@ GitHub Actions 的 YAML 語法可參考 [官方文件](https://docs.github.com/e
 
 ### Workflow - Build stage
 
-```{.yaml filename=".github/workflows/example-cicd.yml"}
+```{.yaml filename=".github/workflows/example-cicd.yml" code-line-numbers=false}
 name: Build ASP.NET Core
 on:
   workflow_dispatch:
@@ -142,13 +142,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7                               # <1>
-      - uses: actions/setup-dotnet@v6                           # <2>
+      - uses: actions/checkout@v7                                       # <1>
+      - uses: actions/setup-dotnet@v6                                   # <2>
         with:
           dotnet-version: '10.0.x'
-      - run: dotnet restore                                     # <3>
-      - run: dotnet build --configuration Release --no-restore  # <3>
-      - run: dotnet test --configuration Release --no-build       # <3>
+      - run: dotnet restore                                             # <3>
+      - run: dotnet build --configuration Release --no-restore          # <3>
+      - run: dotnet test --configuration Release --no-build             # <3>
       - run: dotnet publish --configuration Release --output ./publish  # <3>
 ```
 1. GitHub 官方提供的 [checkout Action](https://github.com/actions/checkout){target="_blank"} 可用於拉出 Git Repository 檔案內容。
@@ -219,7 +219,7 @@ GitHub Actions 透過 OIDC 部署到 Azure Web App 時，不需要在 GitHub 存
 
 ### Workflow YAML檔的權限與登入設定
 
-```{.yaml filename=".github/workflows/example-cicd.yml"}
+```{.yaml filename=".github/workflows/example-cicd.yml" code-line-numbers=false}
 permissions:
   id-token: write                                           # <1>
   contents: read
@@ -300,9 +300,11 @@ Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code（IaC）Langu
 - Modules：重複使用 Infrastructure Definitions。
 - Outputs：提供部署結果。
 
-### Bicep 範例
+### Bicep 範例程式碼
+
 
 ```bicep
+# example Bicep code snippet
 param location string = resourceGroup().location           # <1>
 param planName string = 'asp-modernization-demo'           # <2>
 
@@ -317,6 +319,7 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {   # <3>
 1. Bicep 宣告參數 (Parameters) 以便依環境輸入設定。
 2. Bicep 宣告參數 (Parameters) 也可指定為Constant Value。
 3. Bicep 宣告可佈署之Azure 資源 (Resources) 並指定其屬性與設定。
+
 
 :::{.callout-tip}
 AI Coding 工具比如 GitHub Copilot 操控 Bicep，有些第三方輔助Bicep開發的 Agent Skill 可參考[此篇文章](https://johnlokerse.dev/2026/02/02/agent-skills-for-azure-bicep-with-github-copilot-from-manual-work-to-automated-workflows/){target="_blank"}。
@@ -335,7 +338,7 @@ AI Coding 工具比如 GitHub Copilot 操控 Bicep，有些第三方輔助Bicep�
 
 ### Azure CLI 範例
 
-```bash
+```{.sh code-line-numbers=false}
 az deployment group create \
   --resource-group rg-appmodernization-dev \
   --template-file infra/main.bicep \
@@ -344,7 +347,7 @@ az deployment group create \
 
 ### 建議的原始碼 Repository 檔案目錄架構
 
-```text
+```{.text code-line-numbers=false}
 .github/workflows/deploy.yml
 infra/main.bicep
 src/ModernizationApp/
@@ -411,11 +414,7 @@ Microsoft Entra ID 提供 Cloud Identity and Access Management。
 - Web App 存取 Azure SQL Database 與 Key Vault。
 - GitHub Actions 安全部署 Azure Resources。
 
-三種情境使用不同的 Identity 與 Token Flow。
-:::
-
-:::{.callout-tip}
-還有
+三種情境各自使用不同的 Identity 與 Token Flow。
 :::
 
 ## 現代化身分驗證：<br/>OAuth 2.0 與 OpenID Connect（OIDC） {.scrollable}
@@ -459,7 +458,7 @@ ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的�
    ![](./pics/EntraID_register_app_01.png){height="100%" fig-align="center"}
    
 2. 填寫應用程式名稱與支援的帳戶類型。
-3. 設定 Redirect URI（如 Web 平台的 `/signin-oidc`，此網址可App建立之後再更改)，然後按「Register」註冊：<br/>
+3. 設定 Redirect URI (此網址可App建立之後再更改)，然後按「Register」註冊：<br/>
    ![](./pics/EntraID_register_app_02.png){height="100%" fig-align="center"}
 
    :::{.callout-important}
@@ -477,7 +476,7 @@ ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的�
 - Redirect URI
 - API Permissions
 
-除了前兩項在 App registration 建立時就產生不可更改，其他設定可在之後依需求在 Entra ID 該應用程式的 `Manage / Authentication、API Permissions` 進行修改。
+除了前兩項在 App registration 建立時就產生不可更改，其他設定可在之後依需求在 Entra ID 該應用程式的 `Manage / Authentication、API Permissions` 修改。
 
 ![](./pics/EntraID_register_app_add_remove_callback_url.png){height="100%" fig-align="center"}
 
@@ -498,7 +497,17 @@ ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的�
 
 ## Microsoft Authentication Library（MSAL）簡介 {.scrollable}
 
-MSAL 協助應用程式從 Microsoft Identity Platform 取得及快取 Tokens。
+<br/>
+[官方教學文件](https://learn.microsoft.com/entra/msal/){target="_blank"}<br/>
+MSAL 協助使用各種不同開發框架開發的應用程式，提供一個完整的方法從 [Microsoft Identity Platform](https://learn.microsoft.com/entra/identity-platform/v2-overview){target="_blank"} 取得及快取 Auth Tokens。
+
+![](./pics/MS_identity_plateform_MSAL.png){height="100%" fig-align="center"}
+
+:::{.callout-warning}
+MSAL 之前的版本是 ADAL（Azure Active Directory Authentication Library），主要用於取得 Azure AD 的存取權杖，但功能較為有限，且不支援多種平台與現代身份驗證流程，建議[migrate 到 MSAL](https://learn.microsoft.com/entra/identity-platform/msal-migration)。
+:::
+
+
 
 ### MSAL 的主要用途
 
@@ -507,21 +516,51 @@ MSAL 協助應用程式從 Microsoft Identity Platform 取得及快取 Tokens。
 - User / Application Authentication Scenarios
 - Protected API Access
 
-### MSAL 與 Microsoft.Identity.Web
+:::{.callout-tip}
+Azure AI 服務如 Microsoft Foundry, AI Search SDK 底層會使用 MSAL 來取得 Microsoft Identity Platform 的 Auth Tokens 進行認證。
+:::
 
-- MSAL：提供 Token Acquisition Library。
-- Microsoft.Identity.Web：簡化 ASP.NET Core 與 Microsoft Entra ID 的整合。
+### MSAL 與 Microsoft.Identity.Web 的差別
+
+- MSAL：提供 Token Acquisition Library，有 .NET, Java, Python, Go, Node.js, React, Angular, Android, iOS and MacOS的多種開發框架/平台版本。
+- [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web){target="_blank"}：只有 .NET 版本，用來簡化 ASP.NET Core 與 Microsoft Entra ID 的整合。
 - ASP.NET Core Web App 可使用 Microsoft.Identity.Web 設定 OpenID Connect Sign-in。
 
-### 與 Managed Identity 的差異
+:::{.callout-important}
+概念上 MSAL  是用來協助應用程式取得及管理 Microsoft Identity Platform 的 Auth Tokens，而 `Microsoft.Identity.Web` 則是針對 ASP.NET Core 的整合封裝，簡化了 MSAL 的使用。
 
-MSAL 與 [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web){target="_blank"} 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。
+```{.text code-line-numbers="false"}
+Your ASP.NET Core Application
+          |
+          v
+  Microsoft.Identity.Web
+          |
+          v
+  Microsoft.Identity.Client
+        (MSAL.NET)
+          |
+          v
+    Microsoft Entra ID
+```
+:::
+
+|Package|Purpose|
+|-------|-------|
+| [Microsoft.Identity.Client](https://www.nuget.org/packages/Microsoft.Identity.Client){target="_blank"} | MSAL.NET itself. Acquires and manages access tokens from Microsoft Entra ID.|
+| [Microsoft.Identity.Web](https://www.nuget.org/packages/Microsoft.Identity.Web){target="_blank"} | Higher-level authentication integration for ASP.NET Core web applications and Web APIs.|
+| [Microsoft.Identity.Web.UI](https://www.nuget.org/packages/Microsoft.Identity.Web.UI){target="_blank"} | Provides built-in sign-in and sign-out UI components for ASP.NET Core.|
+
+<br/>
+
+### 與 Azure **`Managed Identity`** 的差異
+
+`MSAL` 與 `Microsoft.Identity.Web` 著重應用程式身分驗證整合及 Token Handling；`Managed Identity` 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。
 
 ## 在 ASP.NET Core 中整合 Microsoft.Identity.Web {.scrollable}
 
 ### NuGet Packages
 
-```bash
+```{.sh code-line-numbers="false"}
 dotnet add package Microsoft.Identity.Web
 dotnet add package Microsoft.Identity.Web.UI
 ```
@@ -532,16 +571,17 @@ dotnet add package Microsoft.Identity.Web.UI
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
-    "TenantId": "<tenant-id>",
-    "ClientId": "<client-id>",
+    "TenantId": "<tenant-id>",                         // <1>
+    "ClientId": "<client-id>",                         // <1>
     "CallbackPath": "/signin-oidc"
   }
 }
 ```
+1. `<tenant-id>` 與 `<client-id>` 分別對應到 Entra ID App Registration 的 Directory (Tenant) ID 與 Application (Client) ID。
 
 ### ASP.NET Core Middleware
 
-```csharp
+```{.cs code-line-numbers="false"}
 builder.Services.AddAuthentication(
     OpenIdConnectDefaults.AuthenticationScheme)
     .AddMicrosoftIdentityWebApp(builder.Configuration.GetSection("AzureAd"));
@@ -551,11 +591,13 @@ builder.Services.AddAuthorization();
 
 需要引用 `Microsoft.AspNetCore.Authentication.OpenIdConnect` 與 `Microsoft.Identity.Web`；並在 Middleware Pipeline 中啟用 Authentication 與 Authorization。
 
-## 實作 Microsoft Entra ID 使用者身分驗證（User Authentication） {.scrollable}
+## 用 Microsoft.Identity.Web 實作<br/>Microsoft Entra ID 使用者身分驗證{.scrollable}
 
-### ASP.NET Core Configuration
+<br/>
 
-```csharp
+### ASP.NET Core Configuration 程式碼(通常在 Program.cs 中)
+
+```{.cs code-line-numbers="1,2,5-7,13,14"}
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.Identity.Web;
 
@@ -574,19 +616,13 @@ app.MapRazorPages();
 app.Run();
 ```
 
-### 保護頁面
-
-- 在需要登入的 Razor Page 使用 `[Authorize]`。
-- 測試未登入與已登入的存取結果。
-- 確認 App Registration 的 Redirect URI 與部署 URL 相符。
-
-### 教學提醒
-
-User Sign-in 與 Azure SQL Database Authentication 是兩個獨立的 Security Flows。
+[完整範例教學](https://learn.microsoft.com/entra/identity-platform/quickstart-web-app-sign-in?tabs=asp-dot-net-core-workforce%2Casp-dot-net-core-external&pivots=workforce){target="_blank"}
 
 ## Azure Managed Identity 簡介 {.scrollable}
 
-Managed Identity 讓 Azure-hosted Workloads 使用 Microsoft Entra Identity 存取支援的 Azure Services，而不需要自行管理長期有效的 Credentials。
+<br/>
+
+[Managed Identity](https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview){target="_blank"} 讓 Azure-hosted Workloads 使用 Microsoft Entra Identity 存取支援的 Azure Services，而不需要自行管理長期有效的 Credentials。
 
 ### 主要用途
 
@@ -601,11 +637,15 @@ Managed Identity 讓 Azure-hosted Workloads 使用 Microsoft Entra Identity 存�
 3. Application 使用 Azure Identity Library 或支援的 Client Library 取得 Token。
 4. 目標服務驗證 Identity 與 Permissions。
 
+:::{.callout-important}
 ### 重要觀念
+- Managed Identity 是由 Azure 自動管理其認證的特殊 [Entra ID Service Principal](https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals?tabs=browser#service-principal-object){target="_blank"}。
+- Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，仍需要完成 Authorization Configuration。
+:::
 
-Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，仍需要完成 Authorization Configuration。
+## System-Assigned 與 User-Assigned<br/>Managed Identity 比較 {.scrollable}
 
-## System-Assigned 與 User-Assigned Managed Identity 比較 {.scrollable}
+<br/>
 
 | 項目 | System-Assigned | User-Assigned |
 |---|---|---|
@@ -613,6 +653,8 @@ Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，�
 | 共用方式 | 專屬於單一 Resource | 可指派給多個 Resources |
 | Resource 刪除後 | Identity 隨 Resource 移除 | Identity 可獨立保留 |
 | 適用情境 | 單一 Web App | 多個 Workloads 共用 Identity |
+
+<br/>
 
 ### 選擇考量
 
@@ -628,9 +670,12 @@ Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，�
 
 :::{.callout-important}
 ### 核心觀念
- 
-Entra ID Application 定義應用程式；Service Principal 是應用程式在特定 Tenant 中的身分；Managed Identity 是由 Azure 管理認證的特殊 Service Principal。
+`Entra ID Application` 定義應用程式；<br/>
+`Service Principal` 是應用程式在特定 Tenant 中的身分；<br/>
+`Managed Identity` 是由 Azure 管理認證的特殊 Service Principal。<br/>
 :::
+
+<br/>
 
 | 比較項目 | Entra ID Application | Service Principal | Managed Identity |
 |---|---|---|---|
@@ -654,6 +699,8 @@ Entra ID Application 定義應用程式；Service Principal 是應用程式在�
 <br/>
 
 ### Managed Identity 類型比較
+
+<br/>
 
 | 比較項目 | System-assigned | User-assigned |
 |---|---|---|
@@ -703,11 +750,16 @@ Entra ID Application 定義應用程式；Service Principal 是應用程式在�
 - [Microsoft Learn：Managed Identities for Azure Resources](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview)
 - [Microsoft Learn：Service Principals and Managed Identities in Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/service-principal-managed-identity?view=azure-devops)
 
-## 實作 Azure SQL Passwordless Authentication {.scrollable}
+## 針對 Azure SQL DB 使用 Passwordless Authentication {.scrollable}
+
+<br/>
+
+[完整範例教學](https://learn.microsoft.com/azure/azure-sql/database/azure-sql-passwordless-migration)
 
 ### 目標架構
 
-ASP.NET Core App Service → Managed Identity → Azure SQL Database
+![](./pics/Azure_SQL_DB_paswordless_access.png){height="100%" fig-align="center"}
+
 
 ### 設定重點
 
@@ -734,9 +786,11 @@ Authentication=Active Directory Managed Identity;
 Encrypt=True;
 ```
 
-此範例以支援該 Authentication Mode 的 Microsoft.Data.SqlClient 為前提；實際 Permissions 應依應用程式操作需求調整。
+此範例以支援該 Authentication Mode 的 [Microsoft.Data.SqlClient](https://www.nuget.org/packages/Microsoft.Data.SqlClient){target="_blank"} 套件為存取 Azure SQL DB 的方法，如果使用其他 SQL Client，請確認其支援 Microsoft Entra Authentication。
 
-## MSAL、Managed Identity 與 GitHub OIDC 身分驗證流程比較 {.scrollable}
+## MSAL、Managed Identity & GitHub OIDC 登入比較 {.scrollable}
+
+<br/>
 
 | 情境 | 技術 | 目的 |
 |---|---|---|
@@ -744,19 +798,18 @@ Encrypt=True;
 | Web App → Azure SQL / Key Vault | Managed Identity | Passwordless Workload Access |
 | GitHub Actions → Azure | OIDC Workload Identity Federation | Secure CI/CD Deployment |
 
-### 三個常見誤解
+<br/>
 
+::: {.callout-tip}
+### 三個常見誤解
 - 使用者已登入，不代表 App Service 自動取得 Azure SQL 權限。
 - 啟用 Managed Identity，不代表所有 Azure Services 都允許存取。
 - GitHub OIDC Token 不等於應用程式使用者的 ID Token。
-
-### 安全設計原則
-
-每一條 Trust Boundary 都需要獨立驗證 Identity、Authorization 與 Token Audience。
+:::
 
 ## Azure Key Vault 簡介 {.scrollable}
 
-Azure Key Vault 用於集中管理機密資料與密碼學資產。
+Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。
 
 ### 主要類型
 
@@ -771,10 +824,6 @@ Azure Key Vault 用於集中管理機密資料與密碼學資產。
 - 啟用 Logging 與必要的 Network Restrictions。
 - 不將 Secrets 直接提交到 Git Repository。
 
-### 課程情境
-
-ASP.NET Core Application 使用 Managed Identity 讀取 Key Vault 中的示範 Secret。
-
 ## 使用 Managed Identity 存取 Azure Key Vault {.scrollable}
 
 ### Integration Workflow
@@ -787,7 +836,7 @@ ASP.NET Core Application 使用 Managed Identity 讀取 Key Vault 中的示範 S
 
 ### C# 範例
 
-```csharp
+```{.cs} 
 using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
 
@@ -798,11 +847,12 @@ var client = new SecretClient(
 KeyVaultSecret secret = await client.GetSecretAsync("DemoSetting");
 ```
 
-### 安全提醒
-
-- Local Development 與 Azure Hosting 可能使用不同的 Credential Source。
+::: {.callout-tip}
+### Best Practices
+- Local Development 與 Azure Hosting 可使用不同的 Credential Source。
 - Managed Identity 仍需要正確的 Key Vault Authorization。
 - 不要將 Secret Value 寫入 Application Logs。
+:::
 
 ## Lab 3：安全應用程式架構與實作目標 {.scrollable}
 
