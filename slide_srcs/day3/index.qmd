@@ -166,9 +166,9 @@ jobs:
 - [Deploy to Azure App Service by using GitHub Actions(MS Learn)](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid%2Caspnetcore#generate-deployment-credentials){target="_blank"}
 :::
 
-概念步驟：
+概念上的進行步驟：
 
-1. 取得 Azure Deployment Identity。
+1. 藉由 OIDC 機制(Workload Identity Federation) 取得 Azure Deployment Identity和註冊部署所需 Azure RBAC 權限。
 2. 使用 [Azure App Service Deployment Action](https://github.com/marketplace/actions/azure-webapp){target="_blank"} 或 Azure CLI 利用步驟 1.取得的認證方式進行部署。
 
 :::{.callout-note}
@@ -185,7 +185,7 @@ jobs:
 - 在 GitHub Secrets 中保存長期有效的 Client Secret。
 - Secret Rotation 與外洩風險。
 
-### OpenID Connect(OIDC) Federation 設定流程之概念說明
+### OpenID Connect(OIDC) Federation 設定之概念說明
 
 0. 在 Azure 端建立 GitHub OIDC Federation 所需的資源: <br/>
    在 Azure Portal 的 [Web App Deploymoent Center 管理頁面](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment){target="_blank"} 設定 "Continuous Deployment"，並選擇 [***User-Assigned Managed Identity***](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment?tabs=github#what-does-the-user-assigned-identity-option-do-for-github-actions){target="_blank"} 以自動設定/建立完整的 Azure RBAC 授權的 ***Federated Identity Credential***。
@@ -199,29 +199,46 @@ jobs:
 3. Workflow 取得用於 Azure 的 Access Token。
 4. Azure RBAC 控制 Deployment Identity 可執行的操作。
 
-### Workflow 權限與登入
+:::{.callout-tip}
+### OIDC 部署流程概念
+GitHub Actions 透過 OIDC 部署到 Azure Web App 時，不需要在 GitHub 存放長效的 Client Secret 或憑證，而是用短期 OIDC Token 向 Microsoft Entra ID 換取存取權杖。
 
-```{.yaml filename=".github/workflows/example-cicd.yml"}
-permissions:
-  id-token: write
-  contents: read
-steps:
-  - uses: azure/login@v3                                    # <1>
-    with:                                                   # <1>
-      client-id: ${{ secrets.AZURE_CLIENT_ID }}             # <1>
-      tenant-id: ${{ secrets.AZURE_TENANT_ID }}             # <1>
-      subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} # <1>
-```
-1. 使用 [azure/login](https://github.com/marketplace/actions/azure-login) GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。
+![](./pics/Azure_webapp_GitHub_acxtion_OIDC_auth_flow.png){height="100%" fig-align="center"}
+
+實際佈署時的OIDC通訊步驟說明:
+
+1. 請求 OIDC Token：GitHub Actions Workflow 自動向 GitHub OIDC Provider 請求簽章過的 OIDC JWT Token。
+2. 核發 OIDC Token：GitHub OIDC Provider 核發短期 Token 給 GitHub Action Runner。
+3. 交換 Entra ID 存取權杖：GitHub Action Runner 將該 OIDC Token 送往 Microsoft identity platform（Microsoft Entra ID），請求存取 Azure 資源所需的 Access Token。
+4. 驗證與核發：Entra ID 依事先設定的 Federated Identity Credential（同盟身分識別憑證） 檢查信任關係，並向 GitHub 的 OIDC issuer URL 驗證 Token（issuer、subject、audience 需區分大小寫且完全符合）。通過後核發 Access Token。
+5. 部署至 Azure Web App：GitHub Action Runner 攜帶 Entra ID 核發的 Access Token 呼叫 Azure 端點，完成 Web App 發布部署。
+
+:::
 
 <br/>
 
-::: {.callout-warning}
-### 安全提醒
+### Workflow YAML檔的權限與登入設定
 
-- Federated Credential 的 Subject 必須符合 Repository、Branch 或 Environment 設定。
-- `id-token: write` 允許要求 OIDC Token，不等於授予 Azure 管理權限。
-- Azure RBAC 應限制在必要 Scope。
+```{.yaml filename=".github/workflows/example-cicd.yml"}
+permissions:
+  id-token: write                                           # <1>
+  contents: read
+steps:
+  - uses: azure/login@v3                                    # <2>
+    with:                                                   # <2>
+      client-id: ${{ secrets.AZURE_CLIENT_ID }}             # <2>
+      tenant-id: ${{ secrets.AZURE_TENANT_ID }}             # <2>
+      subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} # <2>
+```
+1. 設定 GitHub Actions Workflow 的權限，允許 Runner 要求 GitHub OIDC Provier 簽章過的 OIDC JWT Token。
+2. 使用 [azure/login](https://github.com/marketplace/actions/azure-login) GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。
+
+你會發現上述設定資料都是固定的，主要是用來讓 GitHub Action 透過 OIDC 與 Azure 進行身份驗證，就沒有需定期 rotate secrets 的資安治理需求。
+
+::: {.callout-note}
+- Azure Workload identity Federated Credential 的 Subject 必須符合對應的 GitHub Repository、Branch 或 Environment 設定。
+- GitHub Action 的`id-token: write` 權限是允許GitHub Action Runner要求 OIDC Token，不等於授予 Azure 管理權限。
+- Azure RBAC 應限制在必要 ***Scope***。
 :::
 
 ## OIDC Workload Identity Federation 安全部署 Azure<br/>操作步驟說明 {.scrollable}
@@ -235,6 +252,13 @@ steps:
 2. 選擇要使用的 GitHub Repository 所屬之 Organization (例如下圖的 `workshop-auzre-app-modernize`)，使其右側按鈕顯示為 Revoke，然後再按『Authorize AzureAppService』:
 
 ![](./pics/Azure_webapp_set_GitHub_02.png){height="100%" fig-align="center"}
+
+:::{.callout-note}
+註冊完你的 GitHub 帳號註冊信箱會收到 OAuth 授權通知，此為正常信件：
+
+![](./pics/Azure_webapp_register_OAuth_app_on_GitHub.png){height="100%" fig-align="center"}
+:::
+
 
 3. 回歸在 Azure Portal 的 Web App Deployment Center 管理頁面，選擇要用來佈署的 GitHub Organization, Repository & Branch:
 
@@ -269,6 +293,8 @@ Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code（IaC）Langu
 
 ### 核心組成
 
+[語法參考文件](https://learn.microsoft.com/azure/azure-resource-manager/bicep/file)
+
 - Parameters：依環境輸入設定。
 - Resources：宣告要管理的 Azure Resources。
 - Modules：重複使用 Infrastructure Definitions。
@@ -277,24 +303,26 @@ Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code（IaC）Langu
 ### Bicep 範例
 
 ```bicep
-param location string = resourceGroup().location
-param planName string = 'asp-modernization-demo'
+param location string = resourceGroup().location           # <1>
+param planName string = 'asp-modernization-demo'           # <2>
 
-resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
-  name: planName
-  location: location
-  sku: {
-    name: 'B1'
-  }
-}
+resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {   # <3>
+  name: planName                                           # <3>
+  location: location                                       # <3>
+  sku: {                                                   # <3>
+    name: 'B1'                                             # <3>
+  }                                                        # <3>
+}                                                          # <3>
 ```
+1. Bicep 宣告參數 (Parameters) 以便依環境輸入設定。
+2. Bicep 宣告參數 (Parameters) 也可指定為Constant Value。
+3. Bicep 宣告可佈署之Azure 資源 (Resources) 並指定其屬性與設定。
 
-### 教學重點
+:::{.callout-tip}
+AI Coding 工具比如 GitHub Copilot 操控 Bicep，有些第三方輔助Bicep開發的 Agent Skill 可參考[此篇文章](https://johnlokerse.dev/2026/02/02/agent-skills-for-azure-bicep-with-github-copilot-from-manual-work-to-automated-workflows/){target="_blank"}。
+:::
 
-- Bicep 管理 Infrastructure；Application Deployment 是另一個步驟。
-- Day 1 已介紹 Bicep 基礎，本日只展示自動化整合。
-
-## 整合 Azure Bicep 與 GitHub Actions 進行基礎架構部署 {.scrollable}
+## 整合 Azure Bicep 與 GitHub Actions 基礎架構部署 {.scrollable}
 
 ### Infrastructure Deployment Flow
 
@@ -303,7 +331,7 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {
 3. 驗證 Bicep Template。
 4. 執行 Azure Resource Manager Deployment。
 5. 檢查 Deployment Outputs。
-6. 部署 ASP.NET Core Application。
+6. 前面步驟都成功後，才開始部署 ASP.NET Core Application Code。
 
 ### Azure CLI 範例
 
@@ -314,7 +342,7 @@ az deployment group create \
   --parameters environment=dev
 ```
 
-### 建議 Repository Structure
+### 建議的原始碼 Repository 檔案目錄架構
 
 ```text
 .github/workflows/deploy.yml
@@ -323,9 +351,45 @@ src/ModernizationApp/
 tests/
 ```
 
-### 教學提醒
+<br/>
 
-本課程不安排獨立 Bicep Lab；由講師示範預先準備的 GitHub Actions Workflow。
+### Bicep 與 GitHub Actions 整合
+
+在 GitHub Actions Workflow 中，可以使用 Azure CLI 來部署 Bicep :
+
+[Azure-Samples範例 GitHub Action YAML 設定檔](https://github.com/Azure-Samples/bicep-github-actions/blob/main/.github/workflows/bicep-whatif-deploy.yml){target="_blank"}
+
+```{.yaml filename=".github/workflows/bicep-whatif-deploy.yml" code-line-numbers=false}
+bicep-deploy:
+  name: 'Bicep Deploy'
+  if: github.ref == 'refs/heads/main' 
+  runs-on: ubuntu-latest
+  environment: production
+  needs: [bicep-whatif]
+  
+  steps:
+  # Checkout the repository to the GitHub Actions runner
+  - name: Checkout
+    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+  # Authenticate to Az CLI using OIDC
+  - name: 'Az CLI login'
+    uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+    with:
+      client-id: ${{ secrets.AZURE_CLIENT_ID }}
+      tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+      subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      
+  # Deploy
+  - name: "Bicep Deployment"
+    uses: Azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52 # v3.0.0
+    with:
+      inlineScript: |
+        az deployment sub create \
+          --name deploy-${{ github.run_id }} \
+          --template-file main.bicep \
+          --location $LOCATION 
+```
 
 ## Microsoft Entra ID 簡介 {.scrollable}
 
@@ -340,15 +404,23 @@ Microsoft Entra ID 提供 Cloud Identity and Access Management。
 - Authentication：確認使用者身分。
 - Authorization：判斷可存取的資源或操作。
 
-### 本課程的身分驗證情境
+:::{.callout-note}
+### 雲端應用的三種最主要身分驗證情境
 
-- 使用者登入 ASP.NET Core Web App。
+- 應用系統的使用者登入 ASP.NET Core Web App。
 - Web App 存取 Azure SQL Database 與 Key Vault。
 - GitHub Actions 安全部署 Azure Resources。
 
-三種情境使用不同的 Identity 與 Token Flow，不應混為一談。
+三種情境使用不同的 Identity 與 Token Flow。
+:::
 
-## 現代化身分驗證：OAuth 2.0 與 OpenID Connect（OIDC） {.scrollable}
+:::{.callout-tip}
+還有
+:::
+
+## 現代化身分驗證：<br/>OAuth 2.0 與 OpenID Connect（OIDC） {.scrollable}
+
+<br/>
 
 ### OAuth 2.0
 
@@ -370,11 +442,32 @@ Microsoft Entra ID 提供 Cloud Identity and Access Management。
 4. Application 驗證 Authentication Response。
 5. 建立 Application Session。
 
-### 重點
+![](./pics/Azure_User_OAuth_OIDC_compare.png){height="100%" fig-align="center"}
 
+:::{.callout-note}
 ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的資源。
+:::
 
-## Microsoft Entra Application Registration 與 API Permissions {.scrollable}
+## Microsoft Entra Application Registration 與<br/>API Permissions {.scrollable}
+
+### Application Registration 步驟
+
+[官方教學文件](https://learn.microsoft.com/graph/auth-register-app-v2){target="_blank"}<br/>
+要使用 Microsoft Entra ID 進行應用程式身分驗證，必須先在 Microsoft Entra ID 管理入口完成 Application Registration:
+
+1. 登入 Microsoft Entra ID 管理入口，選擇「程式註冊」頁面點入後<br/>[(直接網址[https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade){target="_blank"})]{style="font-size:80%"}<br/>，點選「New registration」:
+   ![](./pics/EntraID_register_app_01.png){height="100%" fig-align="center"}
+   
+2. 填寫應用程式名稱與支援的帳戶類型。
+3. 設定 Redirect URI（如 Web 平台的 `/signin-oidc`，此網址可App建立之後再更改)，然後按「Register」註冊：<br/>
+   ![](./pics/EntraID_register_app_02.png){height="100%" fig-align="center"}
+
+   :::{.callout-important}
+   如需支援非微軟 Entra ID, Microsoft Account 的OAuth登入，需使用 [Azure Active Directory B2C](https://learn.microsoft.com/azure/active-directory-b2c/overview){target="_blank"}服務。
+   :::
+
+4. 完成註冊後，記下 Application（Client）ID 與 Directory（Tenant）ID。
+   ![](./pics/EntraID_register_app_03.png){height="100%" fig-align="center"}
 
 ### App Registration 常見設定
 
@@ -383,21 +476,25 @@ ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的�
 - Supported Account Types
 - Redirect URI
 - API Permissions
-- Authentication Platform
 
-### ASP.NET Core Web Application
+除了前兩項在 App registration 建立時就產生不可更改，其他設定可在之後依需求在 Entra ID 該應用程式的 `Manage / Authentication、API Permissions` 進行修改。
+
+![](./pics/EntraID_register_app_add_remove_callback_url.png){height="100%" fig-align="center"}
+
+
+### ASP.NET Core Web Application 串接
 
 - 選擇 Web Platform。
 - 設定適當的 Redirect URI，例如 `/signin-oidc`。
 - 在本機與 Azure App Service 使用對應的 HTTPS URL。
 - 依實際需求設定 API Permissions 與 Consent。
 
-### 安全考量
-
+:::{.callout-tip}
 - Redirect URI 必須與實際 Application Callback 相符。
-- 只要求必要的 Permissions。
-- 不要將 Client Secret 寫入 Source Code。
-- Lab 所需 Tenant 與 App Registration Permissions 應預先確認。
+- 只 claim 必要的 Permissions。
+- 不要將 `Client Secret` hardcode 寫入專案原始碼。
+- 所需 Tenant 與 App Registration Permissions 在串接前應預先確認。
+:::
 
 ## Microsoft Authentication Library（MSAL）簡介 {.scrollable}
 
@@ -418,7 +515,7 @@ MSAL 協助應用程式從 Microsoft Identity Platform 取得及快取 Tokens。
 
 ### 與 Managed Identity 的差異
 
-MSAL 與 Microsoft.Identity.Web 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。
+MSAL 與 [Microsoft.Identity.Web](https://github.com/AzureAD/microsoft-identity-web){target="_blank"} 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。
 
 ## 在 ASP.NET Core 中整合 Microsoft.Identity.Web {.scrollable}
 
