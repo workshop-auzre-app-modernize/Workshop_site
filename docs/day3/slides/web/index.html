@@ -413,9 +413,9 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid%2Caspnetcore#generate-deployment-credentials" target="_blank">Deploy to Azure App Service by using GitHub Actions(MS Learn)</a></li>
 </ul>
 </div>
-<p>概念步驟：</p>
+<p>概念上的進行步驟：</p>
 <ol type="1">
-<li>取得 Azure Deployment Identity。</li>
+<li>藉由 OIDC 機制(Workload Identity Federation) 取得 Azure Deployment Identity和註冊部署所需 Azure RBAC 權限。</li>
 <li>使用 <a href="https://github.com/marketplace/actions/azure-webapp" target="_blank">Azure App Service Deployment Action</a> 或 Azure CLI 利用步驟 1.取得的認證方式進行部署。</li>
 </ol>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -443,7 +443,7 @@
 <li>在 GitHub Secrets 中保存長期有效的 Client Secret。</li>
 <li>Secret Rotation 與外洩風險。</li>
 </ul>
-<h3 id="openid-connectoidc-federation-設定流程之概念說明">OpenID Connect(OIDC) Federation 設定流程之概念說明</h3>
+<h3 id="openid-connectoidc-federation-設定之概念說明">OpenID Connect(OIDC) Federation 設定之概念說明</h3>
 <ol start="0" type="1">
 <li><p>在 Azure 端建立 GitHub OIDC Federation 所需的資源: <br> 在 Azure Portal 的 <a href="https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment" target="_blank">Web App Deploymoent Center 管理頁面</a> 設定 “Continuous Deployment”，並選擇 <a href="https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment?tabs=github#what-does-the-user-assigned-identity-option-do-for-github-actions" target="_blank"><strong><em>User-Assigned Managed Identity</em></strong></a> 以自動設定/建立完整的 Azure RBAC 授權的 <strong><em>Federated Identity Credential</em></strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -464,16 +464,43 @@
 <li><p>Workflow 取得用於 Azure 的 Access Token。</p></li>
 <li><p>Azure RBAC 控制 Deployment Identity 可執行的操作。</p></li>
 </ol>
-<h3 id="workflow-權限與登入">Workflow 權限與登入</h3>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>OIDC 部署流程概念</strong></p>
+</div>
+<div class="callout-content">
+<p>GitHub Actions 透過 OIDC 部署到 Azure Web App 時，不需要在 GitHub 存放長效的 Client Secret 或憑證，而是用短期 OIDC Token 向 Microsoft Entra ID 換取存取權杖。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Azure_webapp_GitHub_acxtion_OIDC_auth_flow.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<p>實際佈署時的OIDC通訊步驟說明:</p>
+<ol type="1">
+<li>請求 OIDC Token：GitHub Actions Workflow 自動向 GitHub OIDC Provider 請求簽章過的 OIDC JWT Token。</li>
+<li>核發 OIDC Token：GitHub OIDC Provider 核發短期 Token 給 GitHub Action Runner。</li>
+<li>交換 Entra ID 存取權杖：GitHub Action Runner 將該 OIDC Token 送往 Microsoft identity platform（Microsoft Entra ID），請求存取 Azure 資源所需的 Access Token。</li>
+<li>驗證與核發：Entra ID 依事先設定的 Federated Identity Credential（同盟身分識別憑證） 檢查信任關係，並向 GitHub 的 OIDC issuer URL 驗證 Token（issuer、subject、audience 需區分大小寫且完全符合）。通過後核發 Access Token。</li>
+<li>部署至 Azure Web App：GitHub Action Runner 攜帶 Entra ID 核發的 Access Token 呼叫 Azure 端點，完成 Web App 發布部署。</li>
+</ol>
+</div>
+</div>
+</div>
+<p><br></p>
+<h3 id="workflow-yaml檔的權限與登入設定">Workflow YAML檔的權限與登入設定</h3>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
 <pre><strong>.github/workflows/example-cicd.yml</strong></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2" data-filename=".github/workflows/example-cicd.yml"><pre class="sourceCode numberSource yaml code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode yaml"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-label="1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
-<span id="annotated-cell-2-2"><a href="#annotated-cell-2-2" aria-label="2"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-label="2"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
 <span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-label="3"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
 <span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-label="4"></a><span class="fu">steps</span><span class="kw">:</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@v3</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@v3</span></span>
 <span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-label="6"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
 <span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-label="7"></a><span class="at">      </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_CLIENT_ID }}</span></span>
 <span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-label="8"></a><span class="at">      </span><span class="fu">tenant-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_TENANT_ID }}</span></span>
@@ -482,23 +509,27 @@
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-2" data-code-lines="5,6,7,8,9" data-code-annotation="1">使用 <a href="https://github.com/marketplace/actions/azure-login">azure/login</a> GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。</span>
+<span data-code-cell="annotated-cell-2" data-code-lines="2" data-code-annotation="1">設定 GitHub Actions Workflow 的權限，允許 Runner 要求 GitHub OIDC Provier 簽章過的 OIDC JWT Token。</span>
+</dd>
+<dt data-target-cell="annotated-cell-2" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-2" data-code-lines="5,6,7,8,9" data-code-annotation="2">使用 <a href="https://github.com/marketplace/actions/azure-login">azure/login</a> GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。</span>
 </dd>
 </dl>
-<p><br></p>
-<div class="callout callout-warning callout-titled callout-style-default">
+<p>你會發現上述設定資料都是固定的，主要是用來讓 GitHub Action 透過 OIDC 與 Azure 進行身份驗證，就沒有需定期 rotate secrets 的資安治理需求。</p>
+<div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>安全提醒</strong></p>
+<p><strong>Note</strong></p>
 </div>
 <div class="callout-content">
 <ul>
-<li>Federated Credential 的 Subject 必須符合 Repository、Branch 或 Environment 設定。</li>
-<li><code>id-token: write</code> 允許要求 OIDC Token，不等於授予 Azure 管理權限。</li>
-<li>Azure RBAC 應限制在必要 Scope。</li>
+<li>Azure Workload identity Federated Credential 的 Subject 必須符合對應的 GitHub Repository、Branch 或 Environment 設定。</li>
+<li>GitHub Action 的<code>id-token: write</code> 權限是允許GitHub Action Runner要求 OIDC Token，不等於授予 Azure 管理權限。</li>
+<li>Azure RBAC 應限制在必要 <strong><em>Scope</em></strong>。</li>
 </ul>
 </div>
 </div>
@@ -522,6 +553,24 @@
 <figure>
 <p><img data-src="./pics/Azure_webapp_set_GitHub_02.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
 </figure>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
+<p>註冊完你的 GitHub 帳號註冊信箱會收到 OAuth 授權通知，此為正常信件：</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Azure_webapp_register_OAuth_app_on_GitHub.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 </div>
 <ol start="3" type="1">
 <li>回歸在 Azure Portal 的 Web App Deployment Center 管理頁面，選擇要用來佈署的 GitHub Organization, Repository &amp; Branch:</li>
@@ -571,6 +620,7 @@
 <h2>使用 Azure Bicep 實現 Infrastructure Automation</h2>
 <p>Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code（IaC）Language。</p>
 <h3 id="核心組成">核心組成</h3>
+<p><a href="https://learn.microsoft.com/azure/azure-resource-manager/bicep/file">語法參考文件</a></p>
 <ul>
 <li>Parameters：依環境輸入設定。</li>
 <li>Resources：宣告要管理的 Azure Resources。</li>
@@ -578,24 +628,46 @@
 <li>Outputs：提供部署結果。</li>
 </ul>
 <h3 id="bicep-範例">Bicep 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bicep number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1"><a href="" aria-label="1"></a>param location string = resourceGroup().location</span>
-<span id="cb1-2"><a href="" aria-label="2"></a>param planName string = 'asp-modernization-demo'</span>
-<span id="cb1-3"><a href="" aria-label="3"></a></span>
-<span id="cb1-4"><a href="" aria-label="4"></a>resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
-<span id="cb1-5"><a href="" aria-label="5"></a>  name: planName</span>
-<span id="cb1-6"><a href="" aria-label="6"></a>  location: location</span>
-<span id="cb1-7"><a href="" aria-label="7"></a>  sku: {</span>
-<span id="cb1-8"><a href="" aria-label="8"></a>    name: 'B1'</span>
-<span id="cb1-9"><a href="" aria-label="9"></a>  }</span>
-<span id="cb1-10"><a href="" aria-label="10"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="教學重點">教學重點</h3>
-<ul>
-<li>Bicep 管理 Infrastructure；Application Deployment 是另一個步驟。</li>
-<li>Day 1 已介紹 Bicep 基礎，本日只展示自動化整合。</li>
-</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode numberSource bicep code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1" aria-label="1"></a>param location string = resourceGroup().location</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2" aria-label="2"></a>param planName string = 'asp-modernization-demo'</span>
+<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3" aria-label="3"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();" href="">3</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-label="4"></a>resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
+<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-label="5"></a>  name: planName</span>
+<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-label="6"></a>  location: location</span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-label="7"></a>  sku: {</span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-label="8"></a>    name: 'B1'</span>
+<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9" aria-label="9"></a>  }</span>
+<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10" aria-label="10"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Bicep 宣告參數 (Parameters) 以便依環境輸入設定。</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="2">Bicep 宣告參數 (Parameters) 也可指定為Constant Value。</span>
+</dd>
+<dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
+<dd>
+<span data-code-cell="annotated-cell-3" data-code-lines="4,5,6,7,8,9,10" data-code-annotation="3">Bicep 宣告可佈署之Azure 資源 (Resources) 並指定其屬性與設定。</span>
+</dd>
+</dl>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>AI Coding 工具比如 GitHub Copilot 操控 Bicep，有些第三方輔助Bicep開發的 Agent Skill 可參考<a href="https://johnlokerse.dev/2026/02/02/agent-skills-for-azure-bicep-with-github-copilot-from-manual-work-to-automated-workflows/" target="_blank">此篇文章</a>。</p>
+</div>
+</div>
+</div>
 </section>
-<section id="整合-azure-bicep-與-github-actions-進行基礎架構部署" class="slide level2 scrollable">
-<h2>整合 Azure Bicep 與 GitHub Actions 進行基礎架構部署</h2>
+<section id="整合-azure-bicep-與-github-actions-基礎架構部署" class="slide level2 scrollable">
+<h2>整合 Azure Bicep 與 GitHub Actions 基礎架構部署</h2>
 <h3 id="infrastructure-deployment-flow">Infrastructure Deployment Flow</h3>
 <ol type="1">
 <li>Checkout Repository。</li>
@@ -603,20 +675,56 @@
 <li>驗證 Bicep Template。</li>
 <li>執行 Azure Resource Manager Deployment。</li>
 <li>檢查 Deployment Outputs。</li>
-<li>部署 ASP.NET Core Application。</li>
+<li>前面步驟都成功後，才開始部署 ASP.NET Core Application Code。</li>
 </ol>
 <h3 id="azure-cli-範例">Azure CLI 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
-<span id="cb2-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-appmodernization-dev <span class="dt">\</span></span>
-<span id="cb2-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> infra/main.bicep <span class="dt">\</span></span>
-<span id="cb2-4"><a href="" aria-label="4"></a>  <span class="at">--parameters</span> environment=dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="建議-repository-structure">建議 Repository Structure</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb3-1"><a href="" aria-label="1"></a>.github/workflows/deploy.yml</span>
-<span id="cb3-2"><a href="" aria-label="2"></a>infra/main.bicep</span>
-<span id="cb3-3"><a href="" aria-label="3"></a>src/ModernizationApp/</span>
-<span id="cb3-4"><a href="" aria-label="4"></a>tests/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="教學提醒">教學提醒</h3>
-<p>本課程不安排獨立 Bicep Lab；由講師示範預先準備的 GitHub Actions Workflow。</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
+<span id="cb1-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-appmodernization-dev <span class="dt">\</span></span>
+<span id="cb1-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> infra/main.bicep <span class="dt">\</span></span>
+<span id="cb1-4"><a href="" aria-label="4"></a>  <span class="at">--parameters</span> environment=dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="建議的原始碼-repository-檔案目錄架構">建議的原始碼 Repository 檔案目錄架構</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="" aria-label="1"></a>.github/workflows/deploy.yml</span>
+<span id="cb2-2"><a href="" aria-label="2"></a>infra/main.bicep</span>
+<span id="cb2-3"><a href="" aria-label="3"></a>src/ModernizationApp/</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>tests/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><br></p>
+<h3 id="bicep-與-github-actions-整合">Bicep 與 GitHub Actions 整合</h3>
+<p>在 GitHub Actions Workflow 中，可以使用 Azure CLI 來部署 Bicep :</p>
+<p><a href="https://github.com/Azure-Samples/bicep-github-actions/blob/main/.github/workflows/bicep-whatif-deploy.yml" target="_blank">Azure-Samples範例 GitHub Action YAML 設定檔</a></p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>.github/workflows/bicep-whatif-deploy.yml</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename=".github/workflows/bicep-whatif-deploy.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">bicep-deploy</span><span class="kw">:</span></span>
+<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">'Bicep Deploy'</span></span>
+<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.ref == 'refs/heads/main' </span></span>
+<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">environment</span><span class="kw">:</span><span class="at"> production</span></span>
+<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">needs</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">bicep-whatif</span><span class="kw">]</span></span>
+<span id="cb3-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span></span>
+<span id="cb3-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb3-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">  # Checkout the repository to the GitHub Actions runner</span></span>
+<span id="cb3-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Checkout</span></span>
+<span id="cb3-11"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1</span><span class="co"> # v7.0.1</span></span>
+<span id="cb3-12"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">  # Authenticate to Az CLI using OIDC</span></span>
+<span id="cb3-14"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">'Az CLI login'</span></span>
+<span id="cb3-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906</span><span class="co"> # v3.1.0</span></span>
+<span id="cb3-16"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb3-17"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_CLIENT_ID }}</span></span>
+<span id="cb3-18"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">tenant-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_TENANT_ID }}</span></span>
+<span id="cb3-19"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">subscription-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_SUBSCRIPTION_ID }}</span></span>
+<span id="cb3-20"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">      </span></span>
+<span id="cb3-21"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">  # Deploy</span></span>
+<span id="cb3-22"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">"Bicep Deployment"</span></span>
+<span id="cb3-23"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> Azure/cli@9eb25b8360668fb0ecbafa808d40e2197b2f5f52</span><span class="co"> # v3.0.0</span></span>
+<span id="cb3-24"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="cb3-25"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">      inlineScript</span><span class="kw">: </span><span class="ch">|</span></span>
+<span id="cb3-26"><a href="" aria-hidden="true" tabindex="-1"></a>        az deployment sub create \</span>
+<span id="cb3-27"><a href="" aria-hidden="true" tabindex="-1"></a>          --name deploy-${{ github.run_id }} \</span>
+<span id="cb3-28"><a href="" aria-hidden="true" tabindex="-1"></a>          --template-file main.bicep \</span>
+<span id="cb3-29"><a href="" aria-hidden="true" tabindex="-1"></a>          --location $LOCATION </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="microsoft-entra-id-簡介" class="slide level2 scrollable">
 <h2>Microsoft Entra ID 簡介</h2>
@@ -630,16 +738,41 @@
 <li>Authentication：確認使用者身分。</li>
 <li>Authorization：判斷可存取的資源或操作。</li>
 </ul>
-<h3 id="本課程的身分驗證情境">本課程的身分驗證情境</h3>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>雲端應用的三種最主要身分驗證情境</strong></p>
+</div>
+<div class="callout-content">
 <ul>
-<li>使用者登入 ASP.NET Core Web App。</li>
+<li>應用系統的使用者登入 ASP.NET Core Web App。</li>
 <li>Web App 存取 Azure SQL Database 與 Key Vault。</li>
 <li>GitHub Actions 安全部署 Azure Resources。</li>
 </ul>
-<p>三種情境使用不同的 Identity 與 Token Flow，不應混為一談。</p>
+<p>三種情境使用不同的 Identity 與 Token Flow。</p>
+</div>
+</div>
+</div>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>還有</p>
+</div>
+</div>
+</div>
 </section>
-<section id="現代化身分驗證oauth-2.0-與-openid-connectoidc" class="slide level2 scrollable">
-<h2>現代化身分驗證：OAuth 2.0 與 OpenID Connect（OIDC）</h2>
+<section id="現代化身分驗證-oauth-2.0-與-openid-connectoidc" class="slide level2 scrollable">
+<h2>現代化身分驗證：<br>OAuth 2.0 與 OpenID Connect（OIDC）</h2>
+<p><br></p>
 <h3 id="oauth-2.0">OAuth 2.0</h3>
 <ul>
 <li>Authorization Framework，用於取得對 Protected Resources 的存取授權。</li>
@@ -660,11 +793,48 @@
 <li>Application 驗證 Authentication Response。</li>
 <li>建立 Application Session。</li>
 </ol>
-<h3 id="重點">重點</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Azure_User_OAuth_OIDC_compare.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Note</strong></p>
+</div>
+<div class="callout-content">
 <p>ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的資源。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="microsoft-entra-application-registration-與-api-permissions" class="slide level2 scrollable">
-<h2>Microsoft Entra Application Registration 與 API Permissions</h2>
+<h2>Microsoft Entra Application Registration 與<br>API Permissions</h2>
+<h3 id="application-registration-步驟">Application Registration 步驟</h3>
+<p><a href="https://learn.microsoft.com/graph/auth-register-app-v2" target="_blank">官方教學文件</a><br> 要使用 Microsoft Entra ID 進行應用程式身分驗證，必須先在 Microsoft Entra ID 管理入口完成 Application Registration:</p>
+<ol type="1">
+<li><p>登入 Microsoft Entra ID 管理入口，選擇「程式註冊」頁面點入後<br><span style="font-size:80%">(直接網址<a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank">https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade</a>)</span><br>，點選「New registration」: <img data-src="./pics/EntraID_register_app_01.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p></li>
+<li><p>填寫應用程式名稱與支援的帳戶類型。</p></li>
+<li><p>設定 Redirect URI（如 Web 平台的 <code>/signin-oidc</code>，此網址可App建立之後再更改)，然後按「Register」註冊：<br> <img data-src="./pics/EntraID_register_app_02.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>如需支援非微軟 Entra ID, Microsoft Account 的OAuth登入，需使用 <a href="https://learn.microsoft.com/azure/active-directory-b2c/overview" target="_blank">Azure Active Directory B2C</a>服務。</p>
+</div>
+</div>
+</div></li>
+<li><p>完成註冊後，記下 Application（Client）ID 與 Directory（Tenant）ID。 <img data-src="./pics/EntraID_register_app_03.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p></li>
+</ol>
 <h3 id="app-registration-常見設定">App Registration 常見設定</h3>
 <ul>
 <li>Application（Client）ID</li>
@@ -672,22 +842,38 @@
 <li>Supported Account Types</li>
 <li>Redirect URI</li>
 <li>API Permissions</li>
-<li>Authentication Platform</li>
 </ul>
-<h3 id="asp.net-core-web-application">ASP.NET Core Web Application</h3>
+<p>除了前兩項在 App registration 建立時就產生不可更改，其他設定可在之後依需求在 Entra ID 該應用程式的 <code>Manage / Authentication、API Permissions</code> 進行修改。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/EntraID_register_app_add_remove_callback_url.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<h3 id="asp.net-core-web-application-串接">ASP.NET Core Web Application 串接</h3>
 <ul>
 <li>選擇 Web Platform。</li>
 <li>設定適當的 Redirect URI，例如 <code>/signin-oidc</code>。</li>
 <li>在本機與 Azure App Service 使用對應的 HTTPS URL。</li>
 <li>依實際需求設定 API Permissions 與 Consent。</li>
 </ul>
-<h3 id="安全考量">安全考量</h3>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li>Redirect URI 必須與實際 Application Callback 相符。</li>
-<li>只要求必要的 Permissions。</li>
-<li>不要將 Client Secret 寫入 Source Code。</li>
-<li>Lab 所需 Tenant 與 App Registration Permissions 應預先確認。</li>
+<li>只 claim 必要的 Permissions。</li>
+<li>不要將 <code>Client Secret</code> hardcode 寫入專案原始碼。</li>
+<li>所需 Tenant 與 App Registration Permissions 在串接前應預先確認。</li>
 </ul>
+</div>
+</div>
+</div>
 </section>
 <section id="microsoft-authentication-librarymsal簡介" class="slide level2 scrollable">
 <h2>Microsoft Authentication Library（MSAL）簡介</h2>
@@ -706,7 +892,7 @@
 <li>ASP.NET Core Web App 可使用 Microsoft.Identity.Web 設定 OpenID Connect Sign-in。</li>
 </ul>
 <h3 id="與-managed-identity-的差異">與 Managed Identity 的差異</h3>
-<p>MSAL 與 Microsoft.Identity.Web 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。</p>
+<p>MSAL 與 <a href="https://github.com/AzureAD/microsoft-identity-web" target="_blank">Microsoft.Identity.Web</a> 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。</p>
 </section>
 <section id="在-asp.net-core-中整合-microsoft.identity.web" class="slide level2 scrollable">
 <h2>在 ASP.NET Core 中整合 Microsoft.Identity.Web</h2>
@@ -755,7 +941,7 @@
 <li>測試未登入與已登入的存取結果。</li>
 <li>確認 App Registration 的 Redirect URI 與部署 URL 相符。</li>
 </ul>
-<h3 id="教學提醒-1">教學提醒</h3>
+<h3 id="教學提醒">教學提醒</h3>
 <p>User Sign-in 與 Azure SQL Database Authentication 是兩個獨立的 Security Flows。</p>
 </section>
 <section id="azure-managed-identity-簡介" class="slide level2 scrollable">
@@ -1205,7 +1391,7 @@
 <span id="cb10-6"><a href="" aria-label="6"></a>    <span class="kw">new</span> <span class="fu">DefaultAzureCredential</span><span class="op">());</span></span>
 <span id="cb10-7"><a href="" aria-label="7"></a></span>
 <span id="cb10-8"><a href="" aria-label="8"></a>KeyVaultSecret secret <span class="op">=</span> await client<span class="op">.</span><span class="fu">GetSecretAsync</span><span class="op">(</span><span class="st">"DemoSetting"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="安全提醒-1">安全提醒</h3>
+<h3 id="安全提醒">安全提醒</h3>
 <ul>
 <li>Local Development 與 Azure Hosting 可能使用不同的 Credential Source。</li>
 <li>Managed Identity 仍需要正確的 Key Vault Authorization。</li>
@@ -1274,7 +1460,7 @@
 <li>Application 可執行必要的 SELECT 或 UPDATE。</li>
 <li>沒有權限時，Database 會拒絕存取。</li>
 </ul>
-<h3 id="教學提醒-2">教學提醒</h3>
+<h3 id="教學提醒-1">教學提醒</h3>
 <p>SQL Authentication Configuration 與 Network Connectivity 必須分別確認。</p>
 </section>
 <section id="在-asp.net-core-中整合-azure-key-vault" class="slide level2 scrollable">
