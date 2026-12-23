@@ -372,23 +372,23 @@
 <div class="code-with-filename-file">
 <pre><strong>.github/workflows/example-cicd.yml</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1" data-filename=".github/workflows/example-cicd.yml"><pre class="sourceCode numberSource yaml code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode yaml"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-label="1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Build ASP.NET Core</span></span>
-<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-label="2"></a><span class="fu">on</span><span class="kw">:</span></span>
-<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-label="3"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
-<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-label="4"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
-<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-label="5"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
-<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-label="6"></a><span class="fu">jobs</span><span class="kw">:</span></span>
-<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-label="7"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
-<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-label="8"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
-<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-label="9"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10" aria-label="10"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-1-11" class="code-annotation-target"><a href="#annotated-cell-1-11" aria-label="11"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-dotnet@v6</span></span>
-<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12" aria-label="12"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13" aria-label="13"></a><span class="at">          </span><span class="fu">dotnet-version</span><span class="kw">:</span><span class="at"> </span><span class="st">'10.0.x'</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();" href="">3</a><span id="annotated-cell-1-14" class="code-annotation-target"><a href="#annotated-cell-1-14" aria-label="14"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet restore</span></span>
-<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15" aria-label="15"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet build --configuration Release --no-restore</span></span>
-<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16" aria-label="16"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet test --configuration Release --no-build</span></span>
-<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17" aria-label="17"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet publish --configuration Release --output ./publish</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-1" data-filename=".github/workflows/example-cicd.yml"><pre class="sourceCode yaml code-annotation-code code-with-copy code-annotated"><code class="sourceCode yaml"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> Build ASP.NET Core</span></span>
+<span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span></span>
+<span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">workflow_dispatch</span><span class="kw">:</span></span>
+<span id="annotated-cell-1-4"><a href="#annotated-cell-1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">push</span><span class="kw">:</span></span>
+<span id="annotated-cell-1-5"><a href="#annotated-cell-1-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">branches</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span>
+<span id="annotated-cell-1-6"><a href="#annotated-cell-1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="annotated-cell-1-7"><a href="#annotated-cell-1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="annotated-cell-1-8"><a href="#annotated-cell-1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="annotated-cell-1-9"><a href="#annotated-cell-1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-1-10" class="code-annotation-target"><a href="#annotated-cell-1-10" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v7</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-1-11" class="code-annotation-target"><a href="#annotated-cell-1-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/setup-dotnet@v6</span></span>
+<span id="annotated-cell-1-12"><a href="#annotated-cell-1-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="annotated-cell-1-13"><a href="#annotated-cell-1-13" aria-hidden="true" tabindex="-1"></a><span class="at">          </span><span class="fu">dotnet-version</span><span class="kw">:</span><span class="at"> </span><span class="st">'10.0.x'</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="3" onclick="event.preventDefault();" href="">3</a><span id="annotated-cell-1-14" class="code-annotation-target"><a href="#annotated-cell-1-14" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet restore</span></span>
+<span id="annotated-cell-1-15"><a href="#annotated-cell-1-15" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet build --configuration Release --no-restore</span></span>
+<span id="annotated-cell-1-16"><a href="#annotated-cell-1-16" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet test --configuration Release --no-build</span></span>
+<span id="annotated-cell-1-17"><a href="#annotated-cell-1-17" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> dotnet publish --configuration Release --output ./publish</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-1" data-target-annotation="1">1</dt>
@@ -496,15 +496,15 @@
 <div class="code-with-filename-file">
 <pre><strong>.github/workflows/example-cicd.yml</strong></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2" data-filename=".github/workflows/example-cicd.yml"><pre class="sourceCode numberSource yaml code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode yaml"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-label="1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-label="2"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
-<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-label="3"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
-<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-label="4"></a><span class="fu">steps</span><span class="kw">:</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-label="5"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@v3</span></span>
-<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-label="6"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
-<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-label="7"></a><span class="at">      </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_CLIENT_ID }}</span></span>
-<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-label="8"></a><span class="at">      </span><span class="fu">tenant-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_TENANT_ID }}</span></span>
-<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-label="9"></a><span class="at">      </span><span class="fu">subscription-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_SUBSCRIPTION_ID }}</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-2" data-filename=".github/workflows/example-cicd.yml"><pre class="sourceCode yaml code-annotation-code code-with-copy code-annotated"><code class="sourceCode yaml"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">permissions</span><span class="kw">:</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id-token</span><span class="kw">:</span><span class="at"> write</span></span>
+<span id="annotated-cell-2-3"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">contents</span><span class="kw">:</span><span class="at"> read</span></span>
+<span id="annotated-cell-2-4"><a href="#annotated-cell-2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">steps</span><span class="kw">:</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-2-5" class="code-annotation-target"><a href="#annotated-cell-2-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> azure/login@v3</span></span>
+<span id="annotated-cell-2-6"><a href="#annotated-cell-2-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">with</span><span class="kw">:</span></span>
+<span id="annotated-cell-2-7"><a href="#annotated-cell-2-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">client-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_CLIENT_ID }}</span></span>
+<span id="annotated-cell-2-8"><a href="#annotated-cell-2-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">tenant-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_TENANT_ID }}</span></span>
+<span id="annotated-cell-2-9"><a href="#annotated-cell-2-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">subscription-id</span><span class="kw">:</span><span class="at"> ${{ secrets.AZURE_SUBSCRIPTION_ID }}</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-2" data-target-annotation="1">1</dt>
@@ -627,29 +627,30 @@
 <li>Modules：重複使用 Infrastructure Definitions。</li>
 <li>Outputs：提供部署結果。</li>
 </ul>
-<h3 id="bicep-範例">Bicep 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode numberSource bicep code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode"><a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1" aria-label="1"></a>param location string = resourceGroup().location</span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2" aria-label="2"></a>param planName string = 'asp-modernization-demo'</span>
-<span id="annotated-cell-3-3"><a href="#annotated-cell-3-3" aria-label="3"></a></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();" href="">3</a><span id="annotated-cell-3-4" class="code-annotation-target"><a href="#annotated-cell-3-4" aria-label="4"></a>resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
-<span id="annotated-cell-3-5"><a href="#annotated-cell-3-5" aria-label="5"></a>  name: planName</span>
-<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-label="6"></a>  location: location</span>
-<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-label="7"></a>  sku: {</span>
-<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-label="8"></a>    name: 'B1'</span>
-<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9" aria-label="9"></a>  }</span>
-<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10" aria-label="10"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="bicep-範例程式碼">Bicep 範例程式碼</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode numberSource bicep code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-label="1"></a># example Bicep code snippet</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-3-2" class="code-annotation-target"><a href="#annotated-cell-3-2" aria-label="2"></a>param location string = resourceGroup().location</span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="2" onclick="event.preventDefault();" href="">2</a><span id="annotated-cell-3-3" class="code-annotation-target"><a href="#annotated-cell-3-3" aria-label="3"></a>param planName string = 'asp-modernization-demo'</span>
+<span id="annotated-cell-3-4"><a href="#annotated-cell-3-4" aria-label="4"></a></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="3" onclick="event.preventDefault();" href="">3</a><span id="annotated-cell-3-5" class="code-annotation-target"><a href="#annotated-cell-3-5" aria-label="5"></a>resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {</span>
+<span id="annotated-cell-3-6"><a href="#annotated-cell-3-6" aria-label="6"></a>  name: planName</span>
+<span id="annotated-cell-3-7"><a href="#annotated-cell-3-7" aria-label="7"></a>  location: location</span>
+<span id="annotated-cell-3-8"><a href="#annotated-cell-3-8" aria-label="8"></a>  sku: {</span>
+<span id="annotated-cell-3-9"><a href="#annotated-cell-3-9" aria-label="9"></a>    name: 'B1'</span>
+<span id="annotated-cell-3-10"><a href="#annotated-cell-3-10" aria-label="10"></a>  }</span>
+<span id="annotated-cell-3-11"><a href="#annotated-cell-3-11" aria-label="11"></a>}</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">Bicep 宣告參數 (Parameters) 以便依環境輸入設定。</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="1">Bicep 宣告參數 (Parameters) 以便依環境輸入設定。</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="2" data-code-annotation="2">Bicep 宣告參數 (Parameters) 也可指定為Constant Value。</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="3" data-code-annotation="2">Bicep 宣告參數 (Parameters) 也可指定為Constant Value。</span>
 </dd>
 <dt data-target-cell="annotated-cell-3" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="4,5,6,7,8,9,10" data-code-annotation="3">Bicep 宣告可佈署之Azure 資源 (Resources) 並指定其屬性與設定。</span>
+<span data-code-cell="annotated-cell-3" data-code-lines="5,6,7,8,9,10,11" data-code-annotation="3">Bicep 宣告可佈署之Azure 資源 (Resources) 並指定其屬性與設定。</span>
 </dd>
 </dl>
 <div class="callout callout-tip callout-titled callout-style-default">
@@ -678,15 +679,15 @@
 <li>前面步驟都成功後，才開始部署 ASP.NET Core Application Code。</li>
 </ol>
 <h3 id="azure-cli-範例">Azure CLI 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="" aria-label="1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
-<span id="cb1-2"><a href="" aria-label="2"></a>  <span class="at">--resource-group</span> rg-appmodernization-dev <span class="dt">\</span></span>
-<span id="cb1-3"><a href="" aria-label="3"></a>  <span class="at">--template-file</span> infra/main.bicep <span class="dt">\</span></span>
-<span id="cb1-4"><a href="" aria-label="4"></a>  <span class="at">--parameters</span> environment=dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">az</span> deployment group create <span class="dt">\</span></span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">--resource-group</span> rg-appmodernization-dev <span class="dt">\</span></span>
+<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">--template-file</span> infra/main.bicep <span class="dt">\</span></span>
+<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">--parameters</span> environment=dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="建議的原始碼-repository-檔案目錄架構">建議的原始碼 Repository 檔案目錄架構</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb2-1"><a href="" aria-label="1"></a>.github/workflows/deploy.yml</span>
-<span id="cb2-2"><a href="" aria-label="2"></a>infra/main.bicep</span>
-<span id="cb2-3"><a href="" aria-label="3"></a>src/ModernizationApp/</span>
-<span id="cb2-4"><a href="" aria-label="4"></a>tests/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text"><code>.github/workflows/deploy.yml
+infra/main.bicep
+src/ModernizationApp/
+tests/</code></pre>
 <p><br></p>
 <h3 id="bicep-與-github-actions-整合">Bicep 與 GitHub Actions 整合</h3>
 <p>在 GitHub Actions Workflow 中，可以使用 Azure CLI 來部署 Bicep :</p>
@@ -752,20 +753,7 @@
 <li>Web App 存取 Azure SQL Database 與 Key Vault。</li>
 <li>GitHub Actions 安全部署 Azure Resources。</li>
 </ul>
-<p>三種情境使用不同的 Identity 與 Token Flow。</p>
-</div>
-</div>
-</div>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Tip</strong></p>
-</div>
-<div class="callout-content">
-<p>還有</p>
+<p>三種情境各自使用不同的 Identity 與 Token Flow。</p>
 </div>
 </div>
 </div>
@@ -819,7 +807,7 @@
 <ol type="1">
 <li><p>登入 Microsoft Entra ID 管理入口，選擇「程式註冊」頁面點入後<br><span style="font-size:80%">(直接網址<a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank">https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade</a>)</span><br>，點選「New registration」: <img data-src="./pics/EntraID_register_app_01.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p></li>
 <li><p>填寫應用程式名稱與支援的帳戶類型。</p></li>
-<li><p>設定 Redirect URI（如 Web 平台的 <code>/signin-oidc</code>，此網址可App建立之後再更改)，然後按「Register」註冊：<br> <img data-src="./pics/EntraID_register_app_02.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+<li><p>設定 Redirect URI (此網址可App建立之後再更改)，然後按「Register」註冊：<br> <img data-src="./pics/EntraID_register_app_02.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -843,7 +831,7 @@
 <li>Redirect URI</li>
 <li>API Permissions</li>
 </ul>
-<p>除了前兩項在 App registration 建立時就產生不可更改，其他設定可在之後依需求在 Entra ID 該應用程式的 <code>Manage / Authentication、API Permissions</code> 進行修改。</p>
+<p>除了前兩項在 App registration 建立時就產生不可更改，其他設定可在之後依需求在 Entra ID 該應用程式的 <code>Manage / Authentication、API Permissions</code> 修改。</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img data-src="./pics/EntraID_register_app_add_remove_callback_url.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
@@ -877,7 +865,25 @@
 </section>
 <section id="microsoft-authentication-librarymsal簡介" class="slide level2 scrollable">
 <h2>Microsoft Authentication Library（MSAL）簡介</h2>
-<p>MSAL 協助應用程式從 Microsoft Identity Platform 取得及快取 Tokens。</p>
+<p><br> <a href="https://learn.microsoft.com/entra/msal/" target="_blank">官方教學文件</a><br> MSAL 協助使用各種不同開發框架開發的應用程式，提供一個完整的方法從 <a href="https://learn.microsoft.com/entra/identity-platform/v2-overview" target="_blank">Microsoft Identity Platform</a> 取得及快取 Auth Tokens。</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/MS_identity_plateform_MSAL.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
+<div class="callout callout-warning callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Warning</strong></p>
+</div>
+<div class="callout-content">
+<p>MSAL 之前的版本是 ADAL（Azure Active Directory Authentication Library），主要用於取得 Azure AD 的存取權杖，但功能較為有限，且不支援多種平台與現代身份驗證流程，建議<a href="https://learn.microsoft.com/entra/identity-platform/msal-migration">migrate 到 MSAL</a>。</p>
+</div>
+</div>
+</div>
 <h3 id="msal-的主要用途">MSAL 的主要用途</h3>
 <ul>
 <li>Token Acquisition</li>
@@ -885,41 +891,108 @@
 <li>User / Application Authentication Scenarios</li>
 <li>Protected API Access</li>
 </ul>
-<h3 id="msal-與-microsoft.identity.web">MSAL 與 Microsoft.Identity.Web</h3>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>Azure AI 服務如 Microsoft Foundry, AI Search SDK 底層會使用 MSAL 來取得 Microsoft Identity Platform 的 Auth Tokens 進行認證。</p>
+</div>
+</div>
+</div>
+<h3 id="msal-與-microsoft.identity.web-的差別">MSAL 與 Microsoft.Identity.Web 的差別</h3>
 <ul>
-<li>MSAL：提供 Token Acquisition Library。</li>
-<li>Microsoft.Identity.Web：簡化 ASP.NET Core 與 Microsoft Entra ID 的整合。</li>
+<li>MSAL：提供 Token Acquisition Library，有 .NET, Java, Python, Go, Node.js, React, Angular, Android, iOS and MacOS的多種開發框架/平台版本。</li>
+<li><a href="https://github.com/AzureAD/microsoft-identity-web" target="_blank">Microsoft.Identity.Web</a>：只有 .NET 版本，用來簡化 ASP.NET Core 與 Microsoft Entra ID 的整合。</li>
 <li>ASP.NET Core Web App 可使用 Microsoft.Identity.Web 設定 OpenID Connect Sign-in。</li>
 </ul>
-<h3 id="與-managed-identity-的差異">與 Managed Identity 的差異</h3>
-<p>MSAL 與 <a href="https://github.com/AzureAD/microsoft-identity-web" target="_blank">Microsoft.Identity.Web</a> 著重應用程式身分驗證整合及 Token Handling；Managed Identity 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。</p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Important</strong></p>
+</div>
+<div class="callout-content">
+<p>概念上 MSAL 是用來協助應用程式取得及管理 Microsoft Identity Platform 的 Auth Tokens，而 <code>Microsoft.Identity.Web</code> 則是針對 ASP.NET Core 的整合封裝，簡化了 MSAL 的使用。</p>
+<pre class="text"><code>Your ASP.NET Core Application
+          |
+          v
+  Microsoft.Identity.Web
+          |
+          v
+  Microsoft.Identity.Client
+        (MSAL.NET)
+          |
+          v
+    Microsoft Entra ID</code></pre>
+</div>
+</div>
+</div>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Package</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://www.nuget.org/packages/Microsoft.Identity.Client" target="_blank">Microsoft.Identity.Client</a></td>
+<td>MSAL.NET itself. Acquires and manages access tokens from Microsoft Entra ID.</td>
+</tr>
+<tr class="even">
+<td><a href="https://www.nuget.org/packages/Microsoft.Identity.Web" target="_blank">Microsoft.Identity.Web</a></td>
+<td>Higher-level authentication integration for ASP.NET Core web applications and Web APIs.</td>
+</tr>
+<tr class="odd">
+<td><a href="https://www.nuget.org/packages/Microsoft.Identity.Web.UI" target="_blank">Microsoft.Identity.Web.UI</a></td>
+<td>Provides built-in sign-in and sign-out UI components for ASP.NET Core.</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<h3 id="與-azure-managed-identity-的差異">與 Azure <strong><code>Managed Identity</code></strong> 的差異</h3>
+<p><code>MSAL</code> 與 <code>Microsoft.Identity.Web</code> 著重應用程式身分驗證整合及 Token Handling；<code>Managed Identity</code> 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。</p>
 </section>
 <section id="在-asp.net-core-中整合-microsoft.identity.web" class="slide level2 scrollable">
 <h2>在 ASP.NET Core 中整合 Microsoft.Identity.Web</h2>
 <h3 id="nuget-packages">NuGet Packages</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="" aria-label="1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web</span>
-<span id="cb4-2"><a href="" aria-label="2"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web.UI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web</span>
+<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web.UI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="application-configuration">Application Configuration</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource json number-lines code-with-copy"><code class="sourceCode json"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">{</span></span>
-<span id="cb5-2"><a href="" aria-label="2"></a>  <span class="dt">"AzureAd"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="cb5-3"><a href="" aria-label="3"></a>    <span class="dt">"Instance"</span><span class="fu">:</span> <span class="st">"https://login.microsoftonline.com/"</span><span class="fu">,</span></span>
-<span id="cb5-4"><a href="" aria-label="4"></a>    <span class="dt">"TenantId"</span><span class="fu">:</span> <span class="st">"&lt;tenant-id&gt;"</span><span class="fu">,</span></span>
-<span id="cb5-5"><a href="" aria-label="5"></a>    <span class="dt">"ClientId"</span><span class="fu">:</span> <span class="st">"&lt;client-id&gt;"</span><span class="fu">,</span></span>
-<span id="cb5-6"><a href="" aria-label="6"></a>    <span class="dt">"CallbackPath"</span><span class="fu">:</span> <span class="st">"/signin-oidc"</span></span>
-<span id="cb5-7"><a href="" aria-label="7"></a>  <span class="fu">}</span></span>
-<span id="cb5-8"><a href="" aria-label="8"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-8"><pre class="sourceCode numberSource json code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode json"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-label="1"></a><span class="fu">{</span></span>
+<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2" aria-label="2"></a>  <span class="dt">"AzureAd"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-label="3"></a>    <span class="dt">"Instance"</span><span class="fu">:</span> <span class="st">"https://login.microsoftonline.com/"</span><span class="fu">,</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4" aria-label="4"></a>    <span class="dt">"TenantId"</span><span class="fu">:</span> <span class="st">"&lt;tenant-id&gt;"</span><span class="fu">,</span></span>
+<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5" aria-label="5"></a>    <span class="dt">"ClientId"</span><span class="fu">:</span> <span class="st">"&lt;client-id&gt;"</span><span class="fu">,</span></span>
+<span id="annotated-cell-8-6"><a href="#annotated-cell-8-6" aria-label="6"></a>    <span class="dt">"CallbackPath"</span><span class="fu">:</span> <span class="st">"/signin-oidc"</span></span>
+<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7" aria-label="7"></a>  <span class="fu">}</span></span>
+<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8" aria-label="8"></a><span class="fu">}</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<dl class="code-annotation-container-grid">
+<dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
+<dd>
+<span data-code-cell="annotated-cell-8" data-code-lines="4,5" data-code-annotation="1"><code>&lt;tenant-id&gt;</code> 與 <code>&lt;client-id&gt;</code> 分別對應到 Entra ID App Registration 的 Directory (Tenant) ID 與 Application (Client) ID。</span>
+</dd>
+</dl>
 <h3 id="asp.net-core-middleware">ASP.NET Core Middleware</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb6-1"><a href="" aria-label="1"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthentication</span><span class="op">(</span></span>
-<span id="cb6-2"><a href="" aria-label="2"></a>    OpenIdConnectDefaults<span class="op">.</span><span class="fu">AuthenticationScheme</span><span class="op">)</span></span>
-<span id="cb6-3"><a href="" aria-label="3"></a>    <span class="op">.</span><span class="fu">AddMicrosoftIdentityWebApp</span><span class="op">(</span>builder<span class="op">.</span><span class="fu">Configuration</span><span class="op">.</span><span class="fu">GetSection</span><span class="op">(</span><span class="st">"AzureAd"</span><span class="op">));</span></span>
-<span id="cb6-4"><a href="" aria-label="4"></a></span>
-<span id="cb6-5"><a href="" aria-label="5"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthorization</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cs code-with-copy"><code class="sourceCode cs"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthentication</span><span class="op">(</span></span>
+<span id="cb6-2"><a href="" aria-hidden="true" tabindex="-1"></a>    OpenIdConnectDefaults<span class="op">.</span><span class="fu">AuthenticationScheme</span><span class="op">)</span></span>
+<span id="cb6-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="op">.</span><span class="fu">AddMicrosoftIdentityWebApp</span><span class="op">(</span>builder<span class="op">.</span><span class="fu">Configuration</span><span class="op">.</span><span class="fu">GetSection</span><span class="op">(</span><span class="st">"AzureAd"</span><span class="op">));</span></span>
+<span id="cb6-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="" aria-hidden="true" tabindex="-1"></a>builder<span class="op">.</span><span class="fu">Services</span><span class="op">.</span><span class="fu">AddAuthorization</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>需要引用 <code>Microsoft.AspNetCore.Authentication.OpenIdConnect</code> 與 <code>Microsoft.Identity.Web</code>；並在 Middleware Pipeline 中啟用 Authentication 與 Authorization。</p>
 </section>
-<section id="實作-microsoft-entra-id-使用者身分驗證user-authentication" class="slide level2 scrollable">
-<h2>實作 Microsoft Entra ID 使用者身分驗證（User Authentication）</h2>
-<h3 id="asp.net-core-configuration">ASP.NET Core Configuration</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb7-1"><a href="" aria-label="1"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">AspNetCore</span><span class="op">.</span><span class="fu">Authentication</span><span class="op">.</span><span class="fu">OpenIdConnect</span><span class="op">;</span></span>
+<section id="用-microsoft.identity.web-實作-microsoft-entra-id-使用者身分驗證" class="slide level2 scrollable">
+<h2>用 Microsoft.Identity.Web 實作<br>Microsoft Entra ID 使用者身分驗證</h2>
+<p><br></p>
+<h3 id="asp.net-core-configuration-程式碼通常在-program.cs-中">ASP.NET Core Configuration 程式碼(通常在 Program.cs 中)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" data-code-line-numbers="1,2,5-7,13,14"><pre class="sourceCode numberSource cs number-lines code-with-copy"><code class="sourceCode cs"><span id="cb7-1"><a href="" aria-label="1"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">AspNetCore</span><span class="op">.</span><span class="fu">Authentication</span><span class="op">.</span><span class="fu">OpenIdConnect</span><span class="op">;</span></span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="kw">using</span> Microsoft<span class="op">.</span><span class="fu">Identity</span><span class="op">.</span><span class="fu">Web</span><span class="op">;</span></span>
 <span id="cb7-3"><a href="" aria-label="3"></a></span>
 <span id="cb7-4"><a href="" aria-label="4"></a><span class="dt">var</span> builder <span class="op">=</span> WebApplication<span class="op">.</span><span class="fu">CreateBuilder</span><span class="op">(</span>args<span class="op">);</span></span>
@@ -935,18 +1008,12 @@
 <span id="cb7-14"><a href="" aria-label="14"></a>app<span class="op">.</span><span class="fu">UseAuthorization</span><span class="op">();</span></span>
 <span id="cb7-15"><a href="" aria-label="15"></a>app<span class="op">.</span><span class="fu">MapRazorPages</span><span class="op">();</span></span>
 <span id="cb7-16"><a href="" aria-label="16"></a>app<span class="op">.</span><span class="fu">Run</span><span class="op">();</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="保護頁面">保護頁面</h3>
-<ul>
-<li>在需要登入的 Razor Page 使用 <code>[Authorize]</code>。</li>
-<li>測試未登入與已登入的存取結果。</li>
-<li>確認 App Registration 的 Redirect URI 與部署 URL 相符。</li>
-</ul>
-<h3 id="教學提醒">教學提醒</h3>
-<p>User Sign-in 與 Azure SQL Database Authentication 是兩個獨立的 Security Flows。</p>
+<p><a href="https://learn.microsoft.com/entra/identity-platform/quickstart-web-app-sign-in?tabs=asp-dot-net-core-workforce%2Casp-dot-net-core-external&amp;pivots=workforce" target="_blank">完整範例教學</a></p>
 </section>
 <section id="azure-managed-identity-簡介" class="slide level2 scrollable">
 <h2>Azure Managed Identity 簡介</h2>
-<p>Managed Identity 讓 Azure-hosted Workloads 使用 Microsoft Entra Identity 存取支援的 Azure Services，而不需要自行管理長期有效的 Credentials。</p>
+<p><br></p>
+<p><a href="https://learn.microsoft.com/entra/identity/managed-identities-azure-resources/overview" target="_blank">Managed Identity</a> 讓 Azure-hosted Workloads 使用 Microsoft Entra Identity 存取支援的 Azure Services，而不需要自行管理長期有效的 Credentials。</p>
 <h3 id="主要用途">主要用途</h3>
 <ul>
 <li>App Service → Azure SQL Database</li>
@@ -960,11 +1027,26 @@
 <li>Application 使用 Azure Identity Library 或支援的 Client Library 取得 Token。</li>
 <li>目標服務驗證 Identity 與 Permissions。</li>
 </ol>
-<h3 id="重要觀念">重要觀念</h3>
-<p>Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，仍需要完成 Authorization Configuration。</p>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>重要觀念</strong></p>
+</div>
+<div class="callout-content">
+<ul>
+<li>Managed Identity 是由 Azure 自動管理其認證的特殊 <a href="https://learn.microsoft.com/entra/identity-platform/app-objects-and-service-principals?tabs=browser#service-principal-object" target="_blank">Entra ID Service Principal</a>。</li>
+<li>Managed Identity 不會自動授予 Azure SQL 或 Key Vault 的存取權限，仍需要完成 Authorization Configuration。</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 <section id="system-assigned-與-user-assigned-managed-identity-比較" class="slide level2 scrollable">
-<h2>System-Assigned 與 User-Assigned Managed Identity 比較</h2>
+<h2>System-Assigned 與 User-Assigned<br>Managed Identity 比較</h2>
+<p><br></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -996,6 +1078,7 @@
 </tr>
 </tbody>
 </table>
+<p><br></p>
 <h3 id="選擇考量">選擇考量</h3>
 <ul>
 <li>是否需要跨 Resources 共用 Identity？</li>
@@ -1016,10 +1099,11 @@
 <p><strong>核心觀念</strong></p>
 </div>
 <div class="callout-content">
-<p>Entra ID Application 定義應用程式；Service Principal 是應用程式在特定 Tenant 中的身分；Managed Identity 是由 Azure 管理認證的特殊 Service Principal。</p>
+<p><code>Entra ID Application</code> 定義應用程式；<br> <code>Service Principal</code> 是應用程式在特定 Tenant 中的身分；<br> <code>Managed Identity</code> 是由 Azure 管理認證的特殊 Service Principal。<br></p>
 </div>
 </div>
 </div>
+<p><br></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -1136,6 +1220,7 @@
 </table>
 <p><br></p>
 <h3 id="managed-identity-類型比較">Managed Identity 類型比較</h3>
+<p><br></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1288,10 +1373,16 @@
 <li><a href="https://learn.microsoft.com/en-us/azure/devops/integrate/get-started/authentication/service-principal-managed-identity?view=azure-devops">Microsoft Learn：Service Principals and Managed Identities in Azure DevOps</a></li>
 </ul>
 </section>
-<section id="實作-azure-sql-passwordless-authentication" class="slide level2 scrollable">
-<h2>實作 Azure SQL Passwordless Authentication</h2>
+<section id="針對-azure-sql-db-使用-passwordless-authentication" class="slide level2 scrollable">
+<h2>針對 Azure SQL DB 使用 Passwordless Authentication</h2>
+<p><br></p>
+<p><a href="https://learn.microsoft.com/azure/azure-sql/database/azure-sql-passwordless-migration">完整範例教學</a></p>
 <h3 id="目標架構">目標架構</h3>
-<p>ASP.NET Core App Service → Managed Identity → Azure SQL Database</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="./pics/Azure_SQL_DB_paswordless_access.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
+</figure>
+</div>
 <h3 id="設定重點">設定重點</h3>
 <ol type="1">
 <li>在 App Service 啟用 System-Assigned Managed Identity。</li>
@@ -1309,10 +1400,11 @@
 <span id="cb9-2"><a href="" aria-label="2"></a>Database=&lt;database&gt;;</span>
 <span id="cb9-3"><a href="" aria-label="3"></a>Authentication=Active Directory Managed Identity;</span>
 <span id="cb9-4"><a href="" aria-label="4"></a>Encrypt=True;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>此範例以支援該 Authentication Mode 的 Microsoft.Data.SqlClient 為前提；實際 Permissions 應依應用程式操作需求調整。</p>
+<p>此範例以支援該 Authentication Mode 的 <a href="https://www.nuget.org/packages/Microsoft.Data.SqlClient" target="_blank">Microsoft.Data.SqlClient</a> 套件為存取 Azure SQL DB 的方法，如果使用其他 SQL Client，請確認其支援 Microsoft Entra Authentication。</p>
 </section>
-<section id="msalmanaged-identity-與-github-oidc-身分驗證流程比較" class="slide level2 scrollable">
-<h2>MSAL、Managed Identity 與 GitHub OIDC 身分驗證流程比較</h2>
+<section id="msalmanaged-identity-github-oidc-登入比較" class="slide level2 scrollable">
+<h2>MSAL、Managed Identity &amp; GitHub OIDC 登入比較</h2>
+<p><br></p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -1344,18 +1436,28 @@
 </tr>
 </tbody>
 </table>
-<h3 id="三個常見誤解">三個常見誤解</h3>
+<p><br></p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>三個常見誤解</strong></p>
+</div>
+<div class="callout-content">
 <ul>
 <li>使用者已登入，不代表 App Service 自動取得 Azure SQL 權限。</li>
 <li>啟用 Managed Identity，不代表所有 Azure Services 都允許存取。</li>
 <li>GitHub OIDC Token 不等於應用程式使用者的 ID Token。</li>
 </ul>
-<h3 id="安全設計原則">安全設計原則</h3>
-<p>每一條 Trust Boundary 都需要獨立驗證 Identity、Authorization 與 Token Audience。</p>
+</div>
+</div>
+</div>
 </section>
 <section id="azure-key-vault-簡介" class="slide level2 scrollable">
 <h2>Azure Key Vault 簡介</h2>
-<p>Azure Key Vault 用於集中管理機密資料與密碼學資產。</p>
+<p>Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。</p>
 <h3 id="主要類型">主要類型</h3>
 <ul>
 <li>Secrets：例如 API Keys、外部服務 Credentials。</li>
@@ -1369,8 +1471,6 @@
 <li>啟用 Logging 與必要的 Network Restrictions。</li>
 <li>不將 Secrets 直接提交到 Git Repository。</li>
 </ul>
-<h3 id="課程情境-1">課程情境</h3>
-<p>ASP.NET Core Application 使用 Managed Identity 讀取 Key Vault 中的示範 Secret。</p>
 </section>
 <section id="使用-managed-identity-存取-azure-key-vault" class="slide level2 scrollable">
 <h2>使用 Managed Identity 存取 Azure Key Vault</h2>
@@ -1383,7 +1483,7 @@
 <li>驗證成功與拒絕存取的情境。</li>
 </ol>
 <h3 id="c-範例">C# 範例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource csharp number-lines code-with-copy"><code class="sourceCode cs"><span id="cb10-1"><a href="" aria-label="1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Identity</span><span class="op">;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource cs number-lines code-with-copy"><code class="sourceCode cs"><span id="cb10-1"><a href="" aria-label="1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Identity</span><span class="op">;</span></span>
 <span id="cb10-2"><a href="" aria-label="2"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Security</span><span class="op">.</span><span class="fu">KeyVault</span><span class="op">.</span><span class="fu">Secrets</span><span class="op">;</span></span>
 <span id="cb10-3"><a href="" aria-label="3"></a></span>
 <span id="cb10-4"><a href="" aria-label="4"></a><span class="dt">var</span> client <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClient</span><span class="op">(</span></span>
@@ -1391,12 +1491,23 @@
 <span id="cb10-6"><a href="" aria-label="6"></a>    <span class="kw">new</span> <span class="fu">DefaultAzureCredential</span><span class="op">());</span></span>
 <span id="cb10-7"><a href="" aria-label="7"></a></span>
 <span id="cb10-8"><a href="" aria-label="8"></a>KeyVaultSecret secret <span class="op">=</span> await client<span class="op">.</span><span class="fu">GetSecretAsync</span><span class="op">(</span><span class="st">"DemoSetting"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="安全提醒">安全提醒</h3>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Best Practices</strong></p>
+</div>
+<div class="callout-content">
 <ul>
-<li>Local Development 與 Azure Hosting 可能使用不同的 Credential Source。</li>
+<li>Local Development 與 Azure Hosting 可使用不同的 Credential Source。</li>
 <li>Managed Identity 仍需要正確的 Key Vault Authorization。</li>
 <li>不要將 Secret Value 寫入 Application Logs。</li>
 </ul>
+</div>
+</div>
+</div>
 </section>
 <section id="lab-3安全應用程式架構與實作目標" class="slide level2 scrollable">
 <h2>Lab 3：安全應用程式架構與實作目標</h2>
@@ -1460,7 +1571,7 @@
 <li>Application 可執行必要的 SELECT 或 UPDATE。</li>
 <li>沒有權限時，Database 會拒絕存取。</li>
 </ul>
-<h3 id="教學提醒-1">教學提醒</h3>
+<h3 id="教學提醒">教學提醒</h3>
 <p>SQL Authentication Configuration 與 Network Connectivity 必須分別確認。</p>
 </section>
 <section id="在-asp.net-core-中整合-azure-key-vault" class="slide level2 scrollable">
