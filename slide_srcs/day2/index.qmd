@@ -717,10 +717,13 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - 已部署的 ASP.NET Core Application
 - Azure Database Migration Service 實例(<br/>使用的 Azure Subscription 需有啟用 [`Microsoft.AzureArcData` provider 的權限](https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource)方可建立)
 - 所需的網路連線與權限
-
-安裝 LocalDB, SSMS 以便管理本地 SQL Server 與進行資料庫移轉。
+- 安裝 LocalDB 以便在本地使用範例資料庫
+   ![](./pics/VS_Installer_SQLServerLocalDB.png){height="100%" fig-align="center"}
+- 安裝 SQL Server Migration Assistant (SSMA) 以便協助資料庫移轉，確定 Migration 功能組件有安裝：
+   ![](./pics/SSMS_Install_Hybrid-and-Migration.png){height="100%" fig-align="center"}
 
 [範例資料庫下載](https://github.com/Azure-Samples/modernize-bootcamp/blob/main/data/eshop.bacpac){target="_blank"}
+
 
 ### Lab Objectives
 
@@ -731,16 +734,6 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 5. Validate Migrated Database。
 6. Prepare Application Integration。
 
-### Prerequisites
-
-- Azure Subscription
-- Source SQL Server Database
-- SQL Server Connection Credentials
-- Target Azure SQL Database
-- Azure Database Migration Service
-- Required Network Connectivity
-- Appropriate Database Permissions
-
 ### Expected Result
 
 - Database Schema 成功移轉。
@@ -748,7 +741,27 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - Azure SQL Database 可以正常查詢。
 - Database 已準備好供 ASP.NET Core Application 使用。
 
-**Lab Preparation：** 建議 Instructor 預先準備 Source SQL Server、Network Connectivity 與 Migration Permissions。
+<br/>
+
+將範例資料庫匯入至本地 SQL Server LocalDB 以便進行相容性評估與後續移轉操作。
+
+### 匯入範例資料庫至 LocalDB：
+
+1. 在 SSMS 開啟連接對話框，輸入 LocalDB 的連線字串 `(localdb)\MSSQLLocalDB`
+  ![](./pics/SSMS_connect_LocalDB.png){height="100%" fig-align="center"}
+2. 右鍵點擊 Databases，選擇 Create database from bacpac/dacpac (Preview)：
+  ![](./pics/SSMS_import_example_db_01.png){height="100%" fig-align="center"} 
+
+   :::{.callout-tip}
+   若找不到此選項，請確認已安裝最新版本的 SSMS 並也安裝 **Hybrid and Migration** 功能組件。
+   :::
+3. 打入要建立的資料庫名稱，以及指定要儲存資料庫檔案的路徑後按OK。
+  ![](./pics/SSMS_import_example_db_02.png){height="100%" fig-align="center"} 
+4. 在接下來顯示的匯入精靈畫面，選擇要匯入的資料庫檔案類型為 `Bacpac`。
+  ![](./pics/SSMS_import_example_db_03.png){height="100%" fig-align="center"} 
+5. 按照匯入精靈後續指引完成操作。
+  ![](./pics/SSMS_import_example_db_04.png){height="100%" fig-align="center"}<br/> 
+  ![](./pics/SSMS_import_example_db_05.png){height="100%" fig-align="center"} 
 
 ## 評估 SQL Server 資料庫相容性{.scrollable}
 
@@ -763,14 +776,24 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - Stored Procedures
 - Database Dependencies
 
+在 SSMS Object Explorer 對資料庫物件按右鍵開屬性視窗查看相關資訊
+
+![](./pics/SSMS_show_db_information.png){height="100%" fig-align="center"}
+
 ### Step 2：Run Migration Assessment
 
-使用已準備的 Assessment Tool 或 Assessment Report：
+使用 SSMS 的 Assessment Report：
 
-1. Connect to Source SQL Server。
-2. Select Target Platform：Azure SQL Database。
-3. Analyze Database Compatibility。
-4. Review Assessment Results。
+1. Connect to Source SQL Server using SSMS
+2. Select Source Database, right-click and choose **Migrat SQL Server**:
+   ![](./pics/SSMS_assessment_01.png){height="100%" fig-align="center"}
+3. Click **Run assessment**:
+   ![](./pics/SSMS_assessment_02.png){height="100%" fig-align="center"}
+4. After running the assessment, review the Database that assessment recommends for migration.
+   ![](./pics/SSMS_assessment_03.png){height="100%" fig-align="center"}
+5. Review detailed Assessment Results。
+   ![](./pics/SSMS_assessment_04.png){height="100%" fig-align="center"}<br/>
+   ![](./pics/SSMS_assessment_05.png){height="100%" fig-align="center"}
 
 ### Step 3：Review Findings
 
@@ -840,6 +863,16 @@ Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 :::
 
 ## 執行資料庫移轉{.scrollable}
+
+### Step 0: Prepare Source Database bacpac file
+
+1. (Optional)將本地 SQL Server LocalDB 中的範例資料庫匯出為 bacpac 檔案，以便後續使用 Azure Database Migration Service 進行移轉。
+   1. 在 SSMS 中連接到 LocalDB。
+   2. 右鍵點擊要匯出的資料庫，選擇 Tasks -> Database DevOps -> Create bacpac/dacpbac：
+      ![](./pics/SSMS_create_bacpac_01.png){height="100%" fig-align="right"} 
+   3. 按照匯出精靈指引完成操作，生成 bacpac 檔案。
+2. 在Azure雲端建立 Storage Account 以便下一步驟存放 bacpac 檔案。
+3. 上傳剛剛匯出資料庫/範例資料庫的 bacpac 檔案至 Azure Storage Account 的容器中，以便後續使用 Azure Database Migration Service 進行移轉。
 
 ### Step 1：Prepare Azure Database Migration Service
 
