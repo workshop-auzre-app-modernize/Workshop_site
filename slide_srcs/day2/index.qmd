@@ -870,6 +870,8 @@ Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 
 [Offline Migration 官方說明文件](https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service#start-a-new-migration){target="_blank"}
 
+[教學影片](https://youtu.be/tzzwKQN-hE8?si=dczIBfQFs7Ehl3fd){target="_blank"}
+
 ### Step 0: Prepare Source Database bacpac file
 
 1. (Optional)將本地 SQL Server LocalDB 中的範例資料庫匯出為 bacpac 檔案，以便後續使用 Azure Database Migration Service 進行移轉。

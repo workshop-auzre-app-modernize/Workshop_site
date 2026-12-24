@@ -807,7 +807,7 @@ Encrypt=True;
 
 ## Azure Key Vault 簡介 {.scrollable}
 
-Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。
+[Azure Key Vault](https://learn.microsoft.com/azure/key-vault/general/overview){target="_blank"} 用於集中管理機密資料、API Keys 與密碼資產。
 
 ### 主要類型
 
@@ -821,6 +821,26 @@ Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。
 - 遵循 Least Privilege。
 - 啟用 Logging 與必要的 Network Restrictions，限制非授權的存取。
 - 不將 Secrets 直接寫在程式碼或設定檔，而被意外提交到 Git Repository。
+
+::: {.callout-tip}
+### Azure Key Vault Usage in Azure Web Apps
+
+| Usage | Description | Example | Integration Method |
+|---|---|---|---|
+| Database Connection Strings | Securely store database credentials and connection strings. | Azure SQL connection string | Key Vault Reference / Azure SDK |
+| API Keys | Store API keys for accessing external services. | OpenAI API key, payment gateway API key | Key Vault Reference / Azure SDK |
+| Application Secrets | Securely store sensitive application credentials. | OAuth client secrets, application credentials | Key Vault Reference / Azure SDK |
+| TLS/SSL Certificates | Manage certificates for HTTPS connections. | Custom domain HTTPS certificate | App Service Certificate Integration |
+| Client Certificates | Store certificates for outbound authentication. | Certificate-based authentication to external APIs | Azure SDK / Certificate Integration |
+| Encryption Keys | Manage cryptographic keys for data encryption and decryption. | Encrypt sensitive application data | Azure SDK |
+| Digital Signatures | Perform cryptographic signing and verification. | Sign application-generated documents | Azure SDK |
+| Secret Rotation | Update credentials without changing application code. | Rotate database passwords or API keys | Key Vault Reference / Azure SDK |
+| Environment-Specific Configuration | Manage separate secrets for different environments. | Dev/Test/Prod database credentials | Key Vault Reference / Azure SDK |
+| Shared Secrets | Centrally manage secrets accessed by multiple applications. | Multiple Web Apps using the same API credentials | Managed Identity + Key Vault |
+| Certificate Lifecycle Management | Manage certificate import, renewal, and expiration. | Application authentication certificates | Key Vault Certificates |
+| CI/CD Integration | Securely retrieve secrets during deployment pipelines. | GitHub Actions / Azure DevOps | Pipeline Key Vault Integration |
+
+:::
 
 ## 使用 Managed Identity 存取 Azure Key Vault {.scrollable}
 
