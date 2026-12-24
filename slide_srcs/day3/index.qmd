@@ -36,7 +36,7 @@ code-annotations: below
 
 ## DevSecOps 與 Shift-Left Security 簡介 {.scrollable}
 
-[DevSecOps](https://www.microsoft.com/security/business/security-101/what-is-devsecops) 將 Security 整合至 Application Development、Deployment 與 Operations，而非等到正式上線前才檢查。
+[DevSecOps](https://www.microsoft.com/security/business/security-101/what-is-devsecops){target="_blank"} 將 Security 整合至 Application Development、Deployment 與 Operations，而非等到正式上線前才檢查。
 
 
 :::{.callout-note}
