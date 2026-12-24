@@ -204,6 +204,12 @@
   .text-center {
   text-align: center;
   }
+  .reveal #total-summary pre code {
+  max-height: 800px;
+  }
+  .reveal .slides pre.identity-flow code {
+  max-height: none;
+  }
   </style>
 </head>
 <body class="quarto-light">
@@ -1611,7 +1617,7 @@ tests/</code></pre>
 <span id="cb10-17"><a href="" aria-label="17"></a>KeyVaultSecret secret <span class="op">=</span> client<span class="op">.</span><span class="fu">GetSecret</span><span class="op">(</span><span class="st">"&lt;secret-name&gt;"</span><span class="op">);</span></span>
 <span id="cb10-18"><a href="" aria-label="18"></a><span class="dt">string</span> secretValue <span class="op">=</span> secret<span class="op">.</span><span class="fu">Value</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>認證層的呼叫架構：</p>
-<pre class="text"><code>.NET Application
+<pre class="text identity-flow"><code>.NET Application
       |
       v
 Azure.Identity
@@ -1838,6 +1844,30 @@ Azure Key Vault
 <li>Passwordless 不代表不需要 Authorization。</li>
 <li>CI/CD、IaC 與 Monitoring 是持續現代化的重要組成。</li>
 </ul>
+</section>
+<section id="total-summary" class="slide level2 scrollable">
+<h2>Total Summary</h2>
+<p><br></p>
+<pre class="text" data-collapse="false"><code>Azure Application Modernization
+|
++-- Day 1: Foundations and Hosting
+|   +-- Azure services, regions, governance and networking
+|   +-- 6Rs, Well-Architected, availability and scaling
+|   `-- Lab: ASP.NET Core -&gt; Azure App Service
+|
++-- Day 2: Application and Database Migration
+|   +-- Assess dependencies -&gt; plan -&gt; migrate -&gt; validate
+|   +-- GitHub Copilot Modernization -&gt; App Service
+|   +-- Azure SQL Database / Managed Instance / SQL Server on VM
+|   `-- SQL Server -&gt; DMS offline -&gt; Azure SQL -&gt; validate
+|
+`-- Day 3: Secure Delivery and Operations
+    +-- DevSecOps -&gt; GitHub Actions + OIDC -&gt; Bicep
+    +-- User identity: Entra ID + Microsoft.Identity.Web / MSAL
+    +-- Workload identity: Managed Identity -&gt; SQL / Key Vault
+    +-- CI/CD identity: OIDC federation + least-privilege RBAC
+    `-- Azure Monitor + Application Insights -&gt; feedback</code></pre>
+<p><br></p>
 <h3 id="qa">Q&amp;A</h3>
 
 </section>
