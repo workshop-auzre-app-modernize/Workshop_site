@@ -1508,6 +1508,62 @@ tests/</code></pre>
 <span id="cb10-16"><a href="" aria-label="16"></a></span>
 <span id="cb10-17"><a href="" aria-label="17"></a>KeyVaultSecret secret <span class="op">=</span> client<span class="op">.</span><span class="fu">GetSecret</span><span class="op">(</span><span class="st">"&lt;secret-name&gt;"</span><span class="op">);</span></span>
 <span id="cb10-18"><a href="" aria-label="18"></a><span class="dt">string</span> secretValue <span class="op">=</span> secret<span class="op">.</span><span class="fu">Value</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>認證層的呼叫架構：</p>
+<pre class="text"><code>.NET Application
+      |
+      v
+Azure.Identity
+(DefaultAzureCredential)
+      |
+      v
+Microsoft Entra ID
+      |
+      | Access Token
+      v
+Azure Key Vault
+      |
+      v
+   Secrets</code></pre>
+<p><br></p>
+<h3 id="msal.net-vs-azure.identity">MSAL.NET vs Azure.Identity</h3>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Recommended library</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Authenticate users in ASP.NET Core</td>
+<td>Microsoft.Identity.Web</td>
+</tr>
+<tr class="even">
+<td>Acquire Microsoft Graph tokens directly</td>
+<td>MSAL.NET</td>
+</tr>
+<tr class="odd">
+<td>Access Azure Key Vault</td>
+<td>Azure.Identity</td>
+</tr>
+<tr class="even">
+<td>Access Azure Blob Storage</td>
+<td>Azure.Identity</td>
+</tr>
+<tr class="odd">
+<td>Access Azure SQL with Entra authentication</td>
+<td>Azure.Identity or supported database-driver authentication</td>
+</tr>
+<tr class="even">
+<td>Access Azure resources using Managed Identity</td>
+<td>Azure.Identity</td>
+</tr>
+</tbody>
+</table>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
