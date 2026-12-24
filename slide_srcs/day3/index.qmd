@@ -760,7 +760,7 @@ app.Run();
 
 <br/>
 
-[完整範例教學](https://learn.microsoft.com/azure/azure-sql/database/azure-sql-passwordless-migration)
+[完整範例教學](https://learn.microsoft.com/azure/azure-sql/database/azure-sql-passwordless-migration){target="_blank"}
 
 ![](./pics/Azure_SQL_DB_paswordless_access.png){height="100%" fig-align="center"}
 
