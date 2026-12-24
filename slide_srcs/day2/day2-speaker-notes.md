@@ -3,8 +3,8 @@
 ## Speaker Notes
 
 - 課程時間：4 小時（240 分鐘）
-- 投影片數量：31 頁
-- 投影片編號：Slides 1–31
+- 投影片數量：31 個內容頁（不含標題頁）
+- 投影片編號：Slides 1–31 對應 `index.qmd` 中的二級標題；不含標題頁
 - 目標對象：Developers、IT Professionals、DevOps Engineers、Solution Architects
 - 課程程度：Beginner to Intermediate
 
@@ -101,7 +101,7 @@ Modernization 通常依序包含評估、架構與策略設計、實施、測試
 
 開始 Migration 前，應先確認 Application Runtime、Framework Version、Operating System Requirements、Third-party Libraries、Configuration Settings、Authentication Mechanisms 與 Performance Requirements。
 
-Dependency Analysis 要確認外部資源，包括 SQL Server、檔案儲存、External APIs、Authentication Services、Network Services 與 Background Jobs。常見工具包含 Azure Migrate、Azure App Service Migration Assistant、Azure SQL Migration Assessment Tools 與 Application Performance Monitoring Tools。
+Dependency Analysis 要確認外部資源，包括 SQL Server、檔案儲存、External APIs、Authentication Services、Network Services 與 Background Jobs。投影片列出的工具包含 Azure Catalyst（投影片註記原稱 Azure Migrate）、Azure App Service Migration Assistant、Azure SQL Migration Assessment Tools 與 Application Performance Monitoring Tools。實際授課時應以官方文件與入口網站顯示的名稱及功能為準。
 
 Assessment 階段的產出應包含 Application Inventory、Dependency Map、Application Dependency Map（ADM）Diagram、Compatibility Issues、Migration Risks 與 Recommended Migration Strategy。
 
@@ -210,7 +210,7 @@ Containerization 不代表一定需要 Kubernetes；若不需要 Kubernetes 原�
 
 Lab 使用 Modernize with Confidence Bootcamp 中 Lab 02 Upgrade with GitHub Copilot Modernization 與 Lab 03 Modernize the App Code for Azure 的簡化流程。
 
-先確認 Azure Subscription、App Service Plan、Windows 開發環境、.NET Framework 4.8 Developer Pack、.NET SDK 10、Git、Visual Studio Code、GitHub Copilot Modernization 與 C# Dev Kit 已安裝。若適用也要準備 SQL Server，並複製 caldova-retail-legacy 原始程式碼。
+先確認 Azure Subscription、Azure App Service 與 App Service Plan，以及 Windows 開發環境、.NET Framework 4.8 Developer Pack、.NET SDK 10、Git、Visual Studio Code、GitHub Copilot 訂閱、GitHub Copilot Modernization 與 C# Dev Kit。若適用也要準備 SQL Server，並複製 [caldova-retail-legacy](https://github.com/workshop-auzre-app-modernize/caldova-retail-legacy) 原始程式碼。
 
 ### 教學提醒
 
@@ -244,11 +244,11 @@ GitHub Copilot Modernization 已整合 .NET、Java、Python 與 Node.js 支援�
 
 ### 講師講稿
 
-先執行 `/init`，讓 Copilot 分析 Legacy .NET Framework 專案並嘗試建置專案，產生專案結構與元件描述。應確認指令中的專案版本與實際環境一致。
+先在專案工作區執行投影片的 `/init` 提示，要求 Copilot 分析不熟悉的 Legacy .NET Framework 專案並仔細描述各元件，建立供後續使用的 Copilot Instructions。Copilot 可能嘗試建置專案；應檢查產生的指引與實際專案版本是否一致，不要假設分析或建置一定成功。
 
 接著啟動 GitHub Copilot Modernization 擴充套件、選擇 Start Assessment，再選擇 Custom Assessment。本 Lab 目前只選 Cloud Readiness 與 Azure App Service（Linux），並且必須選取 Full analysis，讓 AI Agent 執行完整分析。
 
-等待報告產生後，檢視現代化需求與建議，這個工作稱為 Application Portfolio Analysis。
+等待報告產生後，檢視現代化需求與建議。投影片將此工作連結至 Application Portfolio Analysis；本次練習聚焦單一範例專案，與盤點整個應用程式組合的規模不同。
 
 ### 實務案例或教學引導
 
@@ -268,11 +268,13 @@ Instruction/Agent 的分析是起點；報告中的建議仍須透過建置、�
 
 ### 講師講稿
 
-可使用擴充套件的 Upgrade to a newer version of .NET 功能，或透過 GitHub Copilot Upgrade Agent 分階段更新程式碼。課程示範可包含將 MVC Pages 轉換為 Blazor、建立專用 Git Branch、保留既有驗證、圖片與靜態內容、確認 Sign-in、Cart 等核心功能。
+可使用擴充套件的 Upgrade to a newer version of .NET 功能，或透過 GitHub Copilot Upgrade Agent 分階段更新程式碼。先確認升級結果可建置，再依投影片示範提示評估是否將 MVC Pages 逐頁轉換為 Blazor。Blazor 轉換是示範選項，不是部署至 App Service 的必要條件。
 
-進行 Azure 準備時，可要求 Agent 制定只涉及 App Code 的 Plan：不要修改 Dockerfile 或 IaC、保留現有資料庫與設定、將 Azure 設定集中於 Startup、為 Redis 與 Application Insights 等服務設計可選且由設定驅動的整合。
+第一組提示要求先建立 `blazor-ui-refresh` 分支，盤點 MVC 元件並選擇適合的 Blazor 互動模式，逐頁轉換並保留路由、版面、驗證、媒體與使用者行為。第二組提示要求建置與執行應用程式，驗證頁面、圖片、登入與購物車，並檢查舊 MVC 路由；投影片使用 alice、bob 與範例密碼進行測試，僅適用於該練習資料，不應用於正式環境。確認變更與測試後，再依需求提交並推送分支。
 
-應要求 Agent 每個 Task 都先說明不處理會在 Azure 發生什麼問題，再取得核准後分項實作、建置、測試及提交分支。
+第三組提示要求建立 `azure-code-prep` 分支，先提出僅涉及 App Code 的計畫並停止等待審查：不處理 Dockerfile、IaC 或 `infra/`，保留現有資料庫與連線，集中 Startup 設定，並在 `appsettings.json` 列出空白設定項。Redis、Application Insights 與其他新服務必須是可選且由設定驅動：空白時維持原有行為，部分設定時啟動失敗並顯示清楚錯誤。
+
+要求 Agent 說明每項 Task 的 Azure 風險、選用方式與進度；計畫核准後再分項實作、建置與測試。最後仍須依 Lab 目標設定並部署至 App Service，驗證應用程式；投影片的範例提示本身不等於完成部署。
 
 ### 教學提醒
 
@@ -483,11 +485,15 @@ Lab 2.1 已將 ASP.NET Core Application 部署到 Azure App Service；目前 Dat
 
 目標包含 Review Source Database、Assess Compatibility、Prepare Azure SQL Database、Execute Offline Migration、Validate Migrated Database 與準備 Application Integration。
 
-學員需要 Azure Subscription、可連線的 Source SQL Server、SQL Credentials、Target Azure SQL Database、DMS、Network Connectivity 與適當的 Database Permissions。
+學員需要 Azure Subscription、已部署的 ASP.NET Core Application、DMS、Network Connectivity 與適當權限。建立 DMS 時選擇 SQL Server to Azure SQL Database，並確認訂用帳戶中相關 Resource Provider 的註冊狀態與權限；投影片特別提及 `Microsoft.AzureArcData`，目前 DMS 官方教學亦要求註冊 `Microsoft.DataMigration`。
+
+在 Windows 安裝 SQL Server LocalDB 與 SQL Server Management Studio（SSMS），並確認 SSMS 已安裝 **Hybrid and Migration** 功能組件。投影片將此工具寫成 SQL Server Migration Assistant（SSMA），但後續畫面與操作是 SSMS 的移轉功能，兩者不應混淆。
+
+下載 [eshop.bacpac](https://github.com/Azure-Samples/modernize-bootcamp/blob/main/data/eshop.bacpac)，在 SSMS 連接 `(localdb)\MSSQLLocalDB`；對 Databases 按右鍵，選擇 **Create database from bacpac/dacpac (Preview)**，設定資料庫名稱與檔案路徑，選擇 BACPAC 後完成精靈。若看不到選項，檢查 SSMS 版本與功能組件。
 
 ### 教學提醒
 
-建議 Instructor 預先準備 Source、Target、Network 與 Permissions，讓學員專注於移轉流程與驗證。
+建議 Instructor 預先準備 Source、Target、Network 與 Permissions，並確認 DMS 所用 Integration Runtime 實際能連線至來源。LocalDB 是使用者範圍的本機執行個體，SSMS 能連線不代表 DMS 一定能連線；若無法透過實際執行身分連接，改用可供 Integration Runtime 存取的 SQL Server，或使用後述 BACPAC 匯入替代流程。
 
 ---
 
@@ -499,7 +505,9 @@ Lab 2.1 已將 ASP.NET Core Application 部署到 Azure App Service；目前 Dat
 
 ### 講師講稿
 
-先確認 SQL Server Version、Database Name、Database Size、Tables、Views、Stored Procedures 與 Database Dependencies。使用 Assessment Tool 或預先準備的 Report，選擇 Target Platform Azure SQL Database，分析 Database Compatibility。
+先在 SSMS Object Explorer 檢視來源資料庫的屬性，確認 SQL Server Version、Database Name、Database Size、Tables、Views、Stored Procedures 與 Database Dependencies。
+
+依投影片操作：在 SSMS 連接來源後，對資料庫按右鍵選擇 **Migrate SQL Server**，再選 **Run assessment**；檢視建議移轉的資料庫與詳細 Assessment Results，並確認以 Azure SQL Database 為目標。介面名稱或流程可能隨 SSMS 版本改變。
 
 檢查 Unsupported SQL Server Features、Incompatible Objects、Instance-level Dependencies 與 Schema Migration Blockers。需修正 Blockers、記錄 Warnings，並確認 Migration Readiness。
 
@@ -539,15 +547,17 @@ Lab 2.1 已將 ASP.NET Core Application 部署到 Azure App Service；目前 Dat
 
 ### 講師講稿
 
-建立或選取 DMS Instance，確認 Source SQL Server、Target Azure SQL Database、Network Connectivity、認證與必要 Integration Runtime。
+投影片先列出選擇性匯出來源資料庫為 BACPAC、建立 Storage Account 並上傳 BACPAC 的步驟。這些步驟可供後述 BACPAC 匯入替代方案使用；依官方 DMS SQL Server 至 Azure SQL Database 教學，DMS 離線移轉是連線至來源 SQL Server 與目標資料庫，不是以上傳的 BACPAC 作為來源。
 
-設定 Source Connection、Target Connection、Source Database、Schema/Data 選項及 Offline Migration Mode，然後啟動 Migration 並監控 Progress、Status 與 Errors。
+主要 DMS 流程：建立或選取 DMS Instance，確認 Source SQL Server、Target Azure SQL Database、Network Connectivity、認證與必要 Integration Runtime。設定 Source Connection、Target Connection、資料庫對應、Schema 與資料表選項及 Offline Migration Mode。開始前停止來源寫入，然後啟動 Migration，監控 Progress、每個資料表的 Status 與 Errors；如選擇移轉缺少的 Schema，也要檢查個別 Schema 錯誤。
+
+若 DMS 流程無法完成，投影片建議以 SSMS 的 BACPAC 操作或 Azure Portal 的 **Import database** 匯入範例資料庫。這是替代流程，不是 DMS 移轉成功；Portal 的一般匯入流程從 Azure Blob Storage 的 BACPAC 建立新的資料庫，需確認名稱、權限、網路與目標設定，再執行相同的資料及應用程式驗證。
 
 若等待時間過長，可切換到預先完成的 Target Database 驗證結果，但仍需實際向學員說明 Migration Status 判斷方式。
 
 ### 教學提醒
 
-授課前應實際走完官方支援流程；Portal UI 或推薦方式若更新，先確認正式操作步驟再授課。
+授課前應實際走完官方支援流程；Portal UI 或推薦方式若更新，先確認正式操作步驟再授課。不要將 BACPAC 上傳步驟誤認為 DMS 離線移轉的必要步驟，也不要將替代匯入說成已完成 DMS 移轉。
 
 ---
 
@@ -563,7 +573,12 @@ DMS 顯示 Completed 後，先驗證 Tables、Views、Stored Procedures、Functi
 
 Row Count 可以作為初步資料驗證，但不代表資料內容完全一致；正式移轉應加上 Data Integrity、Relationship 與關鍵業務查詢驗證。
 
-投影片示例是 `SELECT COUNT(*) AS TotalRecords FROM dbo.Customers;`，實際名稱應依 Lab Sample Database 調整。
+投影片 SQL 範例中的 `dbo.C*stomers` 含有多餘的 `*`，無法直接當作一般資料表名稱執行。請先確認範例資料庫實際的 Schema 與資料表名稱，再將下例中的識別字替換成實際名稱，分別在來源與目標執行：
+
+```sql
+SELECT COUNT(*) AS TotalRecords
+FROM [schema_name].[table_name];
+```
 
 ### 教學提醒
 
@@ -651,7 +666,7 @@ Troubleshooting 要檢查 Server Name、Database Name、Network Connectivity、F
 
 ### 講師講稿
 
-Day 2 從 Application Assessment 與 Dependency Analysis 開始，接著比較 Azure SQL Database、Managed Instance 與 SQL Server on Azure VM，再使用 DMS Offline Migration 完成 SQL Server 至 Azure SQL Database 的移轉。
+Day 2 從 Application Assessment 與 Dependency Analysis 開始，接著比較 Azure SQL Database、Managed Instance 與 SQL Server on Azure VM，再練習使用 DMS Offline Migration 將 SQL Server 移至 Azure SQL Database；若採 BACPAC 替代流程，應清楚說明實際採用的方法與結果。
 
 實作重點包括 Assessment、Schema Validation、Data Validation、Application Connectivity 與 Troubleshooting。Application Modernization 不只移動 Hosting，也包含 Database、Security、Deployment 與 Operations 的持續改善。
 
@@ -688,7 +703,8 @@ Day 3 將延伸到 Microsoft Entra ID、MSAL、Microsoft.Identity.Web、Managed 
 
 ## Source SQL Server
 
-- 準備可連線的 SQL Server Sample Database。
+- 安裝 LocalDB 與含 **Hybrid and Migration** 組件的 SSMS，並準備 `eshop.bacpac` 匯入本機範例資料庫。
+- 確認 Integration Runtime 能連線來源；必要時準備可供其存取的 SQL Server。
 - 確認 Sample Data 與 Migration Account Permissions。
 - 預先確認 Assessment Findings 與任何已知 Compatibility Issue。
 
@@ -700,19 +716,22 @@ Day 3 將延伸到 Microsoft Entra ID、MSAL、Microsoft.Identity.Web、Managed 
 
 ## Azure Database Migration Service
 
-- 確認 DMS Offline Migration Workflow。
+- 確認訂用帳戶所需 Resource Provider、註冊權限與 DMS Offline Migration Workflow。
 - 依實際情境確認是否需要 Self-hosted Integration Runtime。
-- 預先完成 Migration Test 與準備已完成的 Target Database，以應對時間不足或移轉等待。
+- 預先完成 Migration Test，準備已完成的 Target Database 與 BACPAC 匯入替代方案，以應對時間不足或移轉等待。
 
 ## Application Integration
 
-- 確認 Day 1 的 ASP.NET Core Application 正常運作。
+- 確認 Lab 2.1 的 ASP.NET Core Application 已部署至 App Service 且正常運作。
 - 準備 Azure SQL Connection Configuration 與基本功能測試。
 - 預先確認 Managed Identity 與 Passwordless Authentication 留到 Day 3 示範。
 
 # 參考文件
 
 - [Azure Database Migration Service Offline Migration Tutorial](https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service)
+- [Import a BACPAC File to Azure SQL Database](https://learn.microsoft.com/azure/azure-sql/database/database-import)
 - [SQL Server to Azure SQL Database Assessment Rules](https://learn.microsoft.com/data-migration/sql-server/database/assessment-rules)
 - [Self-hosted Integration Runtime for Database Migrations](https://learn.microsoft.com/data-migration/sql-server/self-hosted-integration-runtime)
 - [Azure App Service Migration Assistant](https://learn.microsoft.com/azure/app-service/app-service-migration-assistant)
+- [GitHub Copilot Modernization Quickstart for VS Code](https://learn.microsoft.com/dotnet/azure/migration/appmod/quickstart?pivots=vscode)
+- [Modernize with Confidence Bootcamp](https://azure-samples.github.io/modernize-bootcamp/getting-started/)

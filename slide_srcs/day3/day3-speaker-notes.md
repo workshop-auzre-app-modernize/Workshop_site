@@ -3,12 +3,12 @@
 ## Speaker Notes
 
 - 課程時間：4 小時（240 分鐘）
-- 投影片數量：26 頁
-- 投影片編號：Slides 1–26
+- 投影片數量：29 個內容頁（不含標題頁）
+- 投影片編號：Slides 1–29 對應 `index.qmd` 中的二級標題；不含標題頁
 - 目標對象：Developers、IT Professionals、DevOps Engineers、Solution Architects
 - 課程程度：Beginner to Intermediate
 
-本文件為獨立的講師講稿，對應 day3.qmd 的 26 頁投影片。
+本文件為獨立的講師講稿，對應 Day 3 的 `index.qmd`。
 
 ---
 
@@ -61,7 +61,7 @@ Day 1 已將應用程式部署到 App Service，Day 2 也將資料庫移轉到 A
 # Module 2：GitHub Actions CI/CD
 
 - 時間：25 分鐘
-- 投影片：Slides 3–5
+- 投影片：Slides 3–7
 
 
 ## Slide 3：GitHub Actions 簡介
@@ -72,7 +72,7 @@ Day 1 已將應用程式部署到 App Service，Day 2 也將資料庫移轉到 A
 
 ### 講師講稿
 
-GitHub Actions 的 Workflow 以 YAML 定義，通常存放於 .github/workflows 目錄。Event 觸發 Workflow，Workflow 包含 Jobs，而 Jobs 在 Runners 上執行 Steps。對 ASP.NET Core 而言，典型 CI 流程包括 Checkout、Restore、Build、Test 與 Publish。CD 則將產出部署到 App Service。
+GitHub Actions 的 Workflow 以 YAML 定義，通常存放於 `.github/workflows/` 目錄。Event 觸發 Workflow，Workflow 包含 Jobs，而 Jobs 在 Runners 上執行 Steps。Variables 儲存一般設定，Secrets 用於敏感值。對 ASP.NET Core 而言，典型 CI 流程包括 Checkout、Restore、Build、Test 與 Publish；CD 則將產出部署到 App Service。
 
 ### 實務案例或教學引導
 
@@ -80,11 +80,29 @@ GitHub Actions 的 Workflow 以 YAML 定義，通常存放於 .github/workflows 
 
 ### 教學提醒
 
-不要把 GitHub Actions 與 Azure DevOps Pipelines 混用。本課程以 GitHub Actions 為主要 CI/CD 平台。
+不要把 GitHub Actions 與 Azure DevOps Pipelines 混用。本課程以 GitHub Actions 為主要 CI/CD 平台。GitHub 會遮罩已註冊的 Secrets，但遮罩並非外洩防護保證；不要刻意輸出或轉換機密值。
 
 ---
 
-## Slide 4：使用 GitHub Actions 建置與部署 ASP.NET Core 應用程式
+## Slide 4：ASP.NET Core CI/CD 流程（概念）
+
+### 講解目標
+
+先掌握從取得原始碼到部署應用程式的順序。
+
+### 講師講稿
+
+依序說明 Checkout Repository、Setup .NET SDK、Restore Dependencies、Build and Test、Publish Application，以及 Deploy to Azure App Service。Build、Test 和 Publish 的產出仍需經過部署，才會更新 Web App。
+
+GitHub Marketplace 提供現成 Actions，可以搭配 `dotnet` CLI，不需要將每個步驟都改寫成自行維護的 Shell 腳本；選用前仍應檢查來源與版本。
+
+### 教學提醒
+
+先講概念，再於下一頁對照實際 YAML；部署環境應與專案的目標 Runtime 相容。
+
+---
+
+## Slide 5：使用 GitHub Actions 建置與部署 ASP.NET Core 專案
 
 ### 講解目標
 
@@ -92,7 +110,9 @@ GitHub Actions 的 Workflow 以 YAML 定義，通常存放於 .github/workflows 
 
 ### 講師講稿
 
-請學員觀察 Workflow 的執行順序：先取得程式碼，再安裝相容的 .NET SDK，執行 dotnet restore、dotnet build、dotnet test 與 dotnet publish。Build 成功並不表示應用程式已部署；Deployment Job 還需要登入 Azure、取得正確授權，並將 Publish Output 發布至指定 Web App。範例中的 .NET SDK 版本必須與實際專案一致。
+請學員觀察範例以 `workflow_dispatch` 或推送至 `main` 觸發，使用 `actions/checkout` 取得程式碼、`actions/setup-dotnet` 設定 .NET 10 SDK，再執行 `dotnet restore`、`build`、`test` 與 `publish`。範例中的 .NET SDK 版本必須與實際專案一致。
+
+Build 成功並不表示應用程式已部署；部署階段還需要使用 OIDC 登入 Azure、取得正確 RBAC 授權，並以 Azure Web App Action 或 Azure CLI 發布 Publish Output。建議區分 Build 與 Deployment Jobs；若分開執行，需傳遞並取用 Build Artifact。投影片的 Build YAML 本身並不包含完整部署步驟。
 
 ### 實務案例或教學引導
 
@@ -100,11 +120,11 @@ GitHub Actions 的 Workflow 以 YAML 定義，通常存放於 .github/workflows 
 
 ### 教學提醒
 
-示範 Workflow 為教學用簡化範例，實際專案應明確指定 Project 或 Solution Path，並確認有可執行的測試專案。
+示範 Workflow 為教學用簡化範例，實際專案應明確指定 Project 或 Solution Path，並確認有可執行的測試專案。Publish Profile 是另一種部署方式，但涉及 Basic Authentication 與長期敏感資訊，應優先評估 OIDC。
 
 ---
 
-## Slide 5：使用 OIDC Workload Identity Federation 安全部署至 Azure
+## Slide 6：OIDC Workload Identity Federation 安全部署 Azure：概念解說
 
 ### 講解目標
 
@@ -112,7 +132,9 @@ GitHub Actions 的 Workflow 以 YAML 定義，通常存放於 .github/workflows 
 
 ### 講師講稿
 
-傳統 Pipeline 常把 Client Secret 放進 GitHub Secrets。OIDC Federation 改為讓 GitHub Actions 提供短期 OIDC Token，Microsoft Entra ID 根據 Federated Credential 的 Issuer、Subject 與 Audience 驗證信任關係，再授予適當的 Azure Access Token。Workflow 中的 id-token: write 只是允許請求 Token；真正的 Azure 資源操作仍受 Azure RBAC 約束。
+傳統 Pipeline 常把 Client Secret 放進 GitHub Secrets。OIDC Federation 改為讓 GitHub Actions 請求短期 OIDC Token，再向 Microsoft Entra ID 交換 Azure Access Token。Entra ID 根據 Federated Credential 的 Issuer、Subject 與 Audience 驗證信任關係；這些值必須符合設定。Workflow 中的 `id-token: write` 只是允許請求 Token，`contents: read` 用於讀取 Repository；真正的 Azure 資源操作仍受 Azure RBAC 約束。
+
+投影片以 App Service Deployment Center 建立或使用 User-Assigned Managed Identity，並設定 Federated Credential 與部署授權；Workflow 再由 `azure/login` 使用 Client ID、Tenant ID 與 Subscription ID 登入。此部署身分與後續 Lab 用來存取 SQL、Key Vault 的 App Service System-Assigned Identity 是不同用途。
 
 ### 實務案例或教學引導
 
@@ -124,13 +146,31 @@ Client ID、Tenant ID 與 Subscription ID 是識別資訊，不等於 Client Sec
 
 ---
 
+## Slide 7：OIDC Workload Identity Federation 安全部署 Azure：操作步驟說明
+
+### 講解目標
+
+說明如何透過 App Service Deployment Center 設定 GitHub Actions OIDC 部署。
+
+### 講師講稿
+
+在 Web App 的 **Deployment Center** 選擇 GitHub，依提示授權 Azure 存取 GitHub，並選擇 Organization、Repository 與 Branch。選擇新增 Workflow，Authentication type 選 **User-assigned identity**；視權限建立或選用既有身分，預覽設定後按 **Save**。
+
+設定完成後，檢視 GitHub Repository 新增的 Workflow Commit、`AZURE_CLIENT_ID`、`AZURE_TENANT_ID`、`AZURE_SUBSCRIPTION_ID`，以及 Azure 中 User-Assigned Managed Identity 的 Federated Credential 與適當的 App Service RBAC。確認信任的 Repository、Branch 或 Environment 與實際 Workflow 一致，再觀察 Actions 執行與部署結果。
+
+### 教學提醒
+
+此操作會授權 GitHub 存取、修改 Repository 並設定 Azure 權限；應使用已核准的練習環境。若缺少建立身分或指派角色的權限，請管理員預先準備身分；Branch Protection 也可能要求以受審核方式加入 Workflow。介面依 Portal 版本可能不同。
+
+---
+
 # Module 3：Infrastructure Automation with Bicep
 
 - 時間：15 分鐘
-- 投影片：Slides 6–7
+- 投影片：Slides 8–9
 
 
-## Slide 6：使用 Azure Bicep 實現 Infrastructure Automation
+## Slide 8：使用 Azure Bicep 實現 Infrastructure Automation
 
 ### 講解目標
 
@@ -146,11 +186,11 @@ Day 1 已經介紹 Bicep，這一頁只需快速複習 Parameters、Resources、
 
 ### 教學提醒
 
-不安排 Bicep 專屬 Lab，避免超過既定的 15 分鐘章節時間。
+不安排 Bicep 專屬 Lab，避免超過既定的 15 分鐘章節時間。投影片程式碼中的 `#` 註解與行號標記不宜直接複製至 Bicep；實作時使用 Bicep 支援的 `//` 或 `/* ... */` 註解。
 
 ---
 
-## Slide 7：整合 Azure Bicep 與 GitHub Actions 進行基礎架構部署
+## Slide 9：整合 Azure Bicep 與 GitHub Actions 基礎架構部署
 
 ### 講解目標
 
@@ -158,7 +198,7 @@ Day 1 已經介紹 Bicep，這一頁只需快速複習 Parameters、Resources、
 
 ### 講師講稿
 
-Infrastructure Pipeline 可以先 Checkout Repository，透過 OIDC 登入 Azure，再驗證與部署 Bicep Template。部署完成後才進行 Application Build 或 Deployment，並可利用 Outputs 串接資源名稱。應特別區分 Azure Resource Manager Deployment 與 Web App Code Deployment：兩者雖然能放在同一條 Workflow，但執行目標不同。
+Infrastructure Pipeline 可以先 Checkout Repository，透過 OIDC 登入 Azure，再驗證與部署 Bicep Template，檢查 Outputs 後部署 Application Code。Application Build 可在適當情況下與基礎架構部署分開或並行，但應確保目標資源已就緒才部署程式。應特別區分 Azure Resource Manager Deployment 與 Web App Code Deployment：兩者雖然能放在同一條 Workflow，但執行目標不同。
 
 ### 實務案例或教學引導
 
@@ -166,17 +206,17 @@ Infrastructure Pipeline 可以先 Checkout Repository，透過 OIDC 登入 Azure
 
 ### 教學提醒
 
-正式環境建議加入 What-if、Review 與適當的 Approval；本課程只做 Instructor-led Demonstration。
+投影片第一段 CLI 使用 Resource Group 範圍的 `az deployment group create`；後面的 Workflow 範例則使用 Subscription 範圍的 `az deployment sub create`。兩者需要相容的 Template Target Scope、權限與參數，不能直接互換；範例中的 `LOCATION` 也需事先設定。範例依賴 `bicep-whatif` Job，完整 Workflow 必須另行定義該 Job 與 OIDC 權限。正式環境建議加入 What-if、Review 與適當的 Approval。
 
 ---
 
 # Module 4：Microsoft Entra ID 基礎
 
 - 時間：30 分鐘
-- 投影片：Slides 8–10
+- 投影片：Slides 10–12
 
 
-## Slide 8：Microsoft Entra ID 簡介
+## Slide 10：Microsoft Entra ID 簡介
 
 ### 講解目標
 
@@ -196,7 +236,7 @@ Microsoft Entra ID 與 Azure RBAC 的授權範圍不同；SQL Database 還需要
 
 ---
 
-## Slide 9：現代化身分驗證：OAuth 2.0 與 OpenID Connect（OIDC）
+## Slide 11：現代化身分驗證：OAuth 2.0 與 OpenID Connect（OIDC）
 
 ### 講解目標
 
@@ -216,7 +256,7 @@ Token Validation 包含 Issuer、Audience、Signature 與 Lifetime；不能只�
 
 ---
 
-## Slide 10：Microsoft Entra Application Registration 與 API Permissions
+## Slide 12：Microsoft Entra Application Registration 與 API Permissions
 
 ### 講解目標
 
@@ -234,15 +274,17 @@ Token Validation 包含 Issuer、Audience、Signature 與 Lifetime；不能只�
 
 需要具備 App Registration 管理權限的帳號；授課前應預先準備，避免學員被 Tenant Policy 阻擋。
 
+投影片提到以 Azure AD B2C 支援外部身分；此服務自 2025 年 5 月 1 日起不再向新客戶提供購買。新客戶應依情境評估 Microsoft Entra External ID，既有 B2C 客戶則依官方文件與現行支援狀態規劃；不要將 B2C 說成唯一方式。
+
 ---
 
 # Module 5：Microsoft Authentication Library
 
 - 時間：35 分鐘
-- 投影片：Slides 11–13
+- 投影片：Slides 13–15
 
 
-## Slide 11：Microsoft Authentication Library（MSAL）簡介
+## Slide 13：Microsoft Authentication Library（MSAL）簡介
 
 ### 講解目標
 
@@ -250,7 +292,7 @@ Token Validation 包含 Issuer、Audience、Signature 與 Lifetime；不能只�
 
 ### 講師講稿
 
-MSAL 是 Microsoft Authentication Library，協助應用程式取得與快取 Microsoft Identity Platform 的 Tokens。Microsoft.Identity.Web 建立在相關身分驗證元件上，簡化 ASP.NET Core Web App 與 API 的整合。對使用者登入，主要介紹 OpenID Connect；若要呼叫下游 Protected API，才需要進一步處理 Access Token Acquisition 與 Cache。
+MSAL 是 Microsoft Authentication Library，協助應用程式取得與快取 Microsoft Identity Platform 的 Tokens。Microsoft.Identity.Web 建立在相關身分驗證元件上，簡化 ASP.NET Core Web App 與 API 的整合；Microsoft.Identity.Web.UI 則提供可整合的登入與登出 UI。對使用者登入，主要介紹 OpenID Connect；若要呼叫下游 Protected API，才需要進一步處理 Access Token Acquisition 與 Cache。舊版 ADAL 應依官方遷移指引評估轉換至 MSAL。
 
 ### 實務案例或教學引導
 
@@ -262,7 +304,7 @@ MSAL 與 Managed Identity 是互補技術；不要將 MSAL 說成 Managed Identi
 
 ---
 
-## Slide 12：在 ASP.NET Core 中整合 Microsoft.Identity.Web
+## Slide 14：在 ASP.NET Core 中整合 Microsoft.Identity.Web
 
 ### 講解目標
 
@@ -274,15 +316,15 @@ MSAL 與 Managed Identity 是互補技術；不要將 MSAL 說成 Managed Identi
 
 ### 實務案例或教學引導
 
-對照 day3.qmd 的 JSON 與 C# 程式碼，指出哪個設定與 App Registration 的 Client ID 對應。
+對照投影片的 JSON 與 C# 程式碼，指出哪個設定與 App Registration 的 Client ID 對應。
 
 ### 教學提醒
 
-不要在 Application Settings 中放入不必要的 Client Secret；實際的 Web App Authentication Configuration 應以預先測試的專案為準。
+不要將 Client Secret 寫死在程式碼或提交至 Repository；若應用程式的登入流程需要用戶端認證，應依實際設定安全管理 Secret 或 Certificate。投影片 JSON 範例中的 `//` 是教學註解，複製到嚴格 JSON 檔案時應移除註解。
 
 ---
 
-## Slide 13：實作 Microsoft Entra ID 使用者身分驗證（User Authentication）
+## Slide 15：用 Microsoft.Identity.Web 實作 Microsoft Entra ID 使用者身分驗證
 
 ### 講解目標
 
@@ -298,17 +340,17 @@ ASP.NET Core 透過 AddMicrosoftIdentityWebApp 設定 OpenID Connect。UseAuthen
 
 ### 教學提醒
 
-本頁的 User Authentication 不等於 Azure SQL Database 的 Workload Authentication。
+本頁的 User Authentication 不等於 Azure SQL Database 的 Workload Authentication。投影片只示範註冊與 Middleware；需另外設定受保護頁面、登入／登出路由與相關 UI，不能假設範例程式碼本身已完成這些功能。
 
 ---
 
 # Module 6：Managed Identity 與 Passwordless Authentication
 
 - 時間：35 分鐘
-- 投影片：Slides 14–17
+- 投影片：Slides 16–21
 
 
-## Slide 14：Azure Managed Identity 簡介
+## Slide 16：Azure Managed Identity 簡介
 
 ### 講解目標
 
@@ -328,7 +370,7 @@ Managed Identity 不是讓所有 Azure Resources 自動互相信任；需要分�
 
 ---
 
-## Slide 15：System-Assigned 與 User-Assigned Managed Identity 比較
+## Slide 17：System-Assigned 與 User-Assigned Managed Identity 比較
 
 ### 講解目標
 
@@ -348,7 +390,43 @@ System-Assigned Identity 與 Azure Resource 的生命週期綁定，適合單一
 
 ---
 
-## Slide 16：實作 Azure SQL Passwordless Authentication
+## Slide 18：Recap：Azure 身分識別技術比較
+
+### 講解目標
+
+區分 Entra ID Application、Service Principal 與 Managed Identity。
+
+### 講師講稿
+
+Entra ID Application 是應用程式的身分定義，包含驗證與應用程式設定；Service Principal 是應用程式在特定 Tenant 中的身分，可用於授權。Managed Identity 則是由 Azure 管理認證的特殊 Service Principal，不需要為它自行建立 App Registration 或管理長期 Secret。
+
+再對照 System-Assigned 與 User-Assigned：前者與資源生命週期綁定，後者可獨立存在並指派給多個支援的資源。Azure RBAC 指派給實際的身分，例如 Service Principal 或 Managed Identity，而不是直接指派給 Application Definition。
+
+### 教學提醒
+
+Application Object、Service Principal 與 Managed Identity 具有不同生命週期；檢查及移除任一物件前，先確認相依的授權與工作負載。
+
+---
+
+## Slide 19：Azure Identity best practices
+
+### 講解目標
+
+依工作負載、執行位置與身分生命週期選擇適當身分。
+
+### 講師講稿
+
+Web App 的使用者登入需要 App Registration；Azure 上的應用程式存取 Key Vault、Storage 或 Azure SQL，優先評估 Managed Identity。若多個 Workloads 確有共用權限的需求，可考慮 User-Assigned Managed Identity，但必須評估共用身分的影響範圍。
+
+GitHub Actions 等 Azure 外部 CI/CD 工作負載可使用 Workload Identity Federation，避免保存長期憑證。投影片的 Deployment Center 示範使用具 Federated Credential 的 User-Assigned Managed Identity；也可依治理需求使用具有 Federation 的 App Registration／Service Principal。
+
+### 教學提醒
+
+速查表是起點，不代表共用身分或擴大權限是預設選項；應以最小權限、可稽核性與實際執行環境決定。
+
+---
+
+## Slide 20：針對 Azure SQL DB 使用 Passwordless Authentication
 
 ### 講解目標
 
@@ -368,7 +446,7 @@ System-Assigned Identity 與 Azure Resource 的生命週期綁定，適合單一
 
 ---
 
-## Slide 17：MSAL、Managed Identity 與 GitHub OIDC 身分驗證流程比較
+## Slide 21：MSAL、Managed Identity 與 GitHub OIDC 登入比較
 
 ### 講解目標
 
@@ -391,10 +469,10 @@ System-Assigned Identity 與 Azure Resource 的生命週期綁定，適合單一
 # Module 7：Azure Key Vault
 
 - 時間：20 分鐘
-- 投影片：Slides 18–19
+- 投影片：Slides 22–23
 
 
-## Slide 18：Azure Key Vault 簡介
+## Slide 22：Azure Key Vault 簡介
 
 ### 講解目標
 
@@ -414,7 +492,7 @@ Managed Identity 能讓存取 Key Vault 時不必管理憑證，但 Key Vault �
 
 ---
 
-## Slide 19：使用 Managed Identity 存取 Azure Key Vault
+## Slide 23：使用 Managed Identity 存取 Azure Key Vault
 
 ### 講解目標
 
@@ -423,6 +501,8 @@ Managed Identity 能讓存取 Key Vault 時不必管理憑證，但 Key Vault �
 ### 講師講稿
 
 Application 使用 Azure.Identity 的 DefaultAzureCredential 與 Azure.Security.KeyVault.Secrets 的 SecretClient 讀取 Key Vault。Local Development 可能透過開發者登入身分取得 Token，部署到 App Service 後則可使用 Managed Identity。目標 Key Vault 必須授予 Secrets Read Permission。實際測試時要區分 Authentication Failure、Authorization Failure 與 Network Failure。
+
+投影片也示範 `SecretClientOptions` 的重試設定，以及 Azure.Identity、Microsoft Entra ID 和 Key Vault 的 Token 流程。`DefaultAzureCredential` 會依環境尋找可用認證；確認實際使用的是預期身分，不要假設本機登入者與 App Service 的 Managed Identity 一定具有相同權限。
 
 ### 實務案例或教學引導
 
@@ -437,10 +517,10 @@ Application 使用 Azure.Identity 的 DefaultAzureCredential 與 Azure.Security.
 # Module 8：Hands-on Lab 3
 
 - 時間：45 分鐘
-- 投影片：Slides 20–24
+- 投影片：Slides 24–27
 
 
-## Slide 20：Lab 3：安全應用程式架構與實作目標
+## Slide 24：Lab 3：安全應用程式架構與實作目標
 
 ### 講解目標
 
@@ -448,7 +528,9 @@ Application 使用 Azure.Identity 的 DefaultAzureCredential 與 Azure.Security.
 
 ### 講師講稿
 
-Day 3 的 Lab 涵蓋 Entra User Sign-in、Managed Identity、Azure SQL Passwordless Connectivity、Key Vault 與 GitHub Actions。由於時間只有 45 分鐘，不能要求每位學員從零建立所有資源。講師應先準備 App Registration、SQL Database Principal、Key Vault、GitHub Federated Credential 與可部署的 Application Version。學員聚焦在觀察、設定少數關鍵步驟與驗證結果。
+Day 3 的 Lab 涵蓋 Entra User Sign-in、Managed Identity、Azure SQL Passwordless Connectivity、Key Vault 與執行已準備好的 GitHub Actions Deployment。建議在 45 分鐘內使用預先準備的 App Registration、SQL 管理權限、Key Vault、GitHub Federated Credential 與可部署的 Application Version，並視時間安排學員操作與講師示範。
+
+使用 Actions 執行已準備的 Workflow，觀察 Checkout、Build、Test、Azure Login 與 Deploy；若支援 `workflow_dispatch`，可手動觸發。指出 OIDC 信任設定，完成後檢查 App Service 與 Application Health。投影片將此列為 Lab 目標，並沒有獨立的 GitHub Actions Lab 頁面。
 
 ### 實務案例或教學引導
 
@@ -460,7 +542,7 @@ Day 3 的 Lab 涵蓋 Entra User Sign-in、Managed Identity、Azure SQL Passwordl
 
 ---
 
-## Slide 21：設定 ASP.NET Core 的 Microsoft Entra ID Authentication
+## Slide 25：設定 ASP.NET Core 的 Microsoft Entra ID Authentication
 
 ### 講解目標
 
@@ -480,7 +562,7 @@ Day 3 的 Lab 涵蓋 Entra User Sign-in、Managed Identity、Azure SQL Passwordl
 
 ---
 
-## Slide 22：啟用 Managed Identity 與 Azure SQL Passwordless Connectivity
+## Slide 26：啟用 Managed Identity 與 Azure SQL Passwordless Connectivity
 
 ### 講解目標
 
@@ -500,7 +582,7 @@ Network Connectivity、Authentication 與 Database Authorization 是三個獨立
 
 ---
 
-## Slide 23：在 ASP.NET Core 中整合 Azure Key Vault
+## Slide 27：在 ASP.NET Core 中整合 Azure Key Vault
 
 ### 講解目標
 
@@ -520,33 +602,13 @@ Network Connectivity、Authentication 與 Database Authorization 是三個獨立
 
 ---
 
-## Slide 24：使用 GitHub Actions 自動化應用程式部署
-
-### 講解目標
-
-執行準備好的 GitHub Actions Workflow。
-
-### 講師講稿
-
-學員在 Repository 的 Actions 頁面執行 workflow_dispatch，觀察 Checkout、Build、Test、Azure Login 與 Deploy。講師指出 OIDC Federation 的信任設定，以及 Bicep Infrastructure Deployment 的位置。完成後檢查 App Service 版本與 Application Health。Workflow 執行成功仍需確認應用程式實際可用。
-
-### 實務案例或教學引導
-
-請學員找出 Azure Login Step 與 Deployment Step，並說明為何兩者都需要。
-
-### 教學提醒
-
-避免現場臨時建立 Federated Credential；提前驗證 Repository、Branch、Environment 與 RBAC Scope。
-
----
-
 # Module 9：Application Monitoring 與 Q&A
 
 - 時間：20 分鐘
-- 投影片：Slides 25–26
+- 投影片：Slides 28–29
 
 
-## Slide 25：使用 Azure Monitor 與 Application Insights 監控應用程式
+## Slide 28：使用 Azure Monitor 與 Application Insights 監控應用程式
 
 ### 講解目標
 
@@ -554,7 +616,7 @@ Network Connectivity、Authentication 與 Database Authorization 是三個獨立
 
 ### 講師講稿
 
-Azure Monitor 提供 Metrics、Logs 與 Alerts；Application Insights 用於觀察 Application Requests、Dependencies、Exceptions 與 Performance。講師可展示 Requests 與 Failures，若已完成 Instrumentation，也可以展示 Azure SQL Dependency Telemetry。應強調 Observability 不等於單純收集 Logs，還要能回答使用者體驗、效能與故障原因等問題。
+Azure Monitor 提供 Metrics、Logs 與 Alerts；Application Insights 用於觀察 Application Requests、Dependencies、Exceptions 與 Performance。講師可展示 Requests 與 Failures，若已完成 Instrumentation，也可以展示 Azure SQL Dependency Telemetry。使用 Kusto Query Language（KQL）查詢所選 Application Insights 或 Log Analytics Workspace 的 Telemetry，並依實際資料表與欄位調整查詢。應強調 Observability 不等於單純收集 Logs，還要能回答使用者體驗、效能與故障原因等問題。
 
 ### 實務案例或教學引導
 
@@ -566,7 +628,7 @@ Telemetry 需要正確的 Instrumentation 與 Configuration，不能假設所有
 
 ---
 
-## Slide 26：最終應用程式現代化架構與課程總結
+## Slide 29：最終應用程式現代化架構與課程總結
 
 ### 講解目標
 
@@ -593,15 +655,15 @@ Telemetry 需要正確的 Instrumentation 與 Configuration，不能假設所有
 | Module | Slides | Duration |
 |---|---|---:|
 | DevSecOps 簡介 | 1–2 | 15 分鐘 |
-| GitHub Actions CI/CD | 3–5 | 25 分鐘 |
-| Infrastructure Automation with Bicep | 6–7 | 15 分鐘 |
-| Microsoft Entra ID 基礎 | 8–10 | 30 分鐘 |
-| Microsoft Authentication Library | 11–13 | 35 分鐘 |
-| Managed Identity 與 Passwordless Authentication | 14–17 | 35 分鐘 |
-| Azure Key Vault | 18–19 | 20 分鐘 |
-| Hands-on Lab 3 | 20–24 | 45 分鐘 |
-| Application Monitoring 與 Q&A | 25–26 | 20 分鐘 |
-| Total | 26 Slides | 240 分鐘 |
+| GitHub Actions CI/CD | 3–7 | 25 分鐘 |
+| Infrastructure Automation with Bicep | 8–9 | 15 分鐘 |
+| Microsoft Entra ID 基礎 | 10–12 | 30 分鐘 |
+| Microsoft Authentication Library | 13–15 | 35 分鐘 |
+| Managed Identity 與 Passwordless Authentication | 16–21 | 35 分鐘 |
+| Azure Key Vault | 22–23 | 20 分鐘 |
+| Hands-on Lab 3 | 24–27 | 45 分鐘 |
+| Application Monitoring 與 Q&A | 28–29 | 20 分鐘 |
+| Total | 29 Slides | 240 分鐘 |
 
 ## 講師準備事項
 
@@ -623,7 +685,8 @@ Telemetry 需要正確的 Instrumentation 與 Configuration，不能假設所有
 ### GitHub Actions 與 Bicep
 
 - 準備 GitHub Repository、Workflow 與 Bicep Template。
-- 驗證 OIDC Federated Credential、Azure RBAC 與 Deployment Workflow。
+- 確認 Deployment Center 操作所需的 GitHub Repository 寫入及 Azure 身分／RBAC 設定權限。
+- 驗證 OIDC Federated Credential 的 Repository、Branch 或 Environment、Azure RBAC 與 Deployment Workflow。
 
 ### Application Monitoring
 
@@ -642,3 +705,8 @@ Telemetry 需要正確的 Instrumentation 與 Configuration，不能假設所有
 - [App Service Managed Identity to Azure SQL Database](https://learn.microsoft.com/azure/app-service/tutorial-connect-msi-sql-database)
 - [GitHub Actions OIDC Authentication to Azure](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect)
 - [GitHub Actions Deployment to Azure App Service](https://learn.microsoft.com/azure/app-service/deploy-github-actions)
+- [App Service Deployment Center](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment)
+- [Azure AD B2C Overview and Availability](https://learn.microsoft.com/azure/active-directory-b2c/overview)
+- [Microsoft Entra External ID](https://learn.microsoft.com/entra/external-id/)
+- [Azure SQL Passwordless Migration](https://learn.microsoft.com/azure/azure-sql/database/azure-sql-passwordless-migration)
+- [Key Vault and Azure Web App Tutorial](https://learn.microsoft.com/azure/key-vault/general/tutorial-net-create-vault-azure-web-app)
