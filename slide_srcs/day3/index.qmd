@@ -863,6 +863,40 @@ KeyVaultSecret secret = client.GetSecret("<secret-name>");
 string secretValue = secret.Value;
 ```
 
+認證層的呼叫架構：
+
+```{.text code-line-numbers="false"}
+.NET Application
+      |
+      v
+Azure.Identity
+(DefaultAzureCredential)
+      |
+      v
+Microsoft Entra ID
+      |
+      | Access Token
+      v
+Azure Key Vault
+      |
+      v
+   Secrets
+```
+
+<br/>
+
+### MSAL.NET vs Azure.Identity
+
+Scenario | Recommended library
+--- | ---
+Authenticate users in ASP.NET Core | Microsoft.Identity.Web
+Acquire Microsoft Graph tokens directly | MSAL.NET
+Access Azure Key Vault | Azure.Identity
+Access Azure Blob Storage | Azure.Identity
+Access Azure SQL with Entra authentication | Azure.Identity or supported database-driver authentication
+Access Azure resources using Managed Identity | Azure.Identity
+
+
 ::: {.callout-tip}
 ### Best Practices
 - [Azure Key Vault Secrets Client Library for .NET 官方說明](https://learn.microsoft.com/dotnet/api/overview/azure/security.keyvault.secrets-readme){target="_blank"}
