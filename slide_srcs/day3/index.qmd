@@ -23,6 +23,12 @@ format:
                 .text-center {
                 text-align: center;
                 }
+                .reveal #total-summary pre code {
+                max-height: 800px;
+                }
+                .reveal .slides pre.identity-flow code {
+                max-height: none;
+                }
                 </style>
 from: markdown+emoji
 code-annotations: below
@@ -885,7 +891,7 @@ string secretValue = secret.Value;
 
 認證層的呼叫架構：
 
-```{.text code-line-numbers="false"}
+```{.text .identity-flow code-line-numbers="false"}
 .NET Application
       |
       v
@@ -1063,5 +1069,33 @@ Application Insights 需要適當的 Instrumentation 與 Configuration，不能�
 - User Identity、Workload Identity 與 CI/CD Identity 應清楚分離。
 - Passwordless 不代表不需要 Authorization。
 - CI/CD、IaC 與 Monitoring 是持續現代化的重要組成。
+
+## Total Summary {.scrollable}
+
+<br/>
+
+```{.text code-line-numbers=false collapse=false}
+Azure Application Modernization
+|
++-- Day 1: Foundations and Hosting
+|   +-- Azure services, regions, governance and networking
+|   +-- 6Rs, Well-Architected, availability and scaling
+|   `-- Lab: ASP.NET Core -> Azure App Service
+|
++-- Day 2: Application and Database Migration
+|   +-- Assess dependencies -> plan -> migrate -> validate
+|   +-- GitHub Copilot Modernization -> App Service
+|   +-- Azure SQL Database / Managed Instance / SQL Server on VM
+|   `-- SQL Server -> DMS offline -> Azure SQL -> validate
+|
+`-- Day 3: Secure Delivery and Operations
+    +-- DevSecOps -> GitHub Actions + OIDC -> Bicep
+    +-- User identity: Entra ID + Microsoft.Identity.Web / MSAL
+    +-- Workload identity: Managed Identity -> SQL / Key Vault
+    +-- CI/CD identity: OIDC federation + least-privilege RBAC
+    `-- Azure Monitor + Application Insights -> feedback
+```
+
+<br/>
 
 ### Q&A
