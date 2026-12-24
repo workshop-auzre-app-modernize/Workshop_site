@@ -716,6 +716,10 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - 已建立的 Azure Subscription
 - 已部署的 ASP.NET Core Application
 - Azure Database Migration Service 實例(<br/>使用的 Azure Subscription 需有啟用 [`Microsoft.AzureArcData` provider 的權限](https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource)方可建立)
+   ![](./pics/Azure_DMS_create_00.png){height="100%" fig-align="left"}<br/>
+   ![](./pics/Azure_DMS_create_01.png){height="100%" fig-align="left"}<br/>
+   DMS 服務在建立時要選擇是 SQL Server to Azure SQL Database 的移轉類型:
+   ![](./pics/Azure_DMS_create_02.png){height="100%" fig-align="left"}<br/>
 - 所需的網路連線與權限
 - 安裝 LocalDB 以便在本地使用範例資料庫
    ![](./pics/VS_Installer_SQLServerLocalDB.png){height="100%" fig-align="center"}
@@ -864,6 +868,8 @@ Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 
 ## 執行資料庫移轉{.scrollable}
 
+[Offline Migration 官方說明文件](https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service#start-a-new-migration){target="_blank"}
+
 ### Step 0: Prepare Source Database bacpac file
 
 1. (Optional)將本地 SQL Server LocalDB 中的範例資料庫匯出為 bacpac 檔案，以便後續使用 Azure Database Migration Service 進行移轉。
@@ -913,6 +919,15 @@ Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 
 Database Schema 與 Data 成功移轉至 Azure SQL Database。
 
+::: {.callout-tip}
+如果 Migration 無法成功，因為本Lab使用的範例資料庫 bacpac 檔案結構不複雜，可使用 Import/ Apply bacpac 檔案的方式匯入：
+
+1. 使用 SSMS 連接 Azure SQL Database 所屬的 Azure SQL Server 後，對要匯入的資料庫右鍵點擊，選擇 Tasks -> Database DevOps -> Apply bacpac/dacpac： 
+   ![](./pics/SSMS_apply_example_db_to_azure_sqldb_01.png){height="100%" fig-align="center"}
+
+2. 在 Azure SQL Database 中手動匯入：
+   ![](./pics/Azure_SQL_Server_import_DB_01.png){height="100%" fig-align="center"}
+:::
 
 ## 驗證移轉後的資料庫{.scrollable}
 
