@@ -1058,7 +1058,7 @@
 <ul>
 <li>已建立的 Azure Subscription</li>
 <li>已部署的 ASP.NET Core Application</li>
-<li>Azure Database Migration Service 實例(<br>使用的 Azure Subscription 需有啟用 <a href="https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource"><code>Microsoft.AzureArcData</code> provider 的權限</a>方可建立)</li>
+<li>Azure Database Migration Service 實例(<br>使用的 Azure Subscription 需有啟用 <a href="https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource"><code>Microsoft.AzureArcData</code> provider 的權限</a>方可建立) <img data-src="./pics/Azure_DMS_create_00.png" class="quarto-figure quarto-figure-left" style="height:100.0%"><br> <img data-src="./pics/Azure_DMS_create_01.png" class="quarto-figure quarto-figure-left" style="height:100.0%"><br> DMS 服務在建立時要選擇是 SQL Server to Azure SQL Database 的移轉類型: <img data-src="./pics/Azure_DMS_create_02.png" class="quarto-figure quarto-figure-left" style="height:100.0%"><br></li>
 <li>所需的網路連線與權限</li>
 <li>安裝 LocalDB 以便在本地使用範例資料庫 <img data-src="./pics/VS_Installer_SQLServerLocalDB.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
 <li>安裝 SQL Server Migration Assistant (SSMA) 以便協助資料庫移轉，確定 Migration 功能組件有安裝： <img data-src="./pics/SSMS_Install_Hybrid-and-Migration.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></li>
@@ -1204,6 +1204,7 @@
 </section>
 <section id="執行資料庫移轉" class="slide level2 scrollable">
 <h2>執行資料庫移轉</h2>
+<p><a href="https://learn.microsoft.com/data-migration/sql-server/database/database-migration-service#start-a-new-migration" target="_blank">Offline Migration 官方說明文件</a></p>
 <h3 id="step-0-prepare-source-database-bacpac-file">Step 0: Prepare Source Database bacpac file</h3>
 <ol type="1">
 <li>(Optional)將本地 SQL Server LocalDB 中的範例資料庫匯出為 bacpac 檔案，以便後續使用 Azure Database Migration Service 進行移轉。
@@ -1252,6 +1253,23 @@
 </ul>
 <h3 id="expected-result-2">Expected Result</h3>
 <p>Database Schema 與 Data 成功移轉至 Azure SQL Database。</p>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Tip</strong></p>
+</div>
+<div class="callout-content">
+<p>如果 Migration 無法成功，因為本Lab使用的範例資料庫 bacpac 檔案結構不複雜，可使用 Import/ Apply bacpac 檔案的方式匯入：</p>
+<ol type="1">
+<li><p>使用 SSMS 連接 Azure SQL Database 所屬的 Azure SQL Server 後，對要匯入的資料庫右鍵點擊，選擇 Tasks -&gt; Database DevOps -&gt; Apply bacpac/dacpac： <img data-src="./pics/SSMS_apply_example_db_to_azure_sqldb_01.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p></li>
+<li><p>在 Azure SQL Database 中手動匯入： <img data-src="./pics/Azure_SQL_Server_import_DB_01.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p></li>
+</ol>
+</div>
+</div>
+</div>
 </section>
 <section id="驗證移轉後的資料庫" class="slide level2 scrollable">
 <h2>驗證移轉後的資料庫</h2>
