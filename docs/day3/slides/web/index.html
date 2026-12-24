@@ -1456,7 +1456,7 @@ tests/</code></pre>
 </section>
 <section id="azure-key-vault-簡介" class="slide level2 scrollable">
 <h2>Azure Key Vault 簡介</h2>
-<p>Azure Key Vault 用於集中管理機密資料、API Keys 與密碼資產。</p>
+<p><a href="https://learn.microsoft.com/azure/key-vault/general/overview" target="_blank">Azure Key Vault</a> 用於集中管理機密資料、API Keys 與密碼資產。</p>
 <h3 id="主要類型">主要類型</h3>
 <ul>
 <li>Secrets：例如 API Keys、外部服務 Credentials。</li>
@@ -1470,6 +1470,108 @@ tests/</code></pre>
 <li>啟用 Logging 與必要的 Network Restrictions，限制非授權的存取。</li>
 <li>不將 Secrets 直接寫在程式碼或設定檔，而被意外提交到 Git Repository。</li>
 </ul>
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Azure Key Vault Usage in Azure Web Apps</strong></p>
+</div>
+<div class="callout-content">
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Usage</th>
+<th>Description</th>
+<th>Example</th>
+<th>Integration Method</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Database Connection Strings</td>
+<td>Securely store database credentials and connection strings.</td>
+<td>Azure SQL connection string</td>
+<td>Key Vault Reference / Azure SDK</td>
+</tr>
+<tr class="even">
+<td>API Keys</td>
+<td>Store API keys for accessing external services.</td>
+<td>OpenAI API key, payment gateway API key</td>
+<td>Key Vault Reference / Azure SDK</td>
+</tr>
+<tr class="odd">
+<td>Application Secrets</td>
+<td>Securely store sensitive application credentials.</td>
+<td>OAuth client secrets, application credentials</td>
+<td>Key Vault Reference / Azure SDK</td>
+</tr>
+<tr class="even">
+<td>TLS/SSL Certificates</td>
+<td>Manage certificates for HTTPS connections.</td>
+<td>Custom domain HTTPS certificate</td>
+<td>App Service Certificate Integration</td>
+</tr>
+<tr class="odd">
+<td>Client Certificates</td>
+<td>Store certificates for outbound authentication.</td>
+<td>Certificate-based authentication to external APIs</td>
+<td>Azure SDK / Certificate Integration</td>
+</tr>
+<tr class="even">
+<td>Encryption Keys</td>
+<td>Manage cryptographic keys for data encryption and decryption.</td>
+<td>Encrypt sensitive application data</td>
+<td>Azure SDK</td>
+</tr>
+<tr class="odd">
+<td>Digital Signatures</td>
+<td>Perform cryptographic signing and verification.</td>
+<td>Sign application-generated documents</td>
+<td>Azure SDK</td>
+</tr>
+<tr class="even">
+<td>Secret Rotation</td>
+<td>Update credentials without changing application code.</td>
+<td>Rotate database passwords or API keys</td>
+<td>Key Vault Reference / Azure SDK</td>
+</tr>
+<tr class="odd">
+<td>Environment-Specific Configuration</td>
+<td>Manage separate secrets for different environments.</td>
+<td>Dev/Test/Prod database credentials</td>
+<td>Key Vault Reference / Azure SDK</td>
+</tr>
+<tr class="even">
+<td>Shared Secrets</td>
+<td>Centrally manage secrets accessed by multiple applications.</td>
+<td>Multiple Web Apps using the same API credentials</td>
+<td>Managed Identity + Key Vault</td>
+</tr>
+<tr class="odd">
+<td>Certificate Lifecycle Management</td>
+<td>Manage certificate import, renewal, and expiration.</td>
+<td>Application authentication certificates</td>
+<td>Key Vault Certificates</td>
+</tr>
+<tr class="even">
+<td>CI/CD Integration</td>
+<td>Securely retrieve secrets during deployment pipelines.</td>
+<td>GitHub Actions / Azure DevOps</td>
+<td>Pipeline Key Vault Integration</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
 </section>
 <section id="使用-managed-identity-存取-azure-key-vault" class="slide level2 scrollable">
 <h2>使用 Managed Identity 存取 Azure Key Vault</h2>
