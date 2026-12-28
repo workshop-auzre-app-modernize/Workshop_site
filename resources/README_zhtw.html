@@ -111,7 +111,12 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#工作坊資源" id="toc-工作坊資源" class="nav-link active" data-scroll-target="#工作坊資源">工作坊資源</a></li>
+  <li><a href="#工作坊資源" id="toc-工作坊資源" class="nav-link active" data-scroll-target="#工作坊資源">工作坊資源</a>
+  <ul class="collapse">
+  <li><a href="#工作坊文件" id="toc-工作坊文件" class="nav-link" data-scroll-target="#工作坊文件">工作坊文件</a></li>
+  <li><a href="#簡報-pdf" id="toc-簡報-pdf" class="nav-link" data-scroll-target="#簡報-pdf">簡報 PDF</a></li>
+  <li><a href="#azure-設定檔" id="toc-azure-設定檔" class="nav-link" data-scroll-target="#azure-設定檔">Azure 設定檔</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -123,15 +128,39 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="工作坊資源" class="level1">
 <h1>工作坊資源</h1>
+<blockquote class="blockquote">
+<p><strong>語言 / Language：</strong> <a href="README.md">English</a></p>
+</blockquote>
 <p>此資料夾包含三天 <strong>Azure 應用程式現代化</strong> 工作坊的支援教材與設定檔。</p>
+<section id="工作坊文件" class="level2">
+<h2 class="anchored" data-anchor-id="工作坊文件">工作坊文件</h2>
 <ul>
-<li><code>Agenda.md</code> - 完整工作坊議程，包含學習目標、每日主題、實作實驗、先決條件及預期成果。</li>
-<li><code>Administrator Handout.docx</code> - 提供講師與管理員使用的管理指引及環境設定資訊。</li>
-<li><code>Azure Policy Parameters.json</code> - Azure Policy 參數，用於限制工作坊部署僅能使用核准的資源類型及台灣北部位置。</li>
-<li><code>Complete Admin Configuration.json</code> - 管理員整合設定，包括 Azure Policy 參數，以及第 3 天驗證實驗所需的 Microsoft Entra ID 設定。</li>
+<li><a href="../resources/Agenda.html"><code>Agenda.md</code></a> - 完整的三天工作坊議程，包含課程概述、先決條件、學習目標、每日主題、實作實驗及預期成果。</li>
+<li><a href="Administrator Handout.docx"><code>Administrator Handout.docx</code></a> - 提供講師與工作坊管理員使用的管理指引及環境設定資訊。</li>
+</ul>
+</section>
+<section id="簡報-pdf" class="level2">
+<h2 class="anchored" data-anchor-id="簡報-pdf">簡報 PDF</h2>
+<ul>
+<li><a href="pdfs/day1.pdf"><code>pdfs/day1.pdf</code></a> - 第 1 天：Azure 基礎概念與應用程式現代化。</li>
+<li><a href="pdfs/day2.pdf"><code>pdfs/day2.pdf</code></a> - 第 2 天：應用程式與資料庫移轉。</li>
+<li><a href="pdfs/day3.pdf"><code>pdfs/day3.pdf</code></a> - 第 3 天：應用程式安全現代化與 DevSecOps。</li>
+</ul>
+</section>
+<section id="azure-設定檔" class="level2">
+<h2 class="anchored" data-anchor-id="azure-設定檔">Azure 設定檔</h2>
+<ul>
+<li><a href="Azure Policy Parameters.json"><code>Azure Policy Parameters.json</code></a> - Azure Policy 參數，用於限制部署僅能使用核准的資源類型及 <code>Taiwan North</code>（台灣北部）位置。</li>
+<li><a href="Complete Admin Configuration.json"><code>Complete Admin Configuration.json</code></a> - 管理員整合設定：
+<ul>
+<li>Azure Policy 資源類型與位置限制。</li>
+<li>第 3 天 MSAL 使用者登入實驗所需的 Microsoft Entra 租用戶設定。</li>
+<li>單一租用戶 Web 應用程式註冊指引、重新導向 URI 格式、權限及清理建議。</li>
+</ul></li>
 </ul>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

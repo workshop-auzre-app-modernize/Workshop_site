@@ -1,0 +1,47 @@
+{
+  "azurePolicyAssignmentParameters": {
+    "listOfResourceTypesAllowed": {
+      "value": [
+        "Microsoft.Resources/subscriptions/resourceGroups",
+        "Microsoft.Resources/deployments",
+        "Microsoft.Web/serverfarms",
+        "Microsoft.Web/sites",
+        "Microsoft.Web/sites/config",
+        "Microsoft.Web/sites/basicPublishingCredentialsPolicies",
+        "Microsoft.Sql/servers",
+        "Microsoft.Sql/servers/databases",
+        "Microsoft.Sql/servers/firewallRules",
+        "Microsoft.Sql/servers/administrators",
+        "Microsoft.DataMigration/services",
+        "Microsoft.DataMigration/migrationServices",
+        "Microsoft.DataMigration/databaseMigrations",
+        "Microsoft.KeyVault/vaults",
+        "Microsoft.KeyVault/vaults/secrets",
+        "Microsoft.Insights/components",
+        "Microsoft.OperationalInsights/workspaces",
+        "Microsoft.Storage/storageAccounts",
+        "Microsoft.Storage/storageAccounts/blobServices",
+        "Microsoft.Storage/storageAccounts/blobServices/containers",
+        "Microsoft.Authorization/roleAssignments"
+      ]
+    },
+    "listOfAllowedLocations": {
+      "value": [
+        "taiwannorth"
+      ]
+    }
+  },
+  "entraIdLab3Requirements": {
+    "scope": "Microsoft Entra tenant (separate from Azure Policy)",
+    "lab": "Day 3: MSAL user sign-in",
+    "usersCanRegisterApplications": "No, if approved for dedicated training tenant; tenant-wide change",
+    "participantDirectoryRole": "Application Developer (selected participants only)",
+    "alternative": "Instructor-precreated app registrations with participants as owners",
+    "supportedAccountTypes": "Single tenant",
+    "platform": "Web",
+    "redirectUriTemplate": "https://<APP_NAME>.azurewebsites.net/signin-oidc",
+    "clientSecretRequiredForSignIn": false,
+    "apiPermissions": "Minimum necessary; administrator handles consent when required",
+    "cleanup": "Delete lab app registrations and remove temporary role assignments"
+  }
+}
