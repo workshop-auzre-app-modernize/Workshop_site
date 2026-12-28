@@ -63,7 +63,8 @@ code-annotations: below
 :::{.callout-tip}
 ### 課程情境
 
-Day 1 完成 App Service 部署，Day 2 完成 Azure SQL Database 移轉；<br/>Day 3 將強化 Authentication、Workload Identity 與 CI/CD Security。
+Day 1 完成 App Service 部署，Day 2 完成 Azure SQL Database 移轉；  
+Day 3 將強化 Authentication、Workload Identity 與 CI/CD Security。
 :::
 
 ## 安全的軟體開發與部署生命週期(Secure SDLC){.scrollable}
@@ -110,6 +111,8 @@ SDLC (Software Development Life Cycle) 是軟體開發與部署的標準流程�
 GitHub Actions 的 YAML 語法可參考 [官方文件](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax){target="_blank"}。
 :::
 
+
+
 ## ASP.NET Core CI/CD 流程(概念){.scrollable}
 
 1. Checkout Repository
@@ -129,6 +132,8 @@ GitHub Actions 的 YAML 語法可參考 [官方文件](https://docs.github.com/e
 * [Building and testing .NET(GitHub)](https://docs.github.com/en/actions/tutorials/build-and-test-code/net){target="_blank"}
 * [GitHub Actions and .NET(MS Learn)](https://learn.microsoft.com/dotnet/devops/github-actions-overview){target="_blank"}
 :::
+
+{{< pagebreak >}}
 
 ## 使用 GitHub Actions 建置與部署 ASP.NET Core 專案{.scrollable}
 
@@ -157,6 +162,7 @@ jobs:
       - run: dotnet test --configuration Release --no-build             # <3>
       - run: dotnet publish --configuration Release --output ./publish  # <3>
 ```
+
 1. GitHub 官方提供的 [checkout Action](https://github.com/actions/checkout){target="_blank"} 可用於拉出 Git Repository 檔案內容。
 2. GitHub 官方提供的 [setup-dotnet Action](https://github.com/actions/setup-dotnet){target="_blank"} 可用於設定 .NET SDK。
 3. 使用 dotnet CLI 指令進行還原、建置、測試與產生發佈用的最終檔案。
@@ -167,10 +173,8 @@ jobs:
 
 官方教學文件：
 
-::: {
 - [Quickstart: Create a GitHub workflow to publish an app(MS Learn)](https://learn.microsoft.com/dotnet/devops/dotnet-publish-github-action){target="_blank"}
 - [Deploy to Azure App Service by using GitHub Actions(MS Learn)](https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid%2Caspnetcore#generate-deployment-credentials){target="_blank"}
-:::
 
 概念上的進行步驟：
 
@@ -193,7 +197,7 @@ jobs:
 
 ### OpenID Connect(OIDC) Federation 設定之概念說明
 
-0. 在 Azure 端建立 GitHub OIDC Federation 所需的資源: <br/>
+0. 在 Azure 端建立 GitHub OIDC Federation 所需的資源:\ 
    在 Azure Portal 的 [Web App Deploymoent Center 管理頁面](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment){target="_blank"} 設定 "Continuous Deployment"，並選擇 [***User-Assigned Managed Identity***](https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment?tabs=github#what-does-the-user-assigned-identity-option-do-for-github-actions){target="_blank"} 以自動設定/建立完整的 Azure RBAC 授權的 ***Federated Identity Credential***。
    
    :::{.callout-note}
@@ -205,7 +209,10 @@ jobs:
 3. Workflow 取得用於 Azure 的 Access Token。
 4. Azure RBAC 控制 Deployment Identity 可執行的操作。
 
+{{< pagebreak >}}
+
 :::{.callout-tip}
+
 ### OIDC 部署流程概念
 GitHub Actions 透過 OIDC 部署到 Azure Web App 時，不需要在 GitHub 存放長效的 Client Secret 或憑證，而是用短期 OIDC Token 向 Microsoft Entra ID 換取存取權杖。
 
@@ -221,7 +228,7 @@ GitHub Actions 透過 OIDC 部署到 Azure Web App 時，不需要在 GitHub 存
 
 :::
 
-<br/>
+{{< pagebreak >}}
 
 ### Workflow YAML檔的權限與登入設定
 
@@ -236,6 +243,7 @@ steps:
       tenant-id: ${{ secrets.AZURE_TENANT_ID }}             # <2>
       subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }} # <2>
 ```
+
 1. 設定 GitHub Actions Workflow 的權限，允許 Runner 要求 GitHub OIDC Provier 簽章過的 OIDC JWT Token。
 2. 使用 [azure/login](https://github.com/marketplace/actions/azure-login) GitHub Action 並透過 OIDC 取得 Azure Deployment Identity。
 
@@ -322,6 +330,7 @@ resource plan 'Microsoft.Web/serverfarms@2023-12-01' = {   # <3>
   }                                                        # <3>
 }                                                          # <3>
 ```
+
 1. Bicep 宣告參數 (Parameters) 以便依環境輸入設定。
 2. Bicep 宣告參數 (Parameters) 也可指定為Constant Value。
 3. Bicep 宣告可佈署之Azure 資源 (Resources) 並指定其屬性與設定。
@@ -368,7 +377,7 @@ tests/
 
 [Azure-Samples範例 GitHub Action YAML 設定檔](https://github.com/Azure-Samples/bicep-github-actions/blob/main/.github/workflows/bicep-whatif-deploy.yml){target="_blank"}
 
-```{.yaml filename=".github/workflows/bicep-whatif-deploy.yml" code-line-numbers=false}
+```{.yaml code-line-numbers=false}
 bicep-deploy:
   name: 'Bicep Deploy'
   if: github.ref == 'refs/heads/main' 
@@ -399,6 +408,8 @@ bicep-deploy:
           --template-file main.bicep \
           --location $LOCATION 
 ```
+
+{{< pagebreak >}}
 
 ## Microsoft Entra ID 簡介 {.scrollable}
 
@@ -457,7 +468,7 @@ ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的�
 
 ### Application Registration 步驟
 
-[官方教學文件](https://learn.microsoft.com/graph/auth-register-app-v2){target="_blank"}<br/>
+[官方教學文件](https://learn.microsoft.com/graph/auth-register-app-v2){target="_blank"}\
 要使用 Microsoft Entra ID 進行應用程式身分驗證，必須先在 Microsoft Entra ID 管理入口完成 Application Registration:
 
 1. 登入 Microsoft Entra ID 管理入口，選擇「程式註冊」頁面點入後<br/>[(直接網址[https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade](https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade){target="_blank"})]{style="font-size:80%"}<br/>，點選「New registration」:
@@ -504,7 +515,7 @@ ID Token 主要用於登入身分驗證；Access Token 用於存取受保護的�
 ## Microsoft Authentication Library（MSAL）簡介 {.scrollable}
 
 <br/>
-[官方教學文件](https://learn.microsoft.com/entra/msal/){target="_blank"}<br/>
+[官方教學文件](https://learn.microsoft.com/entra/msal/){target="_blank"}\
 MSAL 協助使用各種不同開發框架開發的應用程式，提供一個完整的方法從 [Microsoft Identity Platform](https://learn.microsoft.com/entra/identity-platform/v2-overview){target="_blank"} 取得及快取 Auth Tokens。
 
 ![](./pics/MS_identity_plateform_MSAL.png){height="100%" fig-align="center"}
@@ -562,6 +573,8 @@ Your ASP.NET Core Application
 
 `MSAL` 與 `Microsoft.Identity.Web` 著重應用程式身分驗證整合及 Token Handling；`Managed Identity` 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。
 
+{{< pagebreak >}}
+
 ## 在 ASP.NET Core 中整合 Microsoft.Identity.Web {.scrollable}
 
 ### NuGet Packages
@@ -573,7 +586,7 @@ dotnet add package Microsoft.Identity.Web.UI
 
 ### Application Configuration
 
-```json
+```{.json code-line-numbers="false"}
 {
   "AzureAd": {
     "Instance": "https://login.microsoftonline.com/",
@@ -622,6 +635,10 @@ app.MapRazorPages();
 app.Run();
 ```
 
+::: {.content-visible when-format="pdf"}
+註冊以及使用的邏輯在 Line 5~7 和 Line 13~14。
+:::
+
 [完整範例教學](https://learn.microsoft.com/entra/identity-platform/quickstart-web-app-sign-in?tabs=asp-dot-net-core-workforce%2Casp-dot-net-core-external&pivots=workforce){target="_blank"}
 
 ## Azure Managed Identity 簡介 {.scrollable}
@@ -668,6 +685,8 @@ app.Run();
 - Identity Lifecycle 是否需要獨立管理？
 - Permissions 是否容易維護與稽核？
 
+{{< pagebreak >}}
+
 ## Recap: Azure身分識別(Identity)技術比較{.scrollable}
 
 <br/>
@@ -676,9 +695,9 @@ app.Run();
 
 :::{.callout-important}
 ### 核心觀念
-`Entra ID Application` 定義應用程式；<br/>
-`Service Principal` 是應用程式在特定 Tenant 中的身分；<br/>
-`Managed Identity` 是由 Azure 管理認證的特殊 Service Principal。<br/>
+`Entra ID Application` 定義應用程式；\
+`Service Principal` 是應用程式在特定 Tenant 中的身分；\
+`Managed Identity` 是由 Azure 管理認證的特殊 Service Principal。\
 :::
 
 <br/>
@@ -775,7 +794,7 @@ app.Run();
 
 ### SQL 授權示例
 
-```sql
+```{.sql code-line-numbers=false .code-overflow-wrap}
 CREATE USER [<app-service-name>] FROM EXTERNAL PROVIDER;
 ALTER ROLE db_datareader ADD MEMBER [<app-service-name>];
 ALTER ROLE db_datawriter ADD MEMBER [<app-service-name>];
@@ -783,7 +802,7 @@ ALTER ROLE db_datawriter ADD MEMBER [<app-service-name>];
 
 ### Connection String 概念
 
-```text
+```{.text code-line-numbers=false .code-overflow-wrap}
 Server=tcp:<server>.database.windows.net,1433;
 Database=<database>;
 Authentication=Active Directory Managed Identity;
@@ -810,6 +829,8 @@ Encrypt=True;
 - 啟用 Managed Identity，不代表所有 Azure Services 都允許存取。
 - GitHub OIDC Token 不等於應用程式使用者的 ID Token。
 :::
+
+{{< pagebreak >}}
 
 ## Azure Key Vault 簡介 {.scrollable}
 
@@ -868,7 +889,7 @@ Encrypt=True;
 
 需先安裝 [Azure.Security.KeyVault.Secrets](https://www.nuget.org/packages/Azure.Security.KeyVault.Secrets){target="_blank"} Nuget 套件。
 
-```{.cs} 
+```{.cs  code-line-numbers=false .code-overflow-wrap} 
 using Azure.Identity;
 using Azure.Security.KeyVault.Secrets;
 using Azure.Core;
@@ -1069,6 +1090,8 @@ Application Insights 需要適當的 Instrumentation 與 Configuration，不能�
 - User Identity、Workload Identity 與 CI/CD Identity 應清楚分離。
 - Passwordless 不代表不需要 Authorization。
 - CI/CD、IaC 與 Monitoring 是持續現代化的重要組成。
+
+{{< pagebreak >}}
 
 ## Total Summary {.scrollable}
 
