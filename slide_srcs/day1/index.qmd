@@ -222,7 +222,9 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 - **Azure Cosmos DB**：Distributed NoSQL Database。
 - **Azure Database for PostgreSQL**：Managed PostgreSQL。
 
+::: {.content-visible when-format="revealjs"}
 ## {.scrollable}
+:::
 
 ### 選擇資料服務的考量角度
 
@@ -274,7 +276,9 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - PaaS 服務不一定需要直接部署在 VNet 內。
 :::
 
-## 
+::: {.content-visible when-format="revealjs"}
+## {.scrollable}
+:::
 
 ![](./pics/Azure_private_network_traffic_flow.png){fig-align="center"}
 
@@ -510,7 +514,9 @@ Application Modernization 不一定代表重新開發整個系統。
 不同 Cloud Adoption Framework 及 Migration Methodology 對 Rs 的分類可能不同，例如 Retain、Retire 等。
 :::
 
+::: {.content-visible when-format="revealjs"}
 ##
+:::
 
 ![](./pics/App_modernize_6Rs.png){fig-align="center"}
 
@@ -555,8 +561,6 @@ Application Modernization 不一定代表重新開發整個系統。
 :::
 
 ![](./pics/App_modernization_roadmap.png){fig-align="center"}
-
-{{< pagebreak >}}
 
 ## Azure Well-Architected Framework 簡介 {.scrollable}
 
