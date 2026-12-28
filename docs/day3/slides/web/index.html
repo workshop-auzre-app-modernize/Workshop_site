@@ -267,7 +267,8 @@
 <p><strong>課程情境</strong></p>
 </div>
 <div class="callout-content">
-<p>Day 1 完成 App Service 部署，Day 2 完成 Azure SQL Database 移轉；<br>Day 3 將強化 Authentication、Workload Identity 與 CI/CD Security。</p>
+<p>Day 1 完成 App Service 部署，Day 2 完成 Azure SQL Database 移轉；<br>
+Day 3 將強化 Authentication、Workload Identity 與 CI/CD Security。</p>
 </div>
 </div>
 </div>
@@ -368,6 +369,7 @@
 </div>
 </div>
 </div>
+<p></p>
 </section>
 <section id="使用-github-actions-建置與部署-asp.net-core-專案" class="slide level2 scrollable">
 <h2>使用 GitHub Actions 建置與部署 ASP.NET Core 專案</h2>
@@ -413,12 +415,10 @@
 <p><br></p>
 <h3 id="workflow---deployment-stage">Workflow - Deployment stage</h3>
 <p>官方教學文件：</p>
-<div class="{">
 <ul>
 <li><a href="https://learn.microsoft.com/dotnet/devops/dotnet-publish-github-action" target="_blank">Quickstart: Create a GitHub workflow to publish an app(MS Learn)</a></li>
 <li><a href="https://learn.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=openid%2Caspnetcore#generate-deployment-credentials" target="_blank">Deploy to Azure App Service by using GitHub Actions(MS Learn)</a></li>
 </ul>
-</div>
 <p>概念上的進行步驟：</p>
 <ol type="1">
 <li>藉由 OIDC 機制(Workload Identity Federation) 取得 Azure Deployment Identity和註冊部署所需 Azure RBAC 權限。</li>
@@ -451,7 +451,7 @@
 </ul>
 <h3 id="openid-connectoidc-federation-設定之概念說明">OpenID Connect(OIDC) Federation 設定之概念說明</h3>
 <ol start="0" type="1">
-<li><p>在 Azure 端建立 GitHub OIDC Federation 所需的資源: <br> 在 Azure Portal 的 <a href="https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment" target="_blank">Web App Deploymoent Center 管理頁面</a> 設定 “Continuous Deployment”，並選擇 <a href="https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment?tabs=github#what-does-the-user-assigned-identity-option-do-for-github-actions" target="_blank"><strong><em>User-Assigned Managed Identity</em></strong></a> 以自動設定/建立完整的 Azure RBAC 授權的 <strong><em>Federated Identity Credential</em></strong>。</p>
+<li><p>在 Azure 端建立 GitHub OIDC Federation 所需的資源:&nbsp; 在 Azure Portal 的 <a href="https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment" target="_blank">Web App Deploymoent Center 管理頁面</a> 設定 “Continuous Deployment”，並選擇 <a href="https://learn.microsoft.com/azure/app-service/deploy-continuous-deployment?tabs=github#what-does-the-user-assigned-identity-option-do-for-github-actions" target="_blank"><strong><em>User-Assigned Managed Identity</em></strong></a> 以自動設定/建立完整的 Azure RBAC 授權的 <strong><em>Federated Identity Credential</em></strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -470,6 +470,7 @@
 <li><p>Workflow 取得用於 Azure 的 Access Token。</p></li>
 <li><p>Azure RBAC 控制 Deployment Identity 可執行的操作。</p></li>
 </ol>
+<p></p>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -496,7 +497,7 @@
 </div>
 </div>
 </div>
-<p><br></p>
+<p></p>
 <h3 id="workflow-yaml檔的權限與登入設定">Workflow YAML檔的權限與登入設定</h3>
 <div class="code-with-filename">
 <div class="code-with-filename-file">
@@ -698,11 +699,7 @@ tests/</code></pre>
 <h3 id="bicep-與-github-actions-整合">Bicep 與 GitHub Actions 整合</h3>
 <p>在 GitHub Actions Workflow 中，可以使用 Azure CLI 來部署 Bicep :</p>
 <p><a href="https://github.com/Azure-Samples/bicep-github-actions/blob/main/.github/workflows/bicep-whatif-deploy.yml" target="_blank">Azure-Samples範例 GitHub Action YAML 設定檔</a></p>
-<div class="code-with-filename">
-<div class="code-with-filename-file">
-<pre><strong>.github/workflows/bicep-whatif-deploy.yml</strong></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-filename=".github/workflows/bicep-whatif-deploy.yml"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">bicep-deploy</span><span class="kw">:</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">bicep-deploy</span><span class="kw">:</span></span>
 <span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">name</span><span class="kw">:</span><span class="at"> </span><span class="st">'Bicep Deploy'</span></span>
 <span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">if</span><span class="kw">:</span><span class="at"> github.ref == 'refs/heads/main' </span></span>
 <span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
@@ -731,7 +728,7 @@ tests/</code></pre>
 <span id="cb3-27"><a href="" aria-hidden="true" tabindex="-1"></a>          --name deploy-${{ github.run_id }} \</span>
 <span id="cb3-28"><a href="" aria-hidden="true" tabindex="-1"></a>          --template-file main.bicep \</span>
 <span id="cb3-29"><a href="" aria-hidden="true" tabindex="-1"></a>          --location $LOCATION </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p></p>
 </section>
 <section id="microsoft-entra-id-簡介" class="slide level2 scrollable">
 <h2>Microsoft Entra ID 簡介</h2>
@@ -809,7 +806,8 @@ tests/</code></pre>
 <section id="microsoft-entra-application-registration-與-api-permissions" class="slide level2 scrollable">
 <h2>Microsoft Entra Application Registration 與<br>API Permissions</h2>
 <h3 id="application-registration-步驟">Application Registration 步驟</h3>
-<p><a href="https://learn.microsoft.com/graph/auth-register-app-v2" target="_blank">官方教學文件</a><br> 要使用 Microsoft Entra ID 進行應用程式身分驗證，必須先在 Microsoft Entra ID 管理入口完成 Application Registration:</p>
+<p><a href="https://learn.microsoft.com/graph/auth-register-app-v2" target="_blank">官方教學文件</a><br>
+要使用 Microsoft Entra ID 進行應用程式身分驗證，必須先在 Microsoft Entra ID 管理入口完成 Application Registration:</p>
 <ol type="1">
 <li><p>登入 Microsoft Entra ID 管理入口，選擇「程式註冊」頁面點入後<br><span style="font-size:80%">(直接網址<a href="https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade" target="_blank">https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade</a>)</span><br>，點選「New registration」: <img data-src="./pics/EntraID_register_app_01.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p></li>
 <li><p>填寫應用程式名稱與支援的帳戶類型。</p></li>
@@ -871,7 +869,8 @@ tests/</code></pre>
 </section>
 <section id="microsoft-authentication-librarymsal簡介" class="slide level2 scrollable">
 <h2>Microsoft Authentication Library（MSAL）簡介</h2>
-<p><br> <a href="https://learn.microsoft.com/entra/msal/" target="_blank">官方教學文件</a><br> MSAL 協助使用各種不同開發框架開發的應用程式，提供一個完整的方法從 <a href="https://learn.microsoft.com/entra/identity-platform/v2-overview" target="_blank">Microsoft Identity Platform</a> 取得及快取 Auth Tokens。</p>
+<p><br> <a href="https://learn.microsoft.com/entra/msal/" target="_blank">官方教學文件</a><br>
+MSAL 協助使用各種不同開發框架開發的應用程式，提供一個完整的方法從 <a href="https://learn.microsoft.com/entra/identity-platform/v2-overview" target="_blank">Microsoft Identity Platform</a> 取得及快取 Auth Tokens。</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
 <p><img data-src="./pics/MS_identity_plateform_MSAL.png" class="quarto-figure quarto-figure-center" style="height:100.0%"></p>
@@ -965,6 +964,7 @@ tests/</code></pre>
 <p><br></p>
 <h3 id="與-azure-managed-identity-的差異">與 Azure <strong><code>Managed Identity</code></strong> 的差異</h3>
 <p><code>MSAL</code> 與 <code>Microsoft.Identity.Web</code> 著重應用程式身分驗證整合及 Token Handling；<code>Managed Identity</code> 讓 Azure Workload 存取支援的 Azure Services 時不必自行管理 Credentials。</p>
+<p></p>
 </section>
 <section id="在-asp.net-core-中整合-microsoft.identity.web" class="slide level2 scrollable">
 <h2>在 ASP.NET Core 中整合 Microsoft.Identity.Web</h2>
@@ -972,14 +972,14 @@ tests/</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web</span>
 <span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="ex">dotnet</span> add package Microsoft.Identity.Web.UI</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="application-configuration">Application Configuration</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-8"><pre class="sourceCode numberSource json code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode json"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-label="1"></a><span class="fu">{</span></span>
-<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2" aria-label="2"></a>  <span class="dt">"AzureAd"</span><span class="fu">:</span> <span class="fu">{</span></span>
-<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-label="3"></a>    <span class="dt">"Instance"</span><span class="fu">:</span> <span class="st">"https://login.microsoftonline.com/"</span><span class="fu">,</span></span>
-<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4" aria-label="4"></a>    <span class="dt">"TenantId"</span><span class="fu">:</span> <span class="st">"&lt;tenant-id&gt;"</span><span class="fu">,</span></span>
-<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5" aria-label="5"></a>    <span class="dt">"ClientId"</span><span class="fu">:</span> <span class="st">"&lt;client-id&gt;"</span><span class="fu">,</span></span>
-<span id="annotated-cell-8-6"><a href="#annotated-cell-8-6" aria-label="6"></a>    <span class="dt">"CallbackPath"</span><span class="fu">:</span> <span class="st">"/signin-oidc"</span></span>
-<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7" aria-label="7"></a>  <span class="fu">}</span></span>
-<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8" aria-label="8"></a><span class="fu">}</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-8"><pre class="sourceCode json code-annotation-code code-with-copy code-annotated"><code class="sourceCode json"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="annotated-cell-8-2"><a href="#annotated-cell-8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">"AzureAd"</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"Instance"</span><span class="fu">:</span> <span class="st">"https://login.microsoftonline.com/"</span><span class="fu">,</span></span>
+<a class="code-annotation-anchor" data-target-cell="annotated-cell-8" data-target-annotation="1" onclick="event.preventDefault();" href="">1</a><span id="annotated-cell-8-4" class="code-annotation-target"><a href="#annotated-cell-8-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"TenantId"</span><span class="fu">:</span> <span class="st">"&lt;tenant-id&gt;"</span><span class="fu">,</span></span>
+<span id="annotated-cell-8-5"><a href="#annotated-cell-8-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"ClientId"</span><span class="fu">:</span> <span class="st">"&lt;client-id&gt;"</span><span class="fu">,</span></span>
+<span id="annotated-cell-8-6"><a href="#annotated-cell-8-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">"CallbackPath"</span><span class="fu">:</span> <span class="st">"/signin-oidc"</span></span>
+<span id="annotated-cell-8-7"><a href="#annotated-cell-8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="annotated-cell-8-8"><a href="#annotated-cell-8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-grid">
 <dt data-target-cell="annotated-cell-8" data-target-annotation="1">1</dt>
 <dd>
@@ -1091,6 +1091,7 @@ tests/</code></pre>
 <li>Identity Lifecycle 是否需要獨立管理？</li>
 <li>Permissions 是否容易維護與稽核？</li>
 </ul>
+<p></p>
 </section>
 <section id="recap-azure身分識別identity技術比較" class="slide level2 scrollable">
 <h2>Recap: Azure身分識別(Identity)技術比較</h2>
@@ -1105,7 +1106,10 @@ tests/</code></pre>
 <p><strong>核心觀念</strong></p>
 </div>
 <div class="callout-content">
-<p><code>Entra ID Application</code> 定義應用程式；<br> <code>Service Principal</code> 是應用程式在特定 Tenant 中的身分；<br> <code>Managed Identity</code> 是由 Azure 管理認證的特殊 Service Principal。<br></p>
+<p><code>Entra ID Application</code> 定義應用程式；<br>
+<code>Service Principal</code> 是應用程式在特定 Tenant 中的身分；<br>
+<code>Managed Identity</code> 是由 Azure 管理認證的特殊 Service Principal。<br>
+</p>
 </div>
 </div>
 </div>
@@ -1397,14 +1401,14 @@ tests/</code></pre>
 <li>使用支援 Microsoft Entra Authentication 的 SQL Client。</li>
 </ol>
 <h3 id="sql-授權示例">SQL 授權示例</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource sql number-lines code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="" aria-label="1"></a><span class="kw">CREATE</span> <span class="fu">USER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>] <span class="kw">FROM</span> EXTERNAL PROVIDER;</span>
-<span id="cb8-2"><a href="" aria-label="2"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datareader <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span>
-<span id="cb8-3"><a href="" aria-label="3"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datawriter <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sql code-overflow-wrap code-with-copy"><code class="sourceCode sql"><span id="cb8-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">CREATE</span> <span class="fu">USER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>] <span class="kw">FROM</span> EXTERNAL PROVIDER;</span>
+<span id="cb8-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datareader <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span>
+<span id="cb8-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">ALTER</span> <span class="kw">ROLE</span> db_datawriter <span class="kw">ADD</span> <span class="kw">MEMBER</span> [<span class="op">&lt;</span>app<span class="op">-</span>service<span class="op">-</span>name<span class="op">&gt;</span>];</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="connection-string-概念">Connection String 概念</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb9-1"><a href="" aria-label="1"></a>Server=tcp:&lt;server&gt;.database.windows.net,1433;</span>
-<span id="cb9-2"><a href="" aria-label="2"></a>Database=&lt;database&gt;;</span>
-<span id="cb9-3"><a href="" aria-label="3"></a>Authentication=Active Directory Managed Identity;</span>
-<span id="cb9-4"><a href="" aria-label="4"></a>Encrypt=True;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="text code-overflow-wrap"><code>Server=tcp:&lt;server&gt;.database.windows.net,1433;
+Database=&lt;database&gt;;
+Authentication=Active Directory Managed Identity;
+Encrypt=True;</code></pre>
 <p>此範例以支援該 Authentication Mode 的 <a href="https://www.nuget.org/packages/Microsoft.Data.SqlClient" target="_blank">Microsoft.Data.SqlClient</a> 套件為存取 Azure SQL DB 的方法，如果使用其他 SQL Client，請確認其支援 Microsoft Entra Authentication。</p>
 </section>
 <section id="msalmanaged-identity-github-oidc-登入比較" class="slide level2 scrollable">
@@ -1459,6 +1463,7 @@ tests/</code></pre>
 </div>
 </div>
 </div>
+<p></p>
 </section>
 <section id="azure-key-vault-簡介" class="slide level2 scrollable">
 <h2>Azure Key Vault 簡介</h2>
@@ -1598,24 +1603,24 @@ tests/</code></pre>
 </ol>
 <h3 id="c-範例">C# 範例</h3>
 <p>需先安裝 <a href="https://www.nuget.org/packages/Azure.Security.KeyVault.Secrets" target="_blank">Azure.Security.KeyVault.Secrets</a> Nuget 套件。</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource cs number-lines code-with-copy"><code class="sourceCode cs"><span id="cb10-1"><a href="" aria-label="1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Identity</span><span class="op">;</span></span>
-<span id="cb10-2"><a href="" aria-label="2"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Security</span><span class="op">.</span><span class="fu">KeyVault</span><span class="op">.</span><span class="fu">Secrets</span><span class="op">;</span></span>
-<span id="cb10-3"><a href="" aria-label="3"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Core</span><span class="op">;</span></span>
-<span id="cb10-4"><a href="" aria-label="4"></a></span>
-<span id="cb10-5"><a href="" aria-label="5"></a>SecretClientOptions options <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClientOptions</span><span class="op">()</span></span>
-<span id="cb10-6"><a href="" aria-label="6"></a>    <span class="op">{</span></span>
-<span id="cb10-7"><a href="" aria-label="7"></a>        Retry <span class="op">=</span></span>
-<span id="cb10-8"><a href="" aria-label="8"></a>        <span class="op">{</span></span>
-<span id="cb10-9"><a href="" aria-label="9"></a>            Delay<span class="op">=</span> TimeSpan<span class="op">.</span><span class="fu">FromSeconds</span><span class="op">(</span><span class="dv">2</span><span class="op">),</span></span>
-<span id="cb10-10"><a href="" aria-label="10"></a>            MaxDelay <span class="op">=</span> TimeSpan<span class="op">.</span><span class="fu">FromSeconds</span><span class="op">(</span><span class="dv">16</span><span class="op">),</span></span>
-<span id="cb10-11"><a href="" aria-label="11"></a>            MaxRetries <span class="op">=</span> <span class="dv">5</span><span class="op">,</span></span>
-<span id="cb10-12"><a href="" aria-label="12"></a>            Mode <span class="op">=</span> RetryMode<span class="op">.</span><span class="fu">Exponential</span></span>
-<span id="cb10-13"><a href="" aria-label="13"></a>         <span class="op">}</span></span>
-<span id="cb10-14"><a href="" aria-label="14"></a>    <span class="op">};</span></span>
-<span id="cb10-15"><a href="" aria-label="15"></a><span class="dt">var</span> client <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClient</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Uri</span><span class="op">(</span><span class="st">"https://&lt;vault-name&gt;.vault.azure.net/"</span><span class="op">),</span> <span class="kw">new</span> <span class="fu">DefaultAzureCredential</span><span class="op">(),</span> options<span class="op">);</span></span>
-<span id="cb10-16"><a href="" aria-label="16"></a></span>
-<span id="cb10-17"><a href="" aria-label="17"></a>KeyVaultSecret secret <span class="op">=</span> client<span class="op">.</span><span class="fu">GetSecret</span><span class="op">(</span><span class="st">"&lt;secret-name&gt;"</span><span class="op">);</span></span>
-<span id="cb10-18"><a href="" aria-label="18"></a><span class="dt">string</span> secretValue <span class="op">=</span> secret<span class="op">.</span><span class="fu">Value</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode cs code-overflow-wrap code-with-copy"><code class="sourceCode cs"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Identity</span><span class="op">;</span></span>
+<span id="cb10-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Security</span><span class="op">.</span><span class="fu">KeyVault</span><span class="op">.</span><span class="fu">Secrets</span><span class="op">;</span></span>
+<span id="cb10-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> Azure<span class="op">.</span><span class="fu">Core</span><span class="op">;</span></span>
+<span id="cb10-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="" aria-hidden="true" tabindex="-1"></a>SecretClientOptions options <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClientOptions</span><span class="op">()</span></span>
+<span id="cb10-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="op">{</span></span>
+<span id="cb10-7"><a href="" aria-hidden="true" tabindex="-1"></a>        Retry <span class="op">=</span></span>
+<span id="cb10-8"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="op">{</span></span>
+<span id="cb10-9"><a href="" aria-hidden="true" tabindex="-1"></a>            Delay<span class="op">=</span> TimeSpan<span class="op">.</span><span class="fu">FromSeconds</span><span class="op">(</span><span class="dv">2</span><span class="op">),</span></span>
+<span id="cb10-10"><a href="" aria-hidden="true" tabindex="-1"></a>            MaxDelay <span class="op">=</span> TimeSpan<span class="op">.</span><span class="fu">FromSeconds</span><span class="op">(</span><span class="dv">16</span><span class="op">),</span></span>
+<span id="cb10-11"><a href="" aria-hidden="true" tabindex="-1"></a>            MaxRetries <span class="op">=</span> <span class="dv">5</span><span class="op">,</span></span>
+<span id="cb10-12"><a href="" aria-hidden="true" tabindex="-1"></a>            Mode <span class="op">=</span> RetryMode<span class="op">.</span><span class="fu">Exponential</span></span>
+<span id="cb10-13"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="op">}</span></span>
+<span id="cb10-14"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="op">};</span></span>
+<span id="cb10-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dt">var</span> client <span class="op">=</span> <span class="kw">new</span> <span class="fu">SecretClient</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Uri</span><span class="op">(</span><span class="st">"https://&lt;vault-name&gt;.vault.azure.net/"</span><span class="op">),</span> <span class="kw">new</span> <span class="fu">DefaultAzureCredential</span><span class="op">(),</span> options<span class="op">);</span></span>
+<span id="cb10-16"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-17"><a href="" aria-hidden="true" tabindex="-1"></a>KeyVaultSecret secret <span class="op">=</span> client<span class="op">.</span><span class="fu">GetSecret</span><span class="op">(</span><span class="st">"&lt;secret-name&gt;"</span><span class="op">);</span></span>
+<span id="cb10-18"><a href="" aria-hidden="true" tabindex="-1"></a><span class="dt">string</span> secretValue <span class="op">=</span> secret<span class="op">.</span><span class="fu">Value</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>認證層的呼叫架構：</p>
 <pre class="text identity-flow"><code>.NET Application
       |
@@ -1844,6 +1849,7 @@ Azure Key Vault
 <li>Passwordless 不代表不需要 Authorization。</li>
 <li>CI/CD、IaC 與 Monitoring 是持續現代化的重要組成。</li>
 </ul>
+<p></p>
 </section>
 <section id="total-summary" class="slide level2 scrollable">
 <h2>Total Summary</h2>
