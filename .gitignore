@@ -2,5 +2,6 @@
 **/*.quarto_ipynb
 /.luarc.json
 
+slide_srcs/**/*.aux
 slide_srcs/**/*.log
 slide_srcs/**/*.tex

@@ -111,6 +111,8 @@ App Modernization 除了從地上雲之外，還會評估如何從 IaaS 轉向 P
 [Azure Regions Paired Documentation](https://learn.microsoft.com/azure/reliability/regions-paired){target="_blank"}
 :::
 
+{{< pagebreak >}}
+
 ## Azure 資源組織架構{.scrollable}
 
 Azure 使用階層式架構組織與管理資源。
@@ -169,6 +171,8 @@ Azure Governance 確保雲端資源符合組織的安全性、合規性及成本
 [Azure Resource Locks Documentation](https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources){target="_blank"}
 :::
 
+{{< pagebreak >}}
+
 ## Azure Compute 服務概觀
 
 Azure 提供多種 Compute Services，適合不同的應用程式架構。
@@ -196,6 +200,8 @@ Azure 提供多種 Compute Services，適合不同的應用程式架構。
 ::: {style="text-align: center;"}
 [Compute Decision Tree](https://learn.microsoft.com/azure/architecture/guide/technology-choices/compute-decision-tree){target="_blank"}
 :::
+
+{{< pagebreak >}}
 
 ## Azure Storage 與 Database 服務
 
@@ -244,6 +250,8 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
   * 預期未來會增加多個事件訂閱者。
 :::
 
+{{< pagebreak >}}
+
 ## Azure Networking 基礎{.scrollable}
 
 ### Azure Virtual Network（VNet）
@@ -269,6 +277,8 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 ## 
 
 ![](./pics/Azure_private_network_traffic_flow.png){fig-align="center"}
+
+{{< pagebreak >}}
 
 ## Microsoft Entra ID 與 Azure RBAC {.scrollable}
 
@@ -297,6 +307,7 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - **Authorization**：決定可執行的操作。
 :::
 
+{{< pagebreak >}}
 
 ## Azure 應用程式託管模型{.scrollable}
 
@@ -325,6 +336,8 @@ Azure Queue Storage 與 Service Bus 使用情境比較：
 - Monolithic Applications 可依需求進行 Containerization。
 - Event-driven Workloads 可評估 Serverless (Azure Functions)。
 :::
+
+{{< pagebreak >}}
 
 ## Azure App Service 基礎{.scrollable}
 
@@ -379,9 +392,13 @@ Azure App Service 也稱為 Azure Web App。
 
 ![](./pics/AzureWebApp_Scale_up_out.png){fig-align="center"}
 
+{{< pagebreak >}}
+
 ## Azure Container Apps、AKS 與 Azure Functions {.scrollable}
 
-&nbsp;
+::: {.content-visible when-format="revealjs"}
+<br/>
+:::
 
 ### Azure Container Apps
 
@@ -400,7 +417,9 @@ Azure App Service 也稱為 Azure Web App。
 - Event-driven Serverless Compute。
 - 適合短時間任務、事件處理與自動化工作。
 
+::: {.content-visible when-format="revealjs"}
 ##
+:::
 
 ![](./pics/Azure_Container_compute_compare.png){fig-align="center"}
 
@@ -441,6 +460,8 @@ Azure App Service 也稱為 Azure Web App。
 - 降低 Infrastructure Management。
 - 簡化 ASP.NET Core Deployment。
 - 方便整合 Azure SQL、Managed Identity 與 GitHub Actions。
+
+{{< pagebreak >}}
 
 ## 應用程式現代化（Application Modernization）簡介{.scrollable}
 
@@ -493,6 +514,7 @@ Application Modernization 不一定代表重新開發整個系統。
 
 ![](./pics/App_modernize_6Rs.png){fig-align="center"}
 
+{{< pagebreak >}}
 
 ## 如何選擇適合的應用程式現代化策略{.scrollable}
 
@@ -528,9 +550,13 @@ Application Modernization 不一定代表重新開發整個系統。
 - Managed Identity：Security Modernization。
 - GitHub Actions：Deployment Modernization。
 
+::: {.content-visible when-format="revealjs"}
 ##
+:::
 
 ![](./pics/App_modernization_roadmap.png){fig-align="center"}
+
+{{< pagebreak >}}
 
 ## Azure Well-Architected Framework 簡介 {.scrollable}
 
@@ -555,10 +581,11 @@ Application Modernization 不一定代表重新開發整個系統。
 
 ## 高可用性(Availability) & 擴展性(Scalability)設計{.scrollable}
 
+::: {.content-visible when-format="revealjs"}
 <br/>
+:::
 
 兩個在設計/討論架構時，容易混淆的概念
-
 
 ### Availability
 
@@ -572,19 +599,22 @@ Application Modernization 不一定代表重新開發整個系統。
 - **Horizontal Scaling**：增加 Instances 數量。
 - **Autoscaling**：根據預設規則或負載需求調整容量。
 
+::: {.content-visible when-format="revealjs"}
 <br/>
+:::
 
 ![](./pics/AzureWebApp_availability_vs_scalability.png){height="100%" fig-align="center"}
 
 :::{.callout-tip}
 ### 設計考量
-
 - Stateless Application Design
 - Session State Management
 - Database Bottlenecks
 - Health Monitoring
 - Service Limits
 :::
+
+{{< pagebreak >}}
 
 ## Azure 安全性與成本最佳化考量{.scrollable}
 
@@ -604,6 +634,8 @@ Application Modernization 不一定代表重新開發整個系統。
 - 設定 Budgets 與 Cost Alerts。
 - 定期檢視資源使用率。
 
+{{< pagebreak >}}
+
 ## Infrastructure as Code（IaC）基礎概念 {.scrollable}
 
 Infrastructure as Code（IaC）是使用程式碼描述及管理基礎架構的方法。
@@ -620,7 +652,9 @@ Infrastructure as Code（IaC）是使用程式碼描述及管理基礎架構的�
 這種『Click-Ops』的操作方式容易導致設定不一致，且日後難以重複建立相同環境。
 :::
 
+::: {.content-visible when-format="revealjs"}
 <br/>
+:::
 
 ### Infrastructure as Code
 
@@ -655,7 +689,7 @@ Azure Bicep 是 Azure 原生的 Declarative Infrastructure as Code Language，�
 
 ### 簡化的 Bicep 範例
 
-```bicep
+```{.bicep code-line-numbers="false"}
 param location string = resourceGroup().location
 
 resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
@@ -669,7 +703,7 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2023-12-01' = {
 
 部署指令如下，Azure CLI 將會依照 Bicep 範本建立資源。
 
-```bash
+```{.sh code-line-numbers="false"}
 az deployment group create \
   --resource-group rg-modernization-demo \
   --template-file main.bicep
@@ -685,6 +719,8 @@ az deployment group create \
 - Day 3 將示範 GitHub Actions 如何執行 Bicep Deployment。
 - 目前 Bicep 在一些還是 Preview 階段的 Azure 功能/資源，可能會尚未完全穩定支援佈署。
 :::
+
+{{< pagebreak >}}
 
 ## Lab 1：實作情境、架構與學習目標{.scrollable}
 
