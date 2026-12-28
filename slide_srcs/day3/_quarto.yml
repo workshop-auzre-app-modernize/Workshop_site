@@ -10,8 +10,16 @@ format:
   html:
     mermaid:
       theme: forest
+    code-overflow: wrap
   revealjs:
     mermaid:
       theme: forest
-
-
+  pdf:
+    CJKmainfont: "Microsoft JhengHei"
+    mermaid:
+      theme: forest
+    include-in-header: 
+          text: |
+            \usepackage{fvextra}
+            \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+            \DefineVerbatimEnvironment{OutputCode}{Verbatim}{breaklines,commandchars=\\\{\}}

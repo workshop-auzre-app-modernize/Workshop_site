@@ -286,7 +286,7 @@ Containerization 可以將 Application 與 Runtime Dependencies 封裝為 Contai
 
 建立GitHub Copilot Instruction md 檔案，以便後續 AI 在使用擴充套件進行應用程式現代化時更精準地提供建議：
 
-```raw
+```{.text code-line-numbers=false .code-overflow-wrap}
 /init This is a legacy .NET Framrework project tha I don't quite understand, inspect and describe each components carefully.
 ```
 
@@ -300,15 +300,15 @@ GitHub Copilot 應該會嘗試分析專案並且嘗試建置專案，以便產�
 
 在這個步驟中，我們將使用 GitHub Copilot Modernization 擴充套件來評估應用程式的現代化需求。
 
-1. 啟動 GitHub Copilot Modernization 擴充套件。
+1. 啟動 GitHub Copilot Modernization 擴充套件。<br/>
    ![](./pics/vscode_GHCP_modernization_ext_open.png){height="100%" fig-align="center"}
-2. 選擇「Start Assessment」功能。
+2. 選擇「Start Assessment」功能。<br/>
    ![](./pics/vscode_GHCP_modernization_start_assessment.png){height="100%" fig-align="center"}
-3. 選擇『Custom Assessment』:
+3. 選擇『Custom Assessment』:<br/>
    ![](./pics/vscode_GHCP_modernization_ext_custom_assessment_0.png){height="100%" fig-align="center"}
-3. 目前只選擇評估『Cloud Readiness』和『Azure App Service(Linux)』的部分，『**Full analysis**』一定要選取，才會讓 GitHub Copilot AI Agent進行完整的分析。
+3. 目前只選擇評估『Cloud Readiness』和『Azure App Service(Linux)』的部分，『**Full analysis**』一定要選取，才會讓 GitHub Copilot AI Agent進行完整的分析。<br/>
    ![](./pics/vscode_GHCP_modernization_ext_custom_assessment_1.png){height="100%" fig-align="center"}
-3. 等待擴充套件分析應用程式，並生成現代化建議報告。
+3. 等待擴充套件分析應用程式，並生成現代化建議報告。<br/>
    ![](./pics/vscode_GHCP_modernization_ext_wait_assessment_report_gen.png){height="100%" fig-align="center"}
 4. 檢視報告，了解應用程式的現代化需求與建議的改進方向。
 
@@ -320,13 +320,15 @@ GitHub Copilot 應該會嘗試分析專案並且嘗試建置專案，以便產�
 
 可使用 GitHub Copilot Modernization 擴充套件提供的 Upgrade to a newer version of .NET 功能，或是使用 "GitHub Copilot Upgrade Agent" 互動式的AI代理來協助進行應用程式的升級與現代化。
 
-示範影片<br/>(時間軸 1:10)：[https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&t=70](https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&t=70){target="_blank"}
+示範影片<br/>(時間軸 1:10)：[https://youtu.be/cdbwHdGikhg&t=70](https://youtu.be/cdbwHdGikhg&t=70){target="_blank"}
 
-{{< video https://youtu.be/cdbwHdGikhg?si=q5Ir3aihCY5Zg75h&t=70  width="1000" height="600" >}}
+::: {.content-visible unless-format="pdf"}
+{{< video https://youtu.be/cdbwHdGikhg width="1000" height="600" start="70" >}}
+:::
 
 以下示範幾個 Prompt 在互動時使用：
 
-```raw
+```{.text code-line-numbers=false .code-overflow-wrap}
 Convert the existing ASP.NET MVC pages to Blazor components in this .NET 10 application. This includes:
 
 Before making any changes, create and switch to a new Git branch named blazor-ui-refresh. Keep all Blazor conversion changes on that branch.
@@ -343,7 +345,7 @@ Leverage Blazor components to make it look more modern, sleek, and aesthetic.
 
 <br/>
 
-```raw
+```{.text code-line-numbers=false .code-overflow-wrap}
 1. Build the solution to ensure no compilation errors
 2. Run the application and verify all functionality
 3. Check that:
@@ -360,24 +362,23 @@ Push the blazor-ui-refresh branch to my fork on GitHub and give me the link to v
 
 <br/>
 
-```raw
-   Analyze this application and propose the application code changes needed to run it on Azure.
+```{.text code-line-numbers=false .code-overflow-wrap}
+Analyze this application and propose the application code changes needed to run it on Azure.
 
-   Scope the plan to app code only:
-   - No Dockerfile or infrastructure-as-code (Bicep/Terraform/ARM). Assume Azure resources are provisioned
-     later; read endpoints and connection strings from configuration. Don't look at or consider the
-     infra/ folder; it belongs to a later step.
-   - Leave the database alone: same SQL Server, same connection details, same storage location.
-   - Keep all Azure setup in one place in startup code, and list every new configuration key in
-     appsettings.json with an empty placeholder.
-   - Cover Redis (session/cart cache) and Application Insights, plus any other Azure services the assessment
-     finds the app needs.
-   - Every new service must be optional and config-driven: empty setting = app runs as before; partially
-     filled = fail fast at startup with a clear error.
+Scope the plan to app code only:
+- No Dockerfile or infrastructure-as-code (Bicep/Terraform/ARM). Assume Azure resources are provisioned
+later; read endpoints and connection strings from configuration. Don't look at or consider the
+infra/ folder; it belongs to a later step.
+- Leave the database alone: same SQL Server, same connection details, same storage location.
+- Keep all Azure setup in one place in startup code, and list every new configuration key in
+appsettings.json with an empty placeholder.
+- Cover Redis (session/cart cache) and Application Insights, plus any other Azure services the assessment
+finds the app needs.
+- Every new service must be optional and config-driven: empty setting = app runs as before; partially
+filled = fail fast at startup with a clear error.
 
-   Summarize the current gaps, propose a task plan with reasoning for each task, and create a new branch named
-   azure-code-prep. Stop for review - don't change any files yet.
-
+Summarize the current gaps, propose a task plan with reasoning for each task, and create a new branch named
+azure-code-prep. Stop for review - don't change any files yet.
 
 For each task in the plan, explain in plain language what would go wrong in Azure without it, and why you chose that approach.
 
@@ -697,7 +698,7 @@ Database Migration 可依照資料同步方式及 Downtime Requirements，分為
 
 <br/> 
 
-**Lab Title：Migrate SQL Server to Azure SQL Database**
+**Migrate SQL Server to Azure SQL Database**
 
 原始教學：[Lab 05: Database Modernization Bootcamp](https://azure-samples.github.io/modernize-bootcamp/challenges/05-modernize-data/)
 
@@ -715,19 +716,20 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 
 - 已建立的 Azure Subscription
 - 已部署的 ASP.NET Core Application
-- Azure Database Migration Service 實例(<br/>使用的 Azure Subscription 需有啟用 [`Microsoft.AzureArcData` provider 的權限](https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource)方可建立)
-   ![](./pics/Azure_DMS_create_00.png){height="100%" fig-align="left"}<br/>
-   ![](./pics/Azure_DMS_create_01.png){height="100%" fig-align="left"}<br/>
-   DMS 服務在建立時要選擇是 SQL Server to Azure SQL Database 的移轉類型:
-   ![](./pics/Azure_DMS_create_02.png){height="100%" fig-align="left"}<br/>
+- Azure Database Migration Service 實例(使用的 Azure Subscription 需有啟用 [`Microsoft.AzureArcData` provider 的權限](https://learn.microsoft.com/azure/dms/dms-overview#tracking-resource)方可建立)\
+   ![](./pics/Azure_DMS_create_00.png){height="100%" fig-align="left"}\
+   ![](./pics/Azure_DMS_create_01.png){height="100%" fig-align="left"}\
+   DMS 服務在建立時要選擇是 SQL Server to Azure SQL Database 的移轉類型:\
+   ![](./pics/Azure_DMS_create_02.png){height="100%" fig-align="left"}
 - 所需的網路連線與權限
-- 安裝 LocalDB 以便在本地使用範例資料庫
+- 安裝 LocalDB 以便在本地使用範例資料庫\
    ![](./pics/VS_Installer_SQLServerLocalDB.png){height="100%" fig-align="center"}
-- 安裝 SQL Server Migration Assistant (SSMA) 以便協助資料庫移轉，確定 Migration 功能組件有安裝：
+- 安裝 SQL Server Migration Assistant (SSMA) 以便協助資料庫移轉，確定 Migration 功能組件有安裝：\
    ![](./pics/SSMS_Install_Hybrid-and-Migration.png){height="100%" fig-align="center"}
 
 [範例資料庫下載](https://github.com/Azure-Samples/modernize-bootcamp/blob/main/data/eshop.bacpac){target="_blank"}
 
+<br/>
 
 ### Lab Objectives
 
@@ -745,27 +747,28 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 - Azure SQL Database 可以正常查詢。
 - Database 已準備好供 ASP.NET Core Application 使用。
 
-<br/>
 
 將範例資料庫匯入至本地 SQL Server LocalDB 以便進行相容性評估與後續移轉操作。
 
 ### 匯入範例資料庫至 LocalDB：
 
-1. 在 SSMS 開啟連接對話框，輸入 LocalDB 的連線字串 `(localdb)\MSSQLLocalDB`
-  ![](./pics/SSMS_connect_LocalDB.png){height="100%" fig-align="center"}
-2. 右鍵點擊 Databases，選擇 Create database from bacpac/dacpac (Preview)：
-  ![](./pics/SSMS_import_example_db_01.png){height="100%" fig-align="center"} 
-
+1. 在 SSMS 開啟連接對話框，輸入 LocalDB 的連線字串 `(localdb)\MSSQLLocalDB`  
+   ![](./pics/SSMS_connect_LocalDB.png){height="100%" fig-align="center"}
+2. 右鍵點擊 Databases，選擇 Create database from bacpac/dacpac (Preview)：  
+   ![](./pics/SSMS_import_example_db_01.png){height="100%" fig-align="center"} 
+   
    :::{.callout-tip}
    若找不到此選項，請確認已安裝最新版本的 SSMS 並也安裝 **Hybrid and Migration** 功能組件。
    :::
-3. 打入要建立的資料庫名稱，以及指定要儲存資料庫檔案的路徑後按OK。
-  ![](./pics/SSMS_import_example_db_02.png){height="100%" fig-align="center"} 
-4. 在接下來顯示的匯入精靈畫面，選擇要匯入的資料庫檔案類型為 `Bacpac`。
-  ![](./pics/SSMS_import_example_db_03.png){height="100%" fig-align="center"} 
-5. 按照匯入精靈後續指引完成操作。
-  ![](./pics/SSMS_import_example_db_04.png){height="100%" fig-align="center"}<br/> 
-  ![](./pics/SSMS_import_example_db_05.png){height="100%" fig-align="center"} 
+   
+3. 打入要建立的資料庫名稱，以及指定要儲存資料庫檔案的路徑後按OK  
+   ![](./pics/SSMS_import_example_db_02.png){height="100%" fig-align="center"} 
+4. 在接下來顯示的匯入精靈畫面，選擇要匯入的資料庫檔案類型為 `Bacpac` ：  
+   ![](./pics/SSMS_import_example_db_03.png){height="100%" fig-align="center"} 
+5. 按照匯入精靈後續指引完成操作  
+   ![](./pics/SSMS_import_example_db_04.png){height="100%" fig-align="center"}
+
+   ![](./pics/SSMS_import_example_db_05.png){height="100%" fig-align="center"} 
 
 ## 評估 SQL Server 資料庫相容性{.scrollable}
 
@@ -796,7 +799,8 @@ Lab 2.1 已將 ASP.NET Core Application 部署至 Azure App Service。
 4. After running the assessment, review the Database that assessment recommends for migration.
    ![](./pics/SSMS_assessment_03.png){height="100%" fig-align="center"}
 5. Review detailed Assessment Results。
-   ![](./pics/SSMS_assessment_04.png){height="100%" fig-align="center"}<br/>
+   ![](./pics/SSMS_assessment_04.png){height="100%" fig-align="center"}
+   
    ![](./pics/SSMS_assessment_05.png){height="100%" fig-align="center"}
 
 ### Step 3：Review Findings
@@ -876,7 +880,7 @@ Day 3 將進一步導入 Managed Identity 與 Passwordless Authentication。
 
 1. (Optional)將本地 SQL Server LocalDB 中的範例資料庫匯出為 bacpac 檔案，以便後續使用 Azure Database Migration Service 進行移轉。
    1. 在 SSMS 中連接到 LocalDB。
-   2. 右鍵點擊要匯出的資料庫，選擇 Tasks -> Database DevOps -> Create bacpac/dacpbac：
+   2. 右鍵點擊要匯出的資料庫，選擇 Tasks -> Database DevOps -> Create bacpac/dacpbac：\
       ![](./pics/SSMS_create_bacpac_01.png){height="100%" fig-align="right"} 
    3. 按照匯出精靈指引完成操作，生成 bacpac 檔案。
 2. 在Azure雲端建立 Storage Account 以便下一步驟存放 bacpac 檔案。
@@ -924,11 +928,11 @@ Database Schema 與 Data 成功移轉至 Azure SQL Database。
 ::: {.callout-tip}
 如果 Migration 無法成功，因為本Lab使用的範例資料庫 bacpac 檔案結構不複雜，可使用 Import/ Apply bacpac 檔案的方式匯入：
 
-1. 使用 SSMS 連接 Azure SQL Database 所屬的 Azure SQL Server 後，對要匯入的資料庫右鍵點擊，選擇 Tasks -> Database DevOps -> Apply bacpac/dacpac： 
+1. 使用 SSMS 連接 Azure SQL Database 所屬的 Azure SQL Server 後，對要匯入的資料庫右鍵點擊，選擇 Tasks -> Database DevOps -> Apply bacpac/dacpac：\
    ![](./pics/SSMS_apply_example_db_to_azure_sqldb_01.png){height="100%" fig-align="center"}
-
-2. 在 Azure SQL Database 中手動匯入：
+2. 在 Azure SQL Database 中手動匯入：\
    ![](./pics/Azure_SQL_Server_import_DB_01.png){height="100%" fig-align="center"}
+
 :::
 
 ## 驗證移轉後的資料庫{.scrollable}
@@ -977,7 +981,7 @@ FROM dbo.C*stomers;
 - Critical Queries Passed
 
 :::{.callout-tip}
-Row Count *omparison 是基本驗證方式，正式 Migration 仍應包*更完整的 Data Integrity Validation。
+Row Count *omparison 是基本驗證方式，正式 Migration 仍應包含更完整的 Data Integrity Validation。
 :::
 
 ## 常見資料庫移轉問題與 Troubleshooting {.scrollable}
