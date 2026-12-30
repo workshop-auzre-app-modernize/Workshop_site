@@ -32,6 +32,15 @@ jobs:
           python-version: "3.x" # Version range or exact version of a Python version to use, using SemVer's version range syntax
       - run: pip install jupyter
 
+      - name: Install Traditional Chinese font for PDFs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+
+      - name: Render workshop PDFs
+        shell: pwsh
+        run: ./slide_srcs/render-pdfs.ps1 -CjkFont 'Noto Sans CJK TC'
+
       - name: Render workshop GitHub Pages website
         uses: quarto-dev/quarto-actions/render@v2
         with:
