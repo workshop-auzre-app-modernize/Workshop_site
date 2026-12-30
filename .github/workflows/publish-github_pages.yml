@@ -86,7 +86,6 @@ jobs:
           mkdir -p workshop_website/_site/docs/day3
           cp -r slide_srcs/day3/docs/* workshop_website/_site/docs/day3
 
-      # NOTE: If Publishing to GitHub Pages, set the permissions correctly (see top of this yaml)
       - name: Publish to GitHub Pages
         uses: quarto-dev/quarto-actions/publish@v2
         with:
